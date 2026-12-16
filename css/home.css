@@ -214,6 +214,17 @@ body.home-open #tabScopeSwitcher { display: none !important; }
     .hv-step + .hv-step { border-top: 1px solid var(--h-border); }
     .hv-step:has(> .hv-step-btn[aria-expanded="true"]) { border-color: color-mix(in srgb, var(--h-accent) 55%, var(--h-border)); }
     .hv-step:has(> .hv-step-btn[aria-expanded="true"]) .hv-step-t { color: var(--h-accent); }
+    /* O número fica pequeno, só ao lado do título; frase e progresso usam a
+       largura toda do cartão em vez de ficarem empurrados para a direita. */
+    .hv-step-btn { grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding: 16px 18px; align-items: start; }
+    .hv-step-btn > span:not(.hv-num):not(.hv-step-m) { display: contents; }
+    .hv-num { grid-column: 1; grid-row: 1; width: 26px; height: 26px; font-size: 0.875rem; margin-top: 1px; }
+    .hv-step-t { grid-column: 2; grid-row: 1; align-self: center; }
+    .hv-step-d { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
+    .hv-step-m { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+    .hv-bar { margin-left: 0; }
+    /* contorno de foco por dentro: por fora o cartão cortava e sobrava um traço dourado */
+    .hv-step-btn:focus-visible { outline-offset: -3px; border-radius: 14px; }
 }
 
 @media print { #homeView { display: none !important; } }
