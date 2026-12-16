@@ -2632,3 +2632,68 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 }
 
 #heroContainer:empty { display: none; }
+
+/* ============================================================
+   Padrão novo aplicado ao que restava do visual antigo:
+   barra de filtro, ícones do topo e Mapa Interativo.
+   Só aparência — nenhuma regra aqui mexe em overflow/posição do mapa.
+   ============================================================ */
+
+/* ---------- Barra "Filtrar Tópicos": botão em pílula, sem faixa ---------- */
+#subAbaChipsContainer > div { border-bottom: none !important; margin-top: 0.75rem !important; margin-bottom: 0 !important; }
+#subAbaChipsContainer > div > div { padding-top: 4px !important; padding-bottom: 4px !important; }
+.sub-aba-trigger {
+    font-family: 'Outfit', sans-serif !important; font-size: 0.9rem !important; font-weight: 500 !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+    padding: 8px 16px !important; border: 1px solid var(--n-border) !important; border-radius: 999px !important;
+    background: var(--n-surface) !important; color: var(--n-text) !important; gap: 8px;
+}
+.sub-aba-trigger:hover { border-color: var(--n-accent) !important; color: var(--n-accent) !important; }
+.sub-aba-dropdown { border-radius: 12px !important; }
+.sub-aba-opt { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.95rem !important; }
+
+/* ---------- Ícones do topo: com nome em telas largas, alvo maior no toque ---------- */
+.hdr-label { display: none; }
+#site-header-actions > button { width: 40px !important; height: 40px !important; }
+@media (min-width: 1100px) {
+    #site-header-actions { gap: 2px; }
+    #site-header-actions > button:not(#btnSiteMore):not(#btnSiteMapa) {
+        width: auto !important; min-width: 0 !important; height: 36px !important; padding: 0 12px !important; gap: 7px; border-radius: 999px;
+        color: var(--n-text); opacity: 0.75;
+    }
+    #site-header-actions > button:hover { opacity: 1; background: color-mix(in srgb, var(--n-accent) 9%, transparent); }
+    .hdr-label { display: inline; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    #btnOrientacoes #orientacoesBadge { position: static; margin-left: 2px; box-shadow: none; }
+}
+
+/* ---------- Mapa Interativo ---------- */
+#bodyMapContainer .w-72 { border-radius: 16px !important; border-color: var(--n-border) !important; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.04) !important; }
+#bodyMapContainer .w-72 > div:first-child { border-radius: 16px 16px 0 0; padding: 16px !important; background: transparent !important; }
+#bodyMapContainer .w-72 > div:first-child > p {
+    text-align: left; text-transform: none; letter-spacing: 0; font-family: 'Crimson Pro', serif;
+    font-size: 1.25rem; font-weight: 500; color: var(--n-text); margin-bottom: 10px;
+}
+#bodyMapContainer #guiaSidebarSearch { padding: 10px 14px; font-size: 0.95rem; border-radius: 12px; border-color: var(--n-border); }
+#bodyMapContainer #guiaSidebarSearch:focus { border-color: var(--n-accent); }
+#bodyMapContainer #bodyPointSidebarList { border-radius: 0 0 16px 16px; }
+#bodyMapContainer #bodyPointSidebarList > div:first-child { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 500; }
+#bodyMapContainer #mobile-map-container > div > p { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 500; }
+/* botão "Filtrar por Purificação" (celular/tablet) */
+#bodyMapContainer button[onclick="openBodyFilterModal()"] { border-radius: 999px !important; padding: 12px 22px !important; }
+#bodyMapContainer button[onclick="openBodyFilterModal()"] span { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; }
+/* Frente / Detalhes / Costas */
+#bodyMapContainer #tab-front, #bodyMapContainer #tab-detail, #bodyMapContainer #tab-back {
+    text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; padding: 10px 20px; border-radius: 999px;
+    border-color: var(--n-border); color: var(--n-text);
+}
+#bodyMapContainer #tab-front.bg-black, #bodyMapContainer #tab-detail.bg-black, #bodyMapContainer #tab-back.bg-black {
+    background: var(--n-accent) !important; border-color: var(--n-accent) !important; color: #fff !important;
+}
+#mapResultsHintLabel { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; }
+#bodyMapContainer #topRegionsPanel > div { border-radius: 16px !important; border-color: var(--n-border) !important; }
+#bodyMapContainer #topRegionsPanel > div > div:first-child { border-radius: 16px 16px 0 0; }
+#bodyMapContainer #topRegionsPanel > div > div:last-child { border-radius: 0 0 16px 16px; }
+#bodyMapContainer #topRegionsPanel button { border-radius: 12px !important; }
+
+/* título longo de ensinamento sob a citação: uma linha só */
+.mq-src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
