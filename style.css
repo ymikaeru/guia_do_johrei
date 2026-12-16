@@ -2732,13 +2732,12 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 @media (max-width: 767px) { #contentList .ci-title { -webkit-line-clamp: 3; } }
 
 /* ============================================================
-   CELULAR COM CARA DE APP (≤767px). Nada aqui vale no desktop.
-   1. Barra de abas fixa no rodapé
-   2. Leitor: barra inferior fixa e discreta, com "Voltar"
-   3. Lista: seção que abre ≠ texto que se lê
+   NAVEGAÇÃO COM CARA DE APP
+   1. Celular (≤767px): barra de abas fixa no rodapé
+   2. Leitor: barra inferior fixa e discreta, com "Voltar" (todos os tamanhos)
+   3. Lista: seção que abre ≠ texto que se lê (todos os tamanhos)
    ============================================================ */
 #mobileTabBar { display: none; }
-#btnFooterBack { display: none; }
 
 @media (max-width: 767px) {
     /* ---------- 1. Barra de abas ---------- */
@@ -2778,50 +2777,61 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     }
     #mobileTabsContainer { padding-top: 10px !important; padding-bottom: 10px !important; justify-content: flex-start !important; }
     body.home-open div:has(> #mobileTabsContainer) { display: none; }
+}
 
-    /* ---------- 2. Leitor ---------- */
-    /* O rodapé nunca some: é a saída. O topo continua recolhendo ao rolar. */
+/* ---------- 2. Leitor ---------- */
+/* O rodapé nunca some: é a saída. O topo continua recolhendo ao rolar. */
+#modalFooter,
+#readModal.controls-hidden #modalFooter {
+    max-height: none; opacity: 1; overflow: visible; pointer-events: auto;
+    padding: 4px 16px !important;
+    border-top-width: 1px; justify-content: flex-start; gap: 4px;
+}
+#btnFooterClose { display: none !important; }
+#btnFooterBack {
+    display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
+    min-height: 44px; padding: 0 14px 0 6px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+    color: var(--n-text); font: 500 15px/1 'Outfit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+#btnFooterBack:hover { color: var(--n-accent); }
+#btnFooterBack:active { opacity: 0.55; }
+#modalFooter #btnReadPrev, #modalFooter #btnReadNext { color: var(--n-text); opacity: 0.75; }
+#modalFooter #btnReadPrev:hover, #modalFooter #btnReadNext:hover { opacity: 1; }
+#modalFooter #btnReadPrev svg, #modalFooter #btnReadNext svg { width: 20px; height: 20px; }
+.resume-pill { bottom: 64px; }
+@media (max-width: 767px) {
     #modalFooter,
-    #readModal.controls-hidden #modalFooter {
-        max-height: none; opacity: 1; overflow: visible; pointer-events: auto;
-        padding: 2px 8px env(safe-area-inset-bottom) !important;
-        border-top-width: 1px; justify-content: flex-start; gap: 2px;
-    }
-    #btnFooterClose { display: none !important; }
-    #btnFooterBack {
-        display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
-        min-height: 44px; padding: 0 14px 0 6px; border: 0; background: none; cursor: pointer;
-        color: var(--n-text); font: 500 15px/1 'Outfit', sans-serif;
-        -webkit-tap-highlight-color: transparent;
-    }
-    #btnFooterBack:active { opacity: 0.55; }
-    #modalFooter #btnReadPrev, #modalFooter #btnReadNext { color: var(--n-text); opacity: 0.75; }
-    #modalFooter #btnReadPrev svg, #modalFooter #btnReadNext svg { width: 20px; height: 20px; }
-    .resume-pill { bottom: 64px; }
+    #readModal.controls-hidden #modalFooter { padding: 2px 8px env(safe-area-inset-bottom) !important; gap: 2px; }
+}
 
-    /* ---------- 3. Lista em seções ---------- */
-    /* Seção = cartão com seta para baixo. Texto = linha simples com ›. */
-    #contentList.is-grouped .list-group {
-        border: 1px solid var(--n-border) !important; border-radius: 14px; margin: 10px 0;
-        background: var(--n-surface);
-    }
-    #contentList.is-grouped .list-group-sum { padding: 0.95rem 0.9rem 0.95rem 1rem; font-size: 1.2rem; border-radius: 14px; }
-    .list-group-chev {
-        display: inline-flex; align-items: center; justify-content: center; flex: none;
-        width: 28px; height: 28px; border-radius: 50%;
-        background: color-mix(in srgb, var(--n-accent) 13%, transparent); color: var(--n-accent);
-        transform: none !important;
-    }
-    .list-group-chev .lg-chev-arrow { display: block; font-size: 1.15rem; line-height: 1; transform: rotate(90deg); transition: transform 0.2s ease; }
-    .list-group[open] > .list-group-sum .list-group-chev { background: var(--n-accent); color: #fff; }
-    .list-group[open] > .list-group-sum .lg-chev-arrow { transform: rotate(-90deg); }
+/* ---------- 3. Lista em seções ---------- */
+/* Seção = cartão com seta para baixo. Texto = linha simples com ›. */
+#contentList.is-grouped .list-group {
+    border: 1px solid var(--n-border) !important; border-radius: 14px; margin: 10px 0;
+    background: var(--n-surface);
+}
+#contentList.is-grouped .list-group-sum { padding: 0.95rem 0.9rem 0.95rem 1rem; border-radius: 14px; }
+.list-group-chev {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: color-mix(in srgb, var(--n-accent) 13%, transparent); color: var(--n-accent);
+    transform: none !important;
+}
+.list-group-chev .lg-chev-arrow { display: block; font-size: 1.15rem; line-height: 1; transform: rotate(90deg); transition: transform 0.2s ease; }
+.list-group[open] > .list-group-sum .list-group-chev { background: var(--n-accent); color: #fff; }
+.list-group[open] > .list-group-sum .lg-chev-arrow { transform: rotate(-90deg); }
+#contentList.is-grouped .list-group[open] { border-color: color-mix(in srgb, var(--n-accent) 55%, var(--n-border)) !important; }
+#contentList.is-grouped .list-group[open] > .list-group-sum {
+    background: var(--n-surface); border-bottom: 1px solid var(--n-border); border-radius: 14px 14px 0 0;
+}
+#contentList.is-grouped .list-group-body { border-left: 0; margin: 0; padding: 0.15rem 0.9rem 0.4rem 1rem; }
+#contentList.is-grouped .list-group-body .card-item { padding: 0.8rem 0 !important; }
+@media (max-width: 767px) {
+    #contentList.is-grouped .list-group-sum { font-size: 1.2rem; }
     /* aberta: o nome da seção fica preso no topo enquanto se rola por ela */
-    #contentList.is-grouped .list-group[open] { border-color: color-mix(in srgb, var(--n-accent) 55%, var(--n-border)) !important; }
-    #contentList.is-grouped .list-group[open] > .list-group-sum {
-        position: sticky; top: 0; z-index: 5; background: var(--n-surface);
-        border-bottom: 1px solid var(--n-border); border-radius: 14px 14px 0 0;
-    }
-    #contentList.is-grouped .list-group-body { border-left: 0; margin: 0; padding: 0.15rem 0.9rem 0.4rem 1rem; }
-    #contentList.is-grouped .list-group-body .card-item { padding: 0.8rem 0 !important; }
+    #contentList.is-grouped .list-group[open] > .list-group-sum { position: sticky; top: 100px; z-index: 5; transition: top 0.32s ease; }
+    /* cabeçalho do site recolhido (rolando para baixo): o nome sobe para o topo da tela */
+    body:has(#site-header.header-hidden) #contentList.is-grouped .list-group[open] > .list-group-sum { top: 0; }
     #contentList.is-grouped .list-group-body .ci-title { font-size: 1.05rem; }
 }

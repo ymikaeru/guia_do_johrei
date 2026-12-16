@@ -592,12 +592,12 @@ function onListGroupToggle(det) {
         });
         requestAnimationFrame(() => {
             _listGroupBusy = false;
-            const y = det.getBoundingClientRect().top + window.scrollY - 64;
+            const y = det.getBoundingClientRect().top + window.scrollY - 110;
             window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
         });
-    } else if (det.getBoundingClientRect().top < 56) {
+    } else if (det.getBoundingClientRect().top < 104) {
         // Fechou pelo cabeçalho preso no topo: volta a lista para a seção.
-        const y = det.getBoundingClientRect().top + window.scrollY - 64;
+        const y = det.getBoundingClientRect().top + window.scrollY - 110;
         window.scrollTo({ top: Math.max(0, y) });
     }
 }
