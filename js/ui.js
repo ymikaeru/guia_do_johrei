@@ -137,7 +137,7 @@ function parseEstudoSections(content) {
     //   continuation turns by the same interlocutor (very common in JK
     //   transcripts): "Relato/Comentário/Explicação/Afirmação do fiel",
     //   plus the "Pergunta da fiel" typo variant.
-    const Q_MARKER = /(?:\*\*\s*\(?\s*(?:Pergunta(?:\s+do\s+(?:Fiel|Ministrante))?|Interlocutor|Fala\s+do\s+[Ff]iel)\s*\)?\s*:?\s*\*\*|Pergunta\s+do\s+(?:Fiel|Ministrante)|Fala\s+do\s+[Ff]iel|(?:Relato|Coment[áa]rio|Explica[çc][aã]o|Afirma[çc][aã]o)\s+do\s+[Ff]iel|Pergunta\s+da\s+[Ff]iel)/i;
+    const Q_MARKER = /(?:\*\*\s*\(?\s*(?:Pergunta(?:\s+do\s+(?:Fiel|Ministrante))?|Interlocutor|Fala\s+do\s+[Ff]iel)\s*:?\s*\)?\s*:?\s*\*\*|Pergunta\s+do\s+(?:Fiel|Ministrante)|Fala\s+do\s+[Ff]iel|(?:Relato|Coment[áa]rio|Explica[çc][aã]o|Afirma[çc][aã]o)\s+do\s+[Ff]iel|Pergunta\s+da\s+[Ff]iel)/i;
 
     // Standard A markers covering plain and markdown-bold variants:
     //   plain   : "Resposta de Meishu-Sama", "Orientação de Meishu-Sama",
@@ -145,11 +145,13 @@ function parseEstudoSections(content) {
     //   bold    : "**Meishu-Sama:**", "**(Meishu-Sama)**",
     //             "**(Orientação de Meishu-sama)**", "**Resposta de Meishu-Sama:**"
     //   short   : "**(Orientação)**", "**(Resposta)**"  (no "de Meishu-Sama")
+    //   colon inside the parenthesis also counts: "**(Meishu-sama:)**",
+    //   "**(Pergunta do Fiel:)**" — otherwise "**(" and ":)**" leak into the text.
     // Plain variants reject the article-header pattern `: "TITLE"` (colon then
     // horizontal whitespace then opening quote) so headers like
     // `Orientação de Meishu-Sama: "Ponto vital..."` are not misread as markers.
     // Bare `Resposta de Meishu-Sama:` ending a line still matches (answer marker).
-    const A_STANDARD = /(?:\*\*\s*\(?\s*(?:(?:Resposta|Orienta[çc][aã]o|Ensinamento|Palavras)\s+de\s+)?Meishu-[Ss]ama\s*\)?\s*:?\s*\*\*|\*\*\s*\(\s*(?:Resposta|Orienta[çc][aã]o)\s*\)\s*\*\*|(?:Resposta|Orienta[çc][aã]o|Palavras)\s+de\s+Meishu-Sama(?!:[ \t]+"))/i;
+    const A_STANDARD = /(?:\*\*\s*\(?\s*(?:(?:Resposta|Orienta[çc][aã]o|Ensinamento|Palavras)\s+de\s+)?Meishu-[Ss]ama\s*:?\s*\)?\s*:?\s*\*\*|\*\*\s*\(\s*(?:Resposta|Orienta[çc][aã]o)\s*:?\s*\)\s*\*\*|(?:Resposta|Orienta[çc][aã]o|Palavras)\s+de\s+Meishu-Sama(?!:[ \t]+"))/i;
 
     // Orphan heuristic: a standalone "Ensinamento de Meishu-Sama" line
     // (not followed by colon + title, not part of the article header at pos 0)
@@ -315,6 +317,9 @@ function formatEstudoBody(text, searchQuery, focusPoints) {
 
 function formatBodyText(text, searchQuery, focusPoints) {
     if (!text) return '';
+    // Escapes de markdown que vieram no texto ("1\." em títulos numerados,
+    // "\[" e "\]"): mostra só o sinal, sem a barra invertida.
+    text = text.replace(/\\([.\[\]])/g, '$1');
     const lines = text.split('\n');
     const highlight = (str) => {
         let result = str;
