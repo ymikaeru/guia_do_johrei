@@ -2588,11 +2588,8 @@ html {
 .mq:hover .mq-src { text-decoration: underline; text-underline-offset: 3px; }
 .mq-list { grid-column: 1 / -1; margin: 1.75rem 0 0.5rem; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--n-accent); }
 .mq-list .mq-text { font-size: 1.3rem; }
-#modalQuote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--n-border); }
-.mq-reader .mq-text { font-size: 1.45rem; }
 .card-item.is-read .ci-title { opacity: 0.62; }
 .ci-read { font-size: 0.8rem; color: var(--n-accent); margin-right: 0.35rem; }
-@media print { #modalQuote { display: none !important; } }
 
 /* ---------- Lista: seções que abrem ao toque + linhas mais compactas ---------- */
 .list-group { grid-column: 1 / -1; border-top: 1px solid var(--n-border); }

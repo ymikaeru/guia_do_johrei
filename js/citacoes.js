@@ -78,15 +78,6 @@
         else openModal(-1, item);
     };
 
-    // Fim do artigo: uma frase de outro ensinamento, de preferência ainda não lido.
-    window.renderModalQuote = function (item) {
-        const el = document.getElementById('modalQuote');
-        if (!el) return;
-        const q = item && pick(item.id, [item.id]);
-        el.innerHTML = q ? html(q, 'mq-reader') : '';
-        el.classList.toggle('hidden', !q);
-    };
-
     // Meio da lista de uma aba.
     window.listQuoteHtml = function (tab) {
         const q = pick('lista:' + tab, []);
