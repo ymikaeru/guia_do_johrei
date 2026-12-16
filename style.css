@@ -2611,7 +2611,11 @@ html {
 #contentList .card-item > .ci-header { grid-column: 2; grid-row: 1; }
 #contentList .card-item > .ci-title { grid-column: 1; grid-row: 1; margin: 0; }
 #contentList .card-item > .ci-tags { grid-column: 1 / -1; grid-row: 2; }
-#contentList.cross-tab-list .card-item { display: flex !important; }
+/* listas com rótulo de seção (Mapa, busca): rótulo em cima, título embaixo, tudo à esquerda */
+#contentList.cross-tab-list .card-item { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+#contentList.cross-tab-list .card-item > .ci-header { grid-column: 1 / -1; grid-row: 1; justify-content: space-between; }
+#contentList.cross-tab-list .card-item > .ci-title { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+#contentList.cross-tab-list .card-item > .ci-tags { grid-row: 3; }
 
 /* ---------- Abas do topo: um nível só, texto legível (sem caixa alta espaçada) ---------- */
 nav#tabsContainer { gap: 4px !important; padding-bottom: 10px !important; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
