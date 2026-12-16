@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Padrões de tradução — Guia do Johrei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Outfit:wght@400;500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+    :root { --bg:#F8F7F3; --surface:#fff; --border:#E6E2D8; --text:#22201B; --muted:#77736A; --accent:#B8860B; --soft:#F4EEDC; --ok:#2E7D4F; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; font-size:16px; line-height:1.5; }
+    header { position:sticky; top:0; z-index:5; background:rgba(248,247,243,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    .bar { max-width:980px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+    h1 { font-family:'Crimson Pro',serif; font-weight:500; font-size:1.5rem; margin:0; flex:1 1 260px; }
+    .prog { color:var(--muted); font-size:.9rem; }
+    button, .btn { font:inherit; cursor:pointer; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:9px 16px; }
+    button:hover { border-color:var(--accent); color:var(--accent); }
+    button.primary { background:var(--text); color:#fff; border-color:var(--text); }
+    button.primary:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+    main { max-width:980px; margin:0 auto; padding:20px 20px 80px; }
+    .tools { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    input[type=text], input[type=search], textarea { font:inherit; border:1px solid var(--border); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--text); min-width:0; }
+    input:focus, textarea:focus { outline:2px solid var(--soft); border-color:var(--accent); }
+    #busca { flex:1 1 240px; }
+    .filtros { display:flex; gap:6px; }
+    .filtros button.on { background:var(--soft); border-color:var(--accent); color:var(--accent); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin-bottom:14px; }
+    .card.decidido { border-left:4px solid var(--ok); }
+    .topo { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; }
+    .jp { font-family:'Noto Serif JP',serif; font-size:1.55rem; }
+    .ro { color:var(--muted); font-style:italic; }
+    .cont { color:var(--muted); font-size:.88rem; margin-left:auto; }
+    .exjp { font-family:'Noto Serif JP',serif; color:var(--muted); font-size:.88rem; margin:6px 0 12px; }
+    .var { display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; align-items:start; padding:10px 12px; border-radius:12px; cursor:pointer; }
+    .var:hover { background:var(--bg); }
+    .var.sel { background:var(--soft); }
+    .var input { margin-top:5px; accent-color:var(--accent); width:17px; height:17px; }
+    .nome { font-family:'Crimson Pro',serif; font-size:1.2rem; }
+    .n { color:var(--muted); font-size:.88rem; white-space:nowrap; padding-top:4px; }
+    .ex { grid-column:2 / 4; color:var(--muted); font-size:.86rem; }
+    .ex code { color:var(--accent); font-family:inherit; }
+    .outro { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; }
+    .outro input[type=text] { flex:1 1 220px; }
+    .nota { width:100%; margin-top:8px; min-height:42px; resize:vertical; font-size:.92rem; }
+    .live { color:var(--muted); font-size:.86rem; padding:0 12px 4px 41px; }
+    .rem { margin-left:auto; font-size:.85rem; padding:5px 12px; }
+    details.novo { background:var(--surface); border:1px dashed var(--accent); border-radius:16px; padding:14px 20px; margin-bottom:18px; }
+    details.novo summary { cursor:pointer; font-weight:500; color:var(--accent); }
+    .form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .form .full { grid-column:1 / 3; }
+    .form label { font-size:.85rem; color:var(--muted); display:block; margin-bottom:3px; }
+    .form input { width:100%; }
+    #aviso { color:var(--muted); font-size:.9rem; margin:10px 0 0; }
+    .vazio { text-align:center; color:var(--muted); padding:40px 0; }
+    @media (max-width:640px) { .form { grid-template-columns:1fr; } .form .full { grid-column:auto; } .cont { margin-left:0; width:100%; } .ex { grid-column:1 / 4; } }
+</style>
+</head>
+<body>
+<header>
+    <div class="bar">
+        <h1>Padrões de tradução</h1>
+        <span class="prog" id="prog"></span>
+        <button id="importar" title="Carregar um arquivo de padrões salvo antes">Abrir arquivo</button>
+        <button class="primary" id="exportar">Salvar padrões</button>
+        <input type="file" id="arquivo" accept="application/json" hidden>
+    </div>
+</header>
+<main>
+    <details class="novo" id="novo">
+        <summary>+ Acrescentar um termo</summary>
+        <div class="form">
+            <div><label for="nJp">Termo em japonês</label><input type="text" id="nJp" placeholder="例：浄化" lang="ja"></div>
+            <div><label for="nRo">Leitura (opcional)</label><input type="text" id="nRo" placeholder="jōka"></div>
+            <div class="full"><label for="nVar">Traduções a comparar, separadas por vírgula</label><input type="text" id="nVar" placeholder="purificação, limpeza"></div>
+            <div class="full"><button class="primary" id="nAdd">Contar e acrescentar</button> <span id="aviso"></span></div>
+        </div>
+    </details>
+
+    <div class="tools">
+        <input type="search" id="busca" placeholder="Buscar termo ou tradução…">
+        <div class="filtros">
+            <button data-f="todos" class="on">Todos</button>
+            <button data-f="pendentes">A decidir</button>
+            <button data-f="decididos">Decididos</button>
+        </div>
+    </div>
+    <div id="lista"></div>
+</main>
+
+<script>
+(function () {
+    'use strict';
+    const KEY = 'johrei_padroes_termos';
+    const TABS = ['fundamentos', 'pratica', 'por_regiao', 'critica_farmacologica', 'estudo_detalhado', 'estudo_aprofundado'];
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    let termos = [];        // do levantamento + acrescentados
+    let escolhas = {};      // jp -> { padrao, nota }
+    let extras = [];        // termos acrescentados pela pessoa
+    let filtro = 'todos';
+    let artigos = null;     // [{id, jp, pt}] carregado sob demanda
+
+    try {
+        const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+        escolhas = s.escolhas || {};
+        extras = s.extras || [];
+    } catch (e) {}
+    const persist = () => localStorage.setItem(KEY, JSON.stringify({ escolhas, extras }));
+
+    /* ---------- Artigos (para contar termos novos e traduções digitadas) ---------- */
+    async function loadArtigos() {
+        if (artigos) return artigos;
+        const out = [];
+        for (const t of TABS) {
+            const d = await (await fetch('../data/tab_' + t + '.json', { cache: 'no-cache' })).json();
+            (d.sub_abas || []).forEach(s => (s.categorias || []).forEach(c => (c.artigos || []).forEach(a => {
+                const jk = Object.keys(a).find(k => /jp|ja/.test(k) && /cont/.test(k) && typeof a[k] === 'string');
+                const jp = jk ? a[jk].split('\n').filter(l => /[ぁ-ん]/.test(l)).join('\n') : '';
+                const pt = (a.conteudo || a.content_pt || '').toLowerCase();
+                if (jp && pt) out.push({ id: a.id, jp, pt });
+            })));
+        }
+        artigos = out;
+        return out;
+    }
+    // Em quantos artigos que têm o termo japonês aparece a tradução `pt`.
+    function contar(jp, pt) {
+        const alvo = pt.trim().toLowerCase();
+        if (!alvo || !artigos) return null;
+        const com = artigos.filter(a => a.jp.includes(jp));
+        const hit = com.filter(a => a.pt.includes(alvo));
+        let ex = '', em = '';
+        if (hit.length) {
+            const k = hit[0].pt.indexOf(alvo);
+            ex = '…' + hit[0].pt.slice(Math.max(0, k - 70), k + alvo.length + 70).replace(/\n/g, ' ') + '…';
+            em = hit[0].id;
+        }
+        return { artigos: hit.length, de: com.length, exemplo: ex, em };
+    }
+
+    /* ---------- Desenho ---------- */
+    function marca(ex, nome) {
+        const raiz = nome.split(/[ /]/)[0].toLowerCase().slice(0, 6);
+        const e = esc(ex);
+        const k = e.toLowerCase().indexOf(raiz);
+        return k < 0 ? e : e.slice(0, k) + '<code>' + e.slice(k, k + raiz.length) + '</code>' + e.slice(k + raiz.length);
+    }
+    function card(t) {
+        const esc_ = escolhas[t.jp] || {};
+        const nomes = t.variantes.map(v => v.nome);
+        const outro = esc_.padrao && !nomes.includes(esc_.padrao);
+        const vars = t.variantes.map(v =>
+            '<label class="var' + (esc_.padrao === v.nome ? ' sel' : '') + '">' +
+                '<input type="radio" name="r-' + esc(t.jp) + '" value="' + esc(v.nome) + '"' + (esc_.padrao === v.nome ? ' checked' : '') + '>' +
+                '<span class="nome">' + esc(v.nome) + '</span>' +
+                '<span class="n">' + v.artigos + ' artigo' + (v.artigos === 1 ? '' : 's') + '</span>' +
+                (v.exemplo ? '<span class="ex">' + marca(v.exemplo, v.nome) + ' <span>(' + esc(v.em) + ')</span></span>' : '') +
+            '</label>').join('');
+        return '<section class="card' + (esc_.padrao ? ' decidido' : '') + '" data-jp="' + esc(t.jp) + '">' +
+            '<div class="topo"><span class="jp" lang="ja">' + esc(t.jp) + '</span><span class="ro">' + esc(t.romaji || '') + '</span>' +
+                '<span class="cont">' + t.artigos + ' artigos · ' + t.ocorrencias + ' ocorrências</span>' +
+                (t.extra ? '<button class="rem" data-rem="' + esc(t.jp) + '">Remover</button>' : '') + '</div>' +
+            (t.exemploJp ? '<div class="exjp" lang="ja">' + esc(t.exemploJp) + '</div>' : '') +
+            (vars || '<div class="live" style="padding-left:12px">Nenhuma das traduções informadas aparece nos artigos.</div>') +
+            '<div class="outro">' +
+                '<input type="radio" name="r-' + esc(t.jp) + '" value="__outro"' + (outro ? ' checked' : '') + ' style="accent-color:var(--accent);width:17px;height:17px">' +
+                '<input type="text" class="outroTxt" placeholder="Outra tradução…" value="' + (outro ? esc(esc_.padrao) : '') + '">' +
+            '</div><div class="live"></div>' +
+            '<textarea class="nota" placeholder="Observação (quando usar, exceções…)">' + esc(esc_.nota || '') + '</textarea>' +
+        '</section>';
+    }
+    function render() {
+        const q = $('busca').value.trim().toLowerCase();
+        const todos = termos.concat(extras);
+        const vis = todos.filter(t => {
+            const dec = !!(escolhas[t.jp] && escolhas[t.jp].padrao);
+            if (filtro === 'pendentes' && dec) return false;
+            if (filtro === 'decididos' && !dec) return false;
+            if (!q) return true;
+            return (t.jp + ' ' + (t.romaji || '') + ' ' + t.variantes.map(v => v.nome).join(' ')).toLowerCase().includes(q);
+        });
+        $('lista').innerHTML = vis.map(card).join('') || '<p class="vazio">Nenhum termo neste filtro.</p>';
+        const n = todos.filter(t => escolhas[t.jp] && escolhas[t.jp].padrao).length;
+        $('prog').textContent = n + ' de ' + todos.length + ' decididos';
+    }
+    function setPadrao(jp, valor) {
+        escolhas[jp] = escolhas[jp] || {};
+        if (valor) escolhas[jp].padrao = valor; else delete escolhas[jp].padrao;
+        persist();
+    }
+
+    /* ---------- Eventos ---------- */
+    $('lista').addEventListener('change', e => {
+        const sec = e.target.closest('.card');
+        if (!sec) return;
+        const jp = sec.dataset.jp;
+        if (e.target.type === 'radio') {
+            if (e.target.value === '__outro') {
+                const txt = sec.querySelector('.outroTxt');
+                txt.focus();
+                setPadrao(jp, txt.value.trim());
+            } else {
+                setPadrao(jp, e.target.value);
+            }
+            const y = window.scrollY; render(); window.scrollTo(0, y);
+        }
+    });
+    $('lista').addEventListener('input', async e => {
+        const sec = e.target.closest('.card');
+        if (!sec) return;
+        const jp = sec.dataset.jp;
+        if (e.target.classList.contains('nota')) {
+            escolhas[jp] = escolhas[jp] || {};
+            escolhas[jp].nota = e.target.value;
+            persist();
+        }
+        if (e.target.classList.contains('outroTxt')) {
+            const v = e.target.value.trim();
+            sec.querySelector('input[value="__outro"]').checked = !!v;
+            sec.querySelectorAll('.var').forEach(l => l.classList.remove('sel'));
+            setPadrao(jp, v);
+            sec.classList.toggle('decidido', !!v);
+            const live = sec.querySelector('.live');
+            if (!v) { live.textContent = ''; return; }
+            await loadArtigos();
+            const c = contar(jp, v);
+            if (e.target.value.trim() !== v) return;
+            live.textContent = c.artigos
+                ? 'Já aparece em ' + c.artigos + ' de ' + c.de + ' artigos com o termo. ' + c.exemplo
+                : 'Ainda não aparece em nenhum dos ' + c.de + ' artigos com o termo: seria uma tradução nova.';
+            const todos = termos.concat(extras);
+            $('prog').textContent = todos.filter(t => escolhas[t.jp] && escolhas[t.jp].padrao).length + ' de ' + todos.length + ' decididos';
+        }
+    });
+    $('lista').addEventListener('click', e => {
+        const jp = e.target.dataset && e.target.dataset.rem;
+        if (!jp) return;
+        extras = extras.filter(t => t.jp !== jp);
+        delete escolhas[jp];
+        persist(); render();
+    });
+    $('busca').addEventListener('input', render);
+    document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+        filtro = b.dataset.f;
+        document.querySelectorAll('.filtros button').forEach(x => x.classList.toggle('on', x === b));
+        render();
+    }));
+
+    $('nAdd').addEventListener('click', async () => {
+        const jp = $('nJp').value.trim();
+        const aviso = $('aviso');
+        if (!jp) { aviso.textContent = 'Escreva o termo em japonês.'; return; }
+        if (termos.concat(extras).some(t => t.jp === jp)) { aviso.textContent = 'Esse termo já está na lista.'; return; }
+        aviso.textContent = 'Contando nos artigos…';
+        await loadArtigos();
+        const com = artigos.filter(a => a.jp.includes(jp));
+        if (!com.length) { aviso.textContent = 'Esse termo não aparece em nenhum artigo do Guia.'; return; }
+        const variantes = $('nVar').value.split(',').map(s => s.trim()).filter(Boolean).map(nome => {
+            const c = contar(jp, nome);
+            return { nome, artigos: c.artigos, exemplo: c.exemplo, em: c.em };
+        }).filter(v => v.artigos).sort((a, b) => b.artigos - a.artigos);
+        const k = com[0].jp.indexOf(jp);
+        extras.push({
+            jp, romaji: $('nRo').value.trim(), extra: true, artigos: com.length,
+            ocorrencias: com.reduce((n, a) => n + a.jp.split(jp).length - 1, 0),
+            variantes, exemploJp: '…' + com[0].jp.slice(Math.max(0, k - 40), k + jp.length + 40).replace(/\n/g, ' ') + '…'
+        });
+        persist();
+        $('nJp').value = $('nRo').value = $('nVar').value = '';
+        aviso.textContent = 'Acrescentado: ' + jp + ' (' + com.length + ' artigos).';
+        filtro = 'todos';
+        document.querySelectorAll('.filtros button').forEach(x => x.classList.toggle('on', x.dataset.f === 'todos'));
+        render();
+        const el = document.querySelector('.card[data-jp="' + CSS.escape(jp) + '"]');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Salvar: baixa um arquivo com as decisões, que depois é aplicado ao site.
+    $('exportar').addEventListener('click', () => {
+        const todos = termos.concat(extras);
+        const out = {
+            salvo: new Date().toISOString().slice(0, 10),
+            padroes: todos.filter(t => escolhas[t.jp] && escolhas[t.jp].padrao).map(t => ({
+                jp: t.jp, romaji: t.romaji || '', padrao: escolhas[t.jp].padrao, nota: escolhas[t.jp].nota || '',
+                variantes_atuais: t.variantes.map(v => ({ nome: v.nome, artigos: v.artigos }))
+            })),
+            a_decidir: todos.filter(t => !(escolhas[t.jp] && escolhas[t.jp].padrao)).map(t => t.jp),
+            _estado: { escolhas, extras }
+        };
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+        a.download = 'padroes-termos.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+    });
+    $('importar').addEventListener('click', () => $('arquivo').click());
+    $('arquivo').addEventListener('change', async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+            const d = JSON.parse(await f.text());
+            if (d._estado) { escolhas = d._estado.escolhas || {}; extras = d._estado.extras || []; }
+            else (d.padroes || []).forEach(p => { escolhas[p.jp] = { padrao: p.padrao, nota: p.nota || '' }; });
+            persist(); render();
+        } catch (err) { alert('Não consegui ler esse arquivo.'); }
+        e.target.value = '';
+    });
+
+    fetch('termos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+        termos = d.termos || [];
+        // Decisões já guardadas em revisao/padroes-termos.json entram se ainda não há nada no navegador.
+        return fetch('padroes-termos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    }).then(p => {
+        if (p && p._estado && !Object.keys(escolhas).length && !extras.length) {
+            escolhas = p._estado.escolhas || {}; extras = p._estado.extras || []; persist();
+        }
+        render();
+    }).catch(() => { $('lista').innerHTML = '<p class="vazio">Não consegui carregar o levantamento (revisao/termos.json).</p>'; });
+})();
+</script>
+</body>
+</html>
