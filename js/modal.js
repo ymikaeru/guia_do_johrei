@@ -310,6 +310,7 @@ function openModal(i, explicitItem = null, highlightQuery = null) {
 
     renderRelatedItems(item);
     renderNextInSequence();
+    if (typeof renderModalQuote === 'function') renderModalQuote(item);
     initImmersiveMode();
     updateSpeechRateUI();
 

@@ -2573,3 +2573,42 @@ html {
     color: rgba(255, 252, 245, 0.62);
     border-color: rgba(255, 252, 245, 0.20);
 }
+
+/* ---------- Citações de Meishu-Sama (js/citacoes.js) ---------- */
+.mq { display: block; text-decoration: none; color: var(--n-text); cursor: pointer; }
+.mq-text { display: block; font-family: 'Crimson Pro', 'Noto Serif JP', serif; font-style: italic; line-height: 1.4; text-wrap: pretty; }
+.mq-src { display: block; margin-top: 0.6rem; font-family: 'Outfit', sans-serif; font-size: 0.8125rem; font-weight: 500; color: var(--n-accent); }
+.mq:hover .mq-src { text-decoration: underline; text-underline-offset: 3px; }
+.mq-list { grid-column: 1 / -1; margin: 1.25rem 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--n-accent); }
+.mq-list .mq-text { font-size: 1.3rem; }
+#modalQuote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--n-border); }
+.mq-reader .mq-text { font-size: 1.45rem; }
+.card-item.is-read .ci-title { opacity: 0.62; }
+.ci-read { font-size: 0.8rem; color: var(--n-accent); margin-right: 0.35rem; }
+@media print { #modalQuote { display: none !important; } }
+
+/* ---------- Lista: seções que abrem ao toque + linhas mais compactas ---------- */
+.list-group { grid-column: 1 / -1; border-top: 1px solid var(--n-border); }
+.list-group:last-of-type { border-bottom: 1px solid var(--n-border); }
+.list-group-sum {
+    display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0.25rem; cursor: pointer; list-style: none;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif; font-size: 1.3rem; line-height: 1.25; color: var(--n-text);
+}
+.list-group-sum::-webkit-details-marker { display: none; }
+.list-group-sum:hover .list-group-name { color: var(--n-accent); }
+.list-group-name { flex: 1; min-width: 0; }
+.list-group-count { font-family: 'Outfit', sans-serif; font-size: 0.8125rem; color: var(--n-muted); white-space: nowrap; }
+.list-group-chev { font-size: 1.25rem; color: var(--n-muted); transition: transform 0.2s ease; }
+.list-group[open] > .list-group-sum .list-group-chev { transform: rotate(90deg); }
+.list-group[open] > .list-group-sum { color: var(--n-accent); }
+.list-group-body { padding: 0 0 1rem 1rem; border-left: 2px solid var(--n-accent-soft, var(--n-border)); margin: 0 0 0.75rem 0.25rem; }
+.list-group-body .card-item:first-child { border-top: none !important; }
+.list-group-body .card-item:last-child { border-bottom: none !important; }
+#contentList.is-grouped .sub-aba-heading { margin: 36px 0 10px; }
+#contentList.is-grouped .sub-aba-heading:first-child { margin-top: 8px; }
+/* título e ações na mesma linha (antes as ações ocupavam uma linha própria acima do título) */
+#contentList .card-item { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.25rem !important; align-items: center; padding: 0.7rem 0 !important; }
+#contentList .card-item > .ci-header { grid-column: 2; grid-row: 1; }
+#contentList .card-item > .ci-title { grid-column: 1; grid-row: 1; margin: 0; }
+#contentList .card-item > .ci-tags { grid-column: 1 / -1; grid-row: 2; }
+#contentList.cross-tab-list .card-item { display: flex !important; }

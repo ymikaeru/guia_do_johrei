@@ -124,7 +124,7 @@
         }));
         return out;
     }
-    const readIds = () => new Set((STATE.readingHistory || []).map(h => h.id));
+    const readIds = () => STATE.readIds || new Set((STATE.readingHistory || []).map(h => h.id));
 
     async function openItem(id) {
         let item = STATE.globalData && STATE.globalData[id];
@@ -164,7 +164,7 @@
                 '</section>' +
             '</div>' +
             '<div class="hv-strip" id="hvStrip"></div>' +
-            '<div class="hv-sec"><h2>Estudo do Ponto Focal</h2></div>' +
+            '<div class="hv-sec"><h2>Estudo do Ponto Focal</h2><p class="hv-total" id="hvTotal"></p></div>' +
             '<ol class="hv-trail" id="hvTrail"><li class="hv-step"><div class="hv-step-btn hv-skeleton">…</div></li></ol>';
 
         view.addEventListener('click', onClick);
@@ -336,20 +336,52 @@
         const d = Math.floor((Date.now() - t) / 864e5);
         return d <= 0 ? 'hoje' : d === 1 ? 'ontem' : 'há ' + d + ' dias';
     }
+    function nextAfter(id) {
+        const read = readIds();
+        for (const t of Object.values(STATE.tabStructure || {})) {
+            if (!t || !t.sub_abas) continue;
+            const all = flat(t);
+            const i = all.findIndex(a => a.id === id);
+            if (i >= 0) return all.slice(i + 1).find(a => !read.has(a.id)) || null;
+        }
+        return null;
+    }
     function refreshHistory() {
         const el = $('hvStrip');
         if (!el) return;
         const h = (STATE.readingHistory || []).slice(0, 4);
+        // Onde a pessoa parou: o artigo seguinte ao último lido, na mesma seção.
+        const nx = h.length ? nextAfter(h[0].id) : null;
         el.innerHTML = h.length
-            ? '<section class="hv-panel"><p class="hv-eyebrow">Histórico</p><ul class="hv-list">' +
+            ? '<section class="hv-panel"><p class="hv-eyebrow">Histórico</p>' +
+                (nx ? '<a class="hv-cont" href="?id=' + encodeURIComponent(nx.id) + '" data-hv="item" data-id="' + esc(nx.id) + '">' +
+                    '<small>Próximo artigo</small><span>' + esc(title(nx)) + '</span><i aria-hidden="true">→</i></a>' : '') +
+                '<ul class="hv-list">' +
                 h.map(x => '<li><a href="?id=' + encodeURIComponent(x.id) + '" data-hv="item" data-id="' + esc(x.id) + '">' + esc(x.title) +
                     '<small>' + since(x.time) + '</small></a></li>').join('') + '</ul></section>'
             : '';
         refreshProgress();
+        refreshTotal();
     }
 
     /* ---------- Estudo do Ponto Focal ---------- */
     let steps = [];
+
+    // "x lidos · N ensinamentos": o total só é mostrado depois que todas as abas carregaram.
+    let totalReady = false;
+    function refreshTotal() {
+        const el = $('hvTotal');
+        if (!el || !totalReady) return;
+        const ids = Object.keys(STATE.globalData || {});
+        const read = readIds();
+        const n = ids.filter(id => read.has(id)).length;
+        el.textContent = (n ? n.toLocaleString('pt-BR') + ' lido' + (n !== 1 ? 's' : '') + ' · ' : '') + ids.length.toLocaleString('pt-BR') + ' ensinamentos';
+    }
+    Promise.resolve().then(async () => {
+        for (let i = 0; i < 100 && !(STATE._tabLoading && Object.keys(STATE._tabLoading).length); i++) await new Promise(r => setTimeout(r, 100));
+        try { await Promise.all(Object.values(STATE._tabLoading || {})); } catch (_) {}
+        totalReady = true; refreshHistory();
+    });
 
     function stepMeta(s) {
         const read = readIds();
@@ -393,8 +425,14 @@
         [pratica, fund, aprof].forEach(t => flat(t).forEach(a => { if (!byId[a.id]) byId[a.id] = a; }));
         const literal = (id, q) => !!byId[id] && body(byId[id]).includes(q);
 
-        // Abertura
-        if (literal(HERO.from, HERO.quote)) {
+        // Abertura: na primeira visita, a frase da metralhadora; depois que a
+        // pessoa já leu algo, uma frase de um ensinamento que ela ainda não abriu.
+        const hq = (STATE.readIds && STATE.readIds.size && typeof pickMeishuQuote === 'function') ? pickMeishuQuote('home', []) : null;
+        if (hq && hq.id !== HERO.from) {
+            $('hvHero').innerHTML =
+                '<blockquote>“' + esc(hq.text) + '”</blockquote>' +
+                '<a class="hv-link hv-more" href="?id=' + encodeURIComponent(hq.id) + '" data-hv="item" data-id="' + esc(hq.id) + '">' + esc(title(hq.item)) + ' →</a>';
+        } else if (literal(HERO.from, HERO.quote)) {
             $('hvHero').innerHTML =
                 '<blockquote>“' + esc(HERO.quote) + '”</blockquote>' +
                 (literal(HERO.from, HERO.lead) ? '<p class="hv-lead">“' + esc(HERO.lead) + '”</p>' : '') +
