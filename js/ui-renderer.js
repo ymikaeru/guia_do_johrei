@@ -146,9 +146,15 @@ function renderTabs() {
     // logo abaixo (renderTabScopeSwitcher).
     let html = '';
     if (STATE.data) {
-        html = TAB_GROUPS.map(group => {
+        // Tela inicial (js/home.js): primeira aba. Enquanto está aberta,
+        // nenhuma outra aba aparece como ativa.
+        const homeActive = !!STATE.homeOpen && !isSearchActive;
+        html = `<button onclick="openHome()" class="tab-btn ${homeActive
+            ? 'border-cat-dark text-cat-dark'
+            : 'border-transparent hover:text-black dark:hover:text-white text-gray-400'}">Início</button>`;
+        html += TAB_GROUPS.map(group => {
             const groupCatIds = group.cats.map(c => c.id);
-            const isActive = !isSearchActive && groupCatIds.includes(STATE.activeTab);
+            const isActive = !isSearchActive && !STATE.homeOpen && groupCatIds.includes(STATE.activeTab);
             const target = groupCatIds.includes(STATE.activeTab) ? STATE.activeTab : groupCatIds[0];
             const color = catMap[target]?.color || 'gray-900';
             const activeClass = isActive
@@ -197,6 +203,7 @@ function renderTabs() {
                 ? `${grpLabel} / ${catLabel}`
                 : (grpLabel || catLabel || 'Navegação');
         }
+        if (STATE.homeOpen) triggerLabel = 'Início';
 
         const apCount = STATE.apostilas?.[STATE.mode]?.items?.length || 0;
         const apHidden = apCount === 0 ? 'hidden' : '';
@@ -244,9 +251,15 @@ function renderMobileNavSheet() {
 
     const checkSvg = '<svg class="mobile-nav-item-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
-    let html = '';
+    const homeOn = !!STATE.homeOpen;
+    let html = `<div class="mobile-nav-group-items is-standalone">
+        <button onclick="closeMobileNavSheet(); openHome();" class="mobile-nav-item${homeOn ? ' is-active' : ''} is-standalone" role="menuitem" aria-current="${homeOn ? 'page' : 'false'}">
+            <span class="mobile-nav-item-check-slot" aria-hidden="true">${homeOn ? checkSvg : ''}</span>
+            <span class="mobile-nav-item-label">Início</span>
+            ${homeOn ? '<span class="mobile-nav-item-current-dot" aria-label="Página atual"></span>' : ''}
+        </button></div>`;
     TAB_GROUPS.forEach(group => {
-        const groupActive = group.cats.some(c => c.id === STATE.activeTab);
+        const groupActive = !homeOn && group.cats.some(c => c.id === STATE.activeTab);
         // Quando o grupo tem só um cat com o mesmo nome (ex.: Mapa/Mapa),
         // oculta o cabeçalho redundante e mostra só o item.
         const redundantHeader = group.cats.length === 1 && group.cats[0].label === group.label;
@@ -255,7 +268,7 @@ function renderMobileNavSheet() {
         }
         html += `<div class="mobile-nav-group-items${redundantHeader ? ' is-standalone' : ''}">`;
         group.cats.forEach(c => {
-            const active = STATE.activeTab === c.id;
+            const active = !homeOn && STATE.activeTab === c.id;
             html += `<button onclick="selectMobileNavItem('${c.id}')" class="mobile-nav-item${active ? ' is-active' : ''}${redundantHeader ? ' is-standalone' : ''}" role="menuitem" aria-current="${active ? 'page' : 'false'}">
                 <span class="mobile-nav-item-check-slot" aria-hidden="true">${active ? checkSvg : ''}</span>
                 <span class="mobile-nav-item-label">${c.label}</span>

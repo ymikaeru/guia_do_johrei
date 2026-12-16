@@ -83,6 +83,7 @@
     <link rel="stylesheet" href="css/theme.css?v=18">
     <link rel="stylesheet" href="css/culto-mensal.css?v=28">
     <link rel="stylesheet" href="css/orientacao-dirigente.css?v=6">
+    <link rel="stylesheet" href="css/home.css?v=1">
 
 </head>
 
@@ -96,7 +97,7 @@
             class="text-[13px] font-sans font-medium text-gray-500 dark:text-gray-400 tracking-wide whitespace-nowrap"><span
                 class="md:hidden">Guia do Johrei</span><span class="hidden md:inline">Johrei : Guia para
                 Ministrantes</span></span>
-        <a href="index.html" aria-label="Início"
+        <a href="index.html" aria-label="Início" onclick="if (typeof openHome === 'function') { event.preventDefault(); openHome(); }"
             class="absolute left-1/2 -translate-x-1/2 transition-transform duration-200 hover:scale-110">
             <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <circle cx="100" cy="100" r="98" fill="#b8860b" />
@@ -519,6 +520,9 @@
             transition-opacity duration-200" aria-hidden="true" onclick="closePurificacaoDropdown()"></div>
 
         <main class="flex-grow px-4 sm:px-8 md:px-12 pb-32 scroll-smooth bg-white dark:bg-[#0a0a0a]" id="mainList">
+
+            <!-- Tela inicial — montada por js/home.js -->
+            <div id="homeView" hidden></div>
 
             <div id="bodyMapContainer" class="hidden pt-4 pb-2 md:pt-6 md:pb-4 lg:py-16">
                 <div class="flex flex-row justify-center items-center gap-12 w-full max-w-7xl mx-auto">
@@ -1129,13 +1133,14 @@
     <script src="js/search-modal.js?v=104"></script>
 
     <!-- Refactored Modules — ui-renderer must load before core (defines renderTabs, renderAlphabet) -->
-    <script src="js/ui-renderer.js?v=181"></script>
-    <script src="js/core.js?v=133"></script>
+    <script src="js/ui-renderer.js?v=182"></script>
+    <script src="js/core.js?v=134"></script>
     <script src="js/filters.js?v=118"></script>
     <script src="js/mobile.js?v=106"></script>
 
     <script src="js/guide.js?v=57"></script>
     <script src="js/main.js?v=110"></script>
+    <script src="js/home.js?v=1"></script>
     <script src="js/analytics-tracker.js?v=104"></script>
     <script src="js/culto-mensal.js?v=32"></script>
     <script src="js/orientacao-dirigente.js?v=8"></script>
