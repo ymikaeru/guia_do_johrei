@@ -29,9 +29,9 @@ Envia o estado do ramo atual, sem histórico e sem a pasta `revisao/`.
    `git tag site-antigo origin/main && git push origin site-antigo`
 2. Guardar os textos atuais do bucket (os arquivos `tab_*.json`,
    `guia_atendimento.json`, `related_v2.json`). Em 16/12/2026 eles eram iguais
-   aos do `main`, com uma exceção: em `pratica_031` ("Sobre o Johrei em
-   Animais") o último parágrafo foi retirado pelo painel. O ramo novo ainda
-   tem esse parágrafo: decidir antes de enviar.
+   aos do `main`, com uma exceção: em `pratica_031` o último parágrafo foi
+   retirado pelo painel (erro de cópia, confirmado pelo usuário); o ramo novo
+   já está sem ele.
 3. Juntar `feat/reader-improvements` ao `main` e enviar (`git push origin main`).
 4. Enviar ao bucket os arquivos de `data/` que mudaram: os seis `tab_*.json`,
    `guia_atendimento.json` e `related_v2.json`.
