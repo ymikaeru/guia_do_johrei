@@ -7,6 +7,7 @@ window.SLUG_ALIASES = {
  "a-purificacao-de-equilibrio-de-meishu-sama": "heikin_6",
  "a-unica-doenca-que-nao-tem-relacao-com-os-ombros-e-a-paralisia-apoplexia": "kata2_0",
  "ao-ministrar-johrei-na-parte-de-tras-da-cabeca-as-toxinas-dissolvidas-podem-ir-para-os-pulmoes-ou-para-o-estomago": "JdokusoIDOU_0",
+ "apoplexia-cerebral": "pontosfocaisvol02_18",
  "cancer-de-utero-e-purificacao-media": "heikin_5",
  "causa-das-toxinas-de-remedios": "pontosfocaisvol02_77",
  "deve-se-avisar-previamente-aos-nao-membros-que-o-johrei-provoca-a-acao-purificadora-das-toxinas-de-medicamentos": "JK13_1",
