@@ -226,6 +226,12 @@ function filterByBodyPoint(pointId, pointName) {
     // Desktop mapa tab: inverse system — show conditions that use this point as focal point
     if (STATE.activeTab === 'mapa' && typeof window.filterSidebarByPoint === 'function') {
         window.filterSidebarByPoint(pointId, pointName);
+        // Tablet (768–1023px): a lista de purificações fica abaixo das figuras
+        // (ver style.css); rola até ela para o clique no ponto ter resposta visível.
+        if (window.innerWidth < 1024) {
+            const side = document.querySelector('#bodyMapContainer .w-72');
+            if (side) setTimeout(() => side.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+        }
         return;
     }
 

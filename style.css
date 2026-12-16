@@ -2701,3 +2701,11 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 
 /* título longo de ensinamento sob a citação: uma linha só */
 .mq-src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* Mapa em tablet (768–1023px): antes a lista de purificações só existia a partir
+   de 1024px, então clicar num ponto não mostrava nada nessa faixa. Aqui ela
+   aparece abaixo das figuras, em largura total, no lugar do botão de filtro. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    #bodyMapContainer .w-72 { display: block !important; width: 100% !important; order: 3; position: static !important; }
+    #bodyMapContainer div:has(> button[onclick="openBodyFilterModal()"]) { display: none !important; }
+}
