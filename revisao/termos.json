@@ -1,0 +1,969 @@
+{
+ "gerado": "2026-12-16",
+ "total_artigos": 1207,
+ "termos": [
+  {
+   "jp": "急所",
+   "romaji": "kyūsho",
+   "artigos": 622,
+   "ocorrencias": 919,
+   "variantes": [
+    {
+     "nome": "ponto vital",
+     "artigos": 622,
+     "vezes": 936,
+     "exemplo": "…o deve ser feito conforme a situação. o mais importante é encontrar o ponto vital e ministrar. onde mais dói — o sofrimento, não é? como existem os pon…",
+     "em": "critica_farmacologica_018"
+    },
+    {
+     "nome": "alvo",
+     "artigos": 12,
+     "vezes": 16,
+     "exemplo": "…em seu curso mais um pouco. o aparecimento da febre se deve a errar o alvo no johrei; errando o alvo, ela aparece ainda mais. se atingir o ponto…",
+     "em": "JK2_22"
+    },
+    {
+     "nome": "ponto principal",
+     "artigos": 4,
+     "vezes": 4,
+     "exemplo": "…ue não sabem o ponto vital e porque colocam força no johrei. esse é o ponto principal. por isso, vocês devem treinar bastante para encontrar o ponto vital…",
+     "em": "kubi_0"
+    }
+   ],
+   "exemploJp": "…擲らかして置くと、色々苦痛があるからね。これは、臨機応変にやる。一番肝腎な事は、急所を見附けてやる。一番痛むなり──苦痛ですね。これは一、二、三、四、と急所がありま…"
+  },
+  {
+   "jp": "薬毒",
+   "romaji": "yakudoku",
+   "artigos": 332,
+   "ocorrencias": 643,
+   "variantes": [
+    {
+     "nome": "toxinas medicinais",
+     "artigos": 239,
+     "vezes": 458,
+     "exemplo": "…a, as pessoas acham que os entorpecentes são assustadores, mas que as toxinas medicinais não são. essa forma de pensar extremamente contraditória é a realidad…",
+     "em": "critica_farmacologica_002"
+    },
+    {
+     "nome": "toxina (sem complemento)",
+     "artigos": 144,
+     "vezes": 372,
+     "exemplo": "…são o gennoshoko e o dokudami. dokudami deve significar \"depósito de toxinas\"... esse dokudami é muito consumido pelas pessoas do mundo da prostit…",
+     "em": "critica_farmacologica_007"
+    },
+    {
+     "nome": "toxina de remédios",
+     "artigos": 59,
+     "vezes": 108,
+     "exemplo": "…s se não houver máculas, ele não consegue encostar. as máculas são as toxinas dos remédios. se houver alguma doença ou dor em algum lugar, basta pensar em quan…",
+     "em": "critica_farmacologica_043"
+    },
+    {
+     "nome": "toxina de medicamentos",
+     "artigos": 31,
+     "vezes": 60,
+     "exemplo": "…acontece frequentemente durante a repurificação. na repurificação, as toxinas dos medicamentos tomados por muito tempo transformam-se em tosse e catarro e também s…",
+     "em": "kata1_3"
+    },
+    {
+     "nome": "veneno dos remédios",
+     "artigos": 2,
+     "vezes": 2,
+     "exemplo": "…a surpresa e diz: \"sério?\". no entanto, mesmo duas ou três xícaras do veneno dos remédios fitoterápicos orientais são algo terrível. assim, a vida dos…",
+     "em": "critica_farmacologica_007"
+    }
+   ],
+   "exemploJp": "…①麻薬は急激に効果を奏し、他の薬はジリジリ来るため、麻　　薬は恐ろしいが、薬毒は恐ろしくないという、甚だ矛盾した考えが有りの儘の姿である。（御教え集一四号　八…"
+  },
+  {
+   "jp": "固まり",
+   "romaji": "katamari",
+   "artigos": 247,
+   "ocorrencias": 447,
+   "variantes": [
+    {
+     "nome": "nódulo",
+     "artigos": 115,
+     "vezes": 215,
+     "exemplo": "…os pontos vitais do johrei\" (15 de janeiro de 1952) \"deve haver algum nódulo em algum lugar. o local mais endurecido... é o mais quente. tem febre…",
+     "em": "JK1_2"
+    },
+    {
+     "nome": "induração",
+     "artigos": 84,
+     "vezes": 201,
+     "exemplo": "…e acumulou ao redor do estômago, infiltrou-se gradativamente e formou indurações. com o fortalecimento da purificação, isso retorna ao estômago. e…",
+     "em": "critica_farmacologica_007"
+    },
+    {
+     "nome": "solidificação",
+     "artigos": 30,
+     "vezes": 55,
+     "exemplo": "…stamos ministrando.\" orientação de meishu-sama \"deve haver um nódulo (solidificação) em algum lugar. o local mais enrijecido... é o mais quente. tem fe…",
+     "em": "JK2_3"
+    },
+    {
+     "nome": "caroço",
+     "artigos": 13,
+     "vezes": 24,
+     "exemplo": "…energia vital diminuiu e na área afetada onde fiz a cirurgia resta um caroço do tamanho de um punho, mas não sinto dor. onde seria melhor ministra…",
+     "em": "heikin_5"
+    },
+    {
+     "nome": "massa",
+     "artigos": 6,
+     "vezes": 13,
+     "exemplo": "…é então só evacuava com enemas, teve evacuação (algo parecido com uma massa de pó preto) alguns dias depois. o quadro atual é que há indurações e…",
+     "em": "critica_farmacologica_044"
+    },
+    {
+     "nome": "endurecimento",
+     "artigos": 2,
+     "vezes": 2,
+     "exemplo": "…bém tem bastante toxina de remédio. a perna direita repuxar... isso é endurecimento de toxinas. como se fosse beribéri... isso também é por causa disso.…",
+     "em": "JK16_9"
+    }
+   ],
+   "exemploJp": "…れで胃が重くなったり食欲が無くなったりするのです。ですからそういう人は必ず背中に固まりがあります。左か右か、或いは両方にあります。それから背骨の辺に固っているのがあり…"
+  },
+  {
+   "jp": "延髄",
+   "romaji": "enzui",
+   "artigos": 169,
+   "ocorrencias": 273,
+   "variantes": [
+    {
+     "nome": "bulbo raquidiano",
+     "artigos": 155,
+     "vezes": 253,
+     "exemplo": "…ualmente são a área afetada, bem como a região occipital, a região do bulbo raquidiano, etc. estaria bom assim? pergunto respeitosamente.  **(meishu-sama)**…",
+     "em": "critica_farmacologica_016"
+    },
+    {
+     "nome": "medula oblonga",
+     "artigos": 9,
+     "vezes": 16,
+     "exemplo": "…ministrar bastante johrei na cabeça, na parte superior dos olhos e na medula oblonga, na parte de trás. a perda da visão pode ocorrer tanto por sangue int…",
+     "em": "critica_farmacologica_021"
+    },
+    {
+     "nome": "nuca",
+     "artigos": 9,
+     "vezes": 10,
+     "exemplo": "…ela começou a receber johrei e, graças a deus, o inchaço e o tumor na nuca daquela época foram curados. atualmente, o bulbo raquidiano está puri…",
+     "em": "JK12_6"
+    },
+    {
+     "nome": "bulbo (só)",
+     "artigos": 4,
+     "vezes": 6,
+     "exemplo": "…. o johrei está sendo ministrado na região frontal, região occipital, bulbo e rins. que tipo de espírito seria este? peço que me ensine o ponto v…",
+     "em": "JK18_6"
+    }
+   ],
+   "exemploJp": "…余り左腕に「やいと」を続けた事がございます。又御浄霊個所は現在患部並びに後頭部、延髄部等致しておりますが、それで宜しゅう御座いましょうか。謹んで御伺い申し上げます。…"
+  },
+  {
+   "jp": "後頭部",
+   "romaji": "kōtōbu",
+   "artigos": 160,
+   "ocorrencias": 300,
+   "variantes": [
+    {
+     "nome": "região occipital",
+     "artigos": 79,
+     "vezes": 142,
+     "exemplo": "…onde ministro johrei atualmente são a área afetada, bem como a região occipital, a região do bulbo raquidiano, etc. estaria bom assim? pergunto respe…",
+     "em": "critica_farmacologica_016"
+    },
+    {
+     "nome": "parte de trás da cabeça",
+     "artigos": 67,
+     "vezes": 129,
+     "exemplo": "…rilha repuxa, está com obesidade generalizada e sente dor na parte de trás da cabeça. onde devemos ministrar o johrei principalmente? peço a sua orientaçã…",
+     "em": "critica_farmacologica_030"
+    },
+    {
+     "nome": "nuca",
+     "artigos": 14,
+     "vezes": 18,
+     "exemplo": "…de 1952, teve uma purificação na cabeça, com febre alta na testa, na nuca e ao redor do pescoço e estava especialmente rouco. além disso, senti…",
+     "em": "critica_farmacologica_026"
+    }
+   ],
+   "exemploJp": "…て約二年余り左腕に「やいと」を続けた事がございます。又御浄霊個所は現在患部並びに後頭部、延髄部等致しておりますが、それで宜しゅう御座いましょうか。謹んで御伺い申し上げ…"
+  },
+  {
+   "jp": "前頭部",
+   "romaji": "zentōbu",
+   "artigos": 159,
+   "ocorrencias": 284,
+   "variantes": [
+    {
+     "nome": "região frontal",
+     "artigos": 116,
+     "vezes": 192,
+     "exemplo": "…jeções. as pessoas que foram para os mares do sul podem inchar assim (região frontal). o rosto acaba inchando todo. nesses casos, se deixar como está por…",
+     "em": "critica_farmacologica_016"
+    },
+    {
+     "nome": "parte frontal",
+     "artigos": 42,
+     "vezes": 90,
+     "exemplo": "…tar os ombros, a condição das pernas melhora.  em relação à cabeça, a parte frontal e a parte de trás são diferentes. a parte de trás da cabeça é a rota…",
+     "em": "kata2_0"
+    },
+    {
+     "nome": "testa",
+     "artigos": 13,
+     "vezes": 22,
+     "exemplo": "…ço. se for nesta área, basta fazer assim. depois, a região frontal, a testa. se tocarem aqui, geralmente há febre, então aqui deve-se ministrar d…",
+     "em": "kubi_2"
+    }
+   ],
+   "exemploJp": "…事がある。外地に行く場合、色んな注射をするからです。南洋に行った人は、こんなに（前頭部）腫れる事がある。顔が腫れ上ってしまうのです。こういうのは二、三日放って置くと穴…"
+  },
+  {
+   "jp": "痰",
+   "romaji": "tan",
+   "artigos": 124,
+   "ocorrencias": 258,
+   "variantes": [
+    {
+     "nome": "catarro",
+     "artigos": 102,
+     "vezes": 208,
+     "exemplo": "…o a purificação das toxinas medicinais é forte, elas saem em forma de catarro, surge febre baixa e, por isso, há falta de apetite. como há toxinas…",
+     "em": "critica_farmacologica_018"
+    },
+    {
+     "nome": "escarro",
+     "artigos": 22,
+     "vezes": 50,
+     "exemplo": "…de janeiro de 1952, começou a receber johrei e então passou a expelir escarro com sangue, sangramento nasal, sangue na urina e fezes com sangue, vo…",
+     "em": "critica_farmacologica_013"
+    },
+    {
+     "nome": "expectoração",
+     "artigos": 19,
+     "vezes": 24,
+     "exemplo": "…uando recebe johrei, tem febre e tosse, mas sofre porque não consegue expectorar o catarro. ela come uma tigela leve de comida três vezes ao dia. a…",
+     "em": "critica_farmacologica_031"
+    },
+    {
+     "nome": "muco",
+     "artigos": 9,
+     "vezes": 13,
+     "exemplo": "…uas vezes. com a purificação do estômago, ela teve tosse e saiu muito muco semelhante a catarro ou saliva, além de água amarga. ela está de cama…",
+     "em": "critica_farmacologica_031"
+    }
+   ],
+   "exemploJp": "…言ったり、夜は眠られず、二十七年一月初めより御浄霊を戴くようになりましてより、血痰、鼻血、血尿、血便が出、殆んど普通の状態になりましたが、時々失神したり、字が読め…"
+  },
+  {
+   "jp": "固結",
+   "romaji": "koketsu",
+   "artigos": 94,
+   "ocorrencias": 173,
+   "variantes": [
+    {
+     "nome": "solidificação / solidificado",
+     "artigos": 52,
+     "vezes": 143,
+     "exemplo": "…ão as injeções preventivas. como é por causa disso, os remédios estão solidificados nos locais que doem ao serem pressionados, então basta ministrar…",
+     "em": "critica_farmacologica_024"
+    },
+    {
+     "nome": "induração",
+     "artigos": 43,
+     "vezes": 93,
+     "exemplo": "…cicleta e quebrou o osso do ombro, mas na época não usou remédios. há indurações no cotovelo e no ombro e ele sente dor quando pressionado. antes d…",
+     "em": "critica_farmacologica_024"
+    },
+    {
+     "nome": "nódulo",
+     "artigos": 28,
+     "vezes": 56,
+     "exemplo": "…oenças da cabeça. a causa disso está ao redor do pescoço, ou seja, há nódulos nas glândulas linfáticas de um dos lados, direito ou esquerdo, que e…",
+     "em": "JK1_5"
+    },
+    {
+     "nome": "endurecimento / endurecido",
+     "artigos": 7,
+     "vezes": 7,
+     "exemplo": "…ohrei nos locais que doem ao pressionar, pois é lá que o remédio está endurecido. isso não é nada grave. com certeza curará. não se deve colocar fo…",
+     "em": "JK7_2"
+    },
+    {
+     "nome": "caroço",
+     "artigos": 3,
+     "vezes": 3,
+     "exemplo": "…las linfáticas do mesmo lado e no caso de gangrena, da mesma forma há caroços na virilha, portanto, ministrando johrei lá, certamente curará. (not…",
+     "em": "JK1_5"
+    },
+    {
+     "nome": "coágulo / coagulado",
+     "artigos": 2,
+     "vezes": 2,
+     "exemplo": "…para baixo, em direção à parte inferior dos pulmões, acumulando-se e coagulando-se na borda inferior do diafragma. além disso, os nódulos de toxi…",
+     "em": "pontosfocaisvol02_55"
+    }
+   ],
+   "exemploJp": "…より落ち、肩の骨を折った事が御座いますが、その時は薬は用いませんでした。肘と肩に固結があり、圧すると痛みがあります。入信前予防注射数本うった事があります。 どこを根…"
+  },
+  {
+   "jp": "淋巴腺",
+   "romaji": "rinpasen",
+   "artigos": 93,
+   "ocorrencias": 159,
+   "variantes": [
+    {
+     "nome": "glândulas linfáticas",
+     "artigos": 71,
+     "vezes": 123,
+     "exemplo": "…dois ou três, a pessoa sofrerá absurdamente.  estão ministrando aqui (glândulas linfáticas do pescoço)? aqui tem febre, não tem? isso se dissolve e vai para a…",
+     "em": "critica_farmacologica_018"
+    },
+    {
+     "nome": "gânglios linfáticos",
+     "artigos": 22,
+     "vezes": 30,
+     "exemplo": "…além de purificações de febre, tosse e nas amígdalas. atualmente, os gânglios linfáticos do lado esquerdo do pescoço estão inchados, os dentes doem, não ouço…",
+     "em": "critica_farmacologica_038"
+    }
+   ],
+   "exemploJp": "…くいきます。それを、一をやらずに二、三をやるから、馬鹿に苦しくなる。 ここ（頸部淋巴腺）をやってますか。ここに熱があるでしょう。これが溶けて咽喉にいくのです。どっちか…"
+  },
+  {
+   "jp": "毒血",
+   "romaji": "dokketsu (sangue)",
+   "artigos": 69,
+   "ocorrencias": 112,
+   "variantes": [
+    {
+     "nome": "sangue tóxico",
+     "artigos": 31,
+     "vezes": 46,
+     "exemplo": "…meishu-sama)** é aí que as toxinas medicinais estão solidificadas. o sangue tóxico está solidificado.  **(pergunta)** quando uso o remédio que o médico…",
+     "em": "critica_farmacologica_012"
+    },
+    {
+     "nome": "sangue intoxicado",
+     "artigos": 17,
+     "vezes": 30,
+     "exemplo": "…la oblonga, na parte de trás. a perda da visão pode ocorrer tanto por sangue intoxicado quanto por anemia. há casos em que as toxinas descem da parte superio…",
+     "em": "critica_farmacologica_021"
+    },
+    {
+     "nome": "sangue toxínico",
+     "artigos": 8,
+     "vezes": 14,
+     "exemplo": "…enteria, que está na moda. a disenteria, como sempre digo, é o sangue toxínico da parte de trás da cabeça que derrete e sai pelo ânus. portanto, par…",
+     "em": "kata2_0"
+    },
+    {
+     "nome": "sangue com toxinas",
+     "artigos": 4,
+     "vezes": 10,
+     "exemplo": "…ça. a origem disso é o bulbo raquidiano. portanto, é uma congestão de sangue com toxinas ou anemia por compressão. como há nódulos, deve-se ministrar johrei.…",
+     "em": "JK3_60"
+    }
+   ],
+   "exemploJp": "…アルバジルを使うと赤紫色に出るのです。 （御垂示）そこに薬毒が固っているのです。毒血が固っているのです。 （御　伺）医者がくれる薬を使うと、出る場合と出ない場合があ…"
+  },
+  {
+   "jp": "浄化作用",
+   "romaji": "jōka sayō",
+   "artigos": 63,
+   "ocorrencias": 92,
+   "variantes": [
+    {
+     "nome": "ação de purificação",
+     "artigos": 39,
+     "vezes": 58,
+     "exemplo": "…lativamente poucos efeitos colaterais e são eficazes em interromper a ação de purificação.  ### 4\\. sobre a erva habusō  **(pergunta)** dependendo da região, b…",
+     "em": "critica_farmacologica_007"
+    },
+    {
+     "nome": "ação purificadora",
+     "artigos": 16,
+     "vezes": 20,
+     "exemplo": "…pensando bem sobre isso, é possível compreender. mesmo sem conhecer a ação purificadora, pensando apenas com uma lógica comum e trivial, é possível entender.…",
+     "em": "critica_farmacologica_001"
+    }
+   ],
+   "exemploJp": "…を入れれば又達者になる、という理窟と同じ事です。ここをよく考えてみると分ります。浄化作用という事を知らないで、ごく常識的に平凡な理窟で考えてみてもわかります。\"あなたは…"
+  },
+  {
+   "jp": "御神体",
+   "romaji": "goshintai",
+   "artigos": 58,
+   "ocorrencias": 67,
+   "variantes": [
+    {
+     "nome": "Imagem",
+     "artigos": 58,
+     "vezes": 117,
+     "exemplo": "…pontos para ministrar o johrei. além disso, ele planeja entronizar a imagem da luz divina (goshintai) ainda este mês.\"  resposta de meishu-sama \"…",
+     "em": "JK2_0"
+    },
+    {
+     "nome": "Goshintai",
+     "artigos": 29,
+     "vezes": 31,
+     "exemplo": "…o johrei. além disso, ele planeja entronizar a imagem da luz divina (goshintai) ainda este mês.\"  resposta de meishu-sama \"se começou a doer, é exce…",
+     "em": "JK2_0"
+    },
+    {
+     "nome": "objeto sagrado",
+     "artigos": 1,
+     "vezes": 1,
+     "exemplo": "…espírito de uma raposa. isso parece ser porque vocês se desfizeram do objeto sagrado de inari ou algo assim. seu irmão... a toxina medicinal das injeções…",
+     "em": "JK13_10"
+    }
+   ],
+   "exemploJp": "…お救いいただけますでしょうか。 御浄霊の箇所を御教示お願い申し上げます。 なお、御神体は今月中に御奉斎させていただく予定でございます。」 「痛くなったら結構ですよ。こ…"
+  },
+  {
+   "jp": "憑依",
+   "romaji": "hyōi",
+   "artigos": 56,
+   "ocorrencias": 79,
+   "variantes": [
+    {
+     "nome": "encosto",
+     "artigos": 56,
+     "vezes": 138,
+     "exemplo": "…ntende bem o significado. o reverendo da igreja disse que poderia ser encosto de um dragão de madeira (mokuryu). como possível causa, há cerca de…",
+     "em": "JK10_3"
+    },
+    {
+     "nome": "possessão",
+     "artigos": 1,
+     "vezes": 1,
+     "exemplo": "…ensinamento de meishu-sama: \"ponto vital do johrei para pessoa possuída por espírito de cavalo\"　(julho de 1949) pergunta do fiel \"um homem d…",
+     "em": "JK4_20"
+    }
+   ],
+   "exemploJp": "…ら、なにか少し言うようになりましたが、意味は良く判りません。 教会の先生が木龍の憑依ではないかと言われますが、 心当たりとしては三年ほど前、宮の境内の二抱えほどの木…"
+  },
+  {
+   "jp": "頭脳",
+   "romaji": "zunō",
+   "artigos": 51,
+   "ocorrencias": 98,
+   "variantes": [
+    {
+     "nome": "cérebro",
+     "artigos": 36,
+     "vezes": 84,
+     "exemplo": "…e são as toxinas medicinais.  ③ as pessoas modernas prejudicaram seus cérebros com as toxinas medicinais e perderam a capacidade de julgar as coisa…",
+     "em": "critica_farmacologica_002"
+    },
+    {
+     "nome": "cabeça",
+     "artigos": 34,
+     "vezes": 138,
+     "exemplo": "…oma um remédio para o estômago. assim, ela melhora temporariamente. a cabeça dói, então ela toma um analgésico e melhora temporariamente. portanto…",
+     "em": "critica_farmacologica_002"
+    },
+    {
+     "nome": "mente",
+     "artigos": 12,
+     "vezes": 12,
+     "exemplo": "…soa de inteligência fraca que, ao injetar um entorpecente, fica com a mente clara. por isso, até mesmo para escrever romances, isso está na moda.…",
+     "em": "critica_farmacologica_002"
+    }
+   ],
+   "exemploJp": "…事です。そういう点を考えると、薬毒というのは良く分るのです。 ③現代人は、薬毒で頭脳を悪くし、物事を判断する力を失っている。その為薬の一時的効果に幻惑されている。（…"
+  },
+  {
+   "jp": "毒結",
+   "romaji": "dokketsu",
+   "artigos": 50,
+   "ocorrencias": 73,
+   "variantes": [
+    {
+     "nome": "nódulo de toxinas",
+     "artigos": 16,
+     "vezes": 21,
+     "exemplo": "…usa de doenças relacionadas ao ânus, como hemorroidas, é quase sempre nódulos de toxinas na região occipital, portanto, ministrando johrei lá, cura-se bem, e…",
+     "em": "JK1_5"
+    },
+    {
+     "nome": "solidificação de toxinas",
+     "artigos": 13,
+     "vezes": 22,
+     "exemplo": "…os japoneses de hoje, não há uma única pessoa que não tenha acúmulo e solidificação de toxinas nesta região renal. e essas toxinas podem ser dolorosas ou indolores…",
+     "em": "heikin_2"
+    },
+    {
+     "nome": "induração de toxinas",
+     "artigos": 13,
+     "vezes": 18,
+     "exemplo": "…s toxinas medicinais. como a união de ambas as toxinas faz com que as indurações tóxicas aumentem cada vez mais, elas se acumulam em ambos os lados da coluna…",
+     "em": "pontosfocaisvol01_01"
+    },
+    {
+     "nome": "toxinas solidificadas",
+     "artigos": 7,
+     "vezes": 11,
+     "exemplo": "…a doença é a ação de eliminação de toxinas. portanto, ao dissolver as toxinas solidificadas, o calor é necessário. como é papel do coração absorver esse calor,…",
+     "em": "sinzou_2"
+    },
+    {
+     "nome": "acúmulo de toxinas",
+     "artigos": 6,
+     "vezes": 15,
+     "exemplo": "…minar um local onde as toxinas estão acumuladas, as outras partes com acúmulo de toxinas geram uma ação de autodepuração para se equilibrarem com o mesmo est…",
+     "em": "heikin_1"
+    }
+   ],
+   "exemploJp": "…い事がある。 それは痔疾のような肛門に関係ある病気の原因は、ほとんど後頭部にある毒結であるから、そこを浄霊するとよく治るし、 また歯痛によっては、その原因が盲腸手術…"
+  },
+  {
+   "jp": "中風",
+   "romaji": "chūfū",
+   "artigos": 49,
+   "ocorrencias": 146,
+   "variantes": [
+    {
+     "nome": "paralisia",
+     "artigos": 34,
+     "vezes": 75,
+     "exemplo": "…disso, para doenças nas mãos, os ombros são importantes; tanto para a paralisia das mãos devido a derrame quanto para frieiras, deve-se ministrar n…",
+     "em": "JK2_13"
+    },
+    {
+     "nome": "apoplexia",
+     "artigos": 31,
+     "vezes": 101,
+     "exemplo": "…ama: \"a única doença que não tem relação com os ombros é a paralisia (apoplexia)\" (5 de julho de 1953) \"da outra vez, eu disse que 'para curar a tube…",
+     "em": "kata2_0"
+    },
+    {
+     "nome": "derrame",
+     "artigos": 14,
+     "vezes": 30,
+     "exemplo": "…, os ombros são importantes; tanto para a paralisia das mãos devido a derrame quanto para frieiras, deve-se ministrar nos ombros. no caso de frieir…",
+     "em": "JK2_13"
+    }
+   ],
+   "exemploJp": "…り、頭がぼーっとして憂鬱になったりするのです。・・・ また手の病気は肩が大切で、中風で手のきかないのも、しもやけも肩をすることです。 しもやけなんかは手の局部だけや…"
+  },
+  {
+   "jp": "見当違い",
+   "romaji": "kentō-chigai",
+   "artigos": 45,
+   "ocorrencias": 56,
+   "variantes": [
+    {
+     "nome": "no lugar errado",
+     "artigos": 14,
+     "vezes": 15,
+     "exemplo": "…ronizar a imagem da luz divina. se errar o ponto vital e ministrar no lugar errado, o sofrimento aumentará ainda mais.\"  ---…",
+     "em": "JK2_20"
+    },
+    {
+     "nome": "equívoco / equivocado",
+     "artigos": 12,
+     "vezes": 13,
+     "exemplo": "…de meio ano... isso significa que solidificou. estão cometendo algum equívoco nisso. estão ministrando em vários lugares, mas não estão compreende…",
+     "em": "JK2_3"
+    },
+    {
+     "nome": "errando o ponto vital",
+     "artigos": 9,
+     "vezes": 10,
+     "exemplo": "…l. por isso, se fizer apenas no ponto vital, curará facilmente. estão errando o ponto vital. como é tosse, devem estar achando que é a garganta e fazendo na garg…",
+     "em": "JK2_1"
+    },
+    {
+     "nome": "fora do ponto",
+     "artigos": 3,
+     "vezes": 3,
+     "exemplo": "…oxinas... se acertarem o ponto, vai curar rapidamente. estão um pouco fora do ponto. se acertarem o ponto, a tosse também vai diminuir. basta apertar dir…",
+     "em": "JK2_6"
+    },
+    {
+     "nome": "engano / enganado",
+     "artigos": 2,
+     "vezes": 2,
+     "exemplo": "…e a pessoa estiver pele e osso, com febre alta e o médico já tiver desenganado, não há o que fazer. isso já ultrapassou o limite. se, mesmo assim…",
+     "em": "kata1_2"
+    }
+   ],
+   "exemploJp": "…気ではない。入れたものが出る、それだけの話です。それから痰が切れないのは、浄霊の見当違いをしている。だから、良く調べてみる。これは自分で体中触って調べてみると熱があるか…"
+  },
+  {
+   "jp": "浮腫",
+   "romaji": "fushu / mukumi",
+   "artigos": 45,
+   "ocorrencias": 79,
+   "variantes": [
+    {
+     "nome": "inchaço",
+     "artigos": 31,
+     "vezes": 69,
+     "exemplo": "…depois que isso passa, ela se sente aliviada. as pernas também estão inchadas. rogo fervorosamente para que recebamos a proteção divina e ela te…",
+     "em": "critica_farmacologica_040"
+    },
+    {
+     "nome": "edema",
+     "artigos": 22,
+     "vezes": 42,
+     "exemplo": "…cerca de quatro a cinco vezes por dia. além disso, sente um pouco de edema em ambos os pés e nas costas da mão esquerda.  seu irmão mais velho (…",
+     "em": "critica_farmacologica_018"
+    }
+   ],
+   "exemploJp": "…は小量ではございますが、一日四、五回程度で御座います。尚、両足及び左手の甲に少し浮腫を感じて居ります。 長兄（六十歳）は屋根より落ち、屋根鋏にて咽喉をつき即死、四兄…"
+  },
+  {
+   "jp": "微熱",
+   "romaji": "binetsu",
+   "artigos": 36,
+   "ocorrencias": 43,
+   "variantes": [
+    {
+     "nome": "febre leve",
+     "artigos": 17,
+     "vezes": 23,
+     "exemplo": "…itido para a filha. por isso, se tocar bem o corpo, haverá locais com febre leve, pois as toxinas medicinais estão solidificadas ali. basta ministrar…",
+     "em": "critica_farmacologica_037"
+    },
+    {
+     "nome": "febre baixa",
+     "artigos": 13,
+     "vezes": 14,
+     "exemplo": "…das toxinas medicinais é forte, elas saem em forma de catarro, surge febre baixa e, por isso, há falta de apetite. como há toxinas medicinais no catar…",
+     "em": "critica_farmacologica_018"
+    },
+    {
+     "nome": "febrícula",
+     "artigos": 4,
+     "vezes": 4,
+     "exemplo": "…nto de meishu-sama \"o calafrio vem desse local.\"  pergunta do fiel \"a febrícula também estaria presente em várias partes?\" ensinamento de meishu-sama…",
+     "em": "JK2_7"
+    }
+   ],
+   "exemploJp": "…す。まあ薬毒です。それで、只薬毒が浄化が強いからね。やっぱり、痰になって出たり、微熱も出るし、それで食欲不振なのです。痰に薬毒があるから、咽喉が荒れる。それで痛んで…"
+  },
+  {
+   "jp": "鼠蹊部",
+   "romaji": "sokeibu",
+   "artigos": 36,
+   "ocorrencias": 49,
+   "variantes": [
+    {
+     "nome": "virilha",
+     "artigos": 29,
+     "vezes": 39,
+     "exemplo": "…vai. onde estaria a causa disso? atualmente, ela diz que a região da virilha repuxa, está com obesidade generalizada e sente dor na parte de trás…",
+     "em": "critica_farmacologica_030"
+    },
+    {
+     "nome": "região inguinal",
+     "artigos": 12,
+     "vezes": 16,
+     "exemplo": "…e ministrar bem nas virilhas, senão não adianta. além disso, a região inguinal, os rins e a parte de trás dos joelhos também são importantes e depo…",
+     "em": "JK2_19"
+    }
+   ],
+   "exemploJp": "…て居り、行けば必ず多量の小便が出るとの事です。何処に原因が御座いましょうか。現在鼠蹊部がつり、全身的に肥満し、後頭部が痛むと言って居ります。御浄霊は主に何処を致したら…"
+  },
+  {
+   "jp": "凝り",
+   "romaji": "kori",
+   "artigos": 31,
+   "ocorrencias": 51,
+   "variantes": [
+    {
+     "nome": "rigidez / rígido",
+     "artigos": 19,
+     "vezes": 27,
+     "exemplo": "…ados da coluna vertebral na região dorsal, sobe ainda mais e se torna rigidez nos ombros, e, a partir do redor da região cervical, atinge o céreb…",
+     "em": "heikin_1"
+    },
+    {
+     "nome": "enrijecimento / enrijecido",
+     "artigos": 9,
+     "vezes": 33,
+     "exemplo": "…endurecidos é que, embora se diga que os ombros estão endurecidos, o enrijecimento dos ombros, desde os tempos antigos, costuma ser tratado com ma…",
+     "em": "kata2_7"
+    },
+    {
+     "nome": "tensão / tenso",
+     "artigos": 7,
+     "vezes": 12,
+     "exemplo": "…que o problema são os ombros. por isso, é necessário praticar isso intensamente.  portanto, não se limitando à tuberculose, mas em qualquer doen…",
+     "em": "kata1_4"
+    },
+    {
+     "nome": "endurecimento / endurecido",
+     "artigos": 6,
+     "vezes": 11,
+     "exemplo": "…o eu disse outro dia, o que se deve ter cuidado ao amolecer os ombros endurecidos é que, embora se diga que os ombros estão endurecidos, o enrijeci…",
+     "em": "kata2_7"
+    },
+    {
+     "nome": "ombros duros",
+     "artigos": 6,
+     "vezes": 13,
+     "exemplo": "…caso do johrei. no entanto, como o enrijecimento dos ombros é o mais duro, deve-se tirar a força de forma especial. deve-se tirar a força em qu…",
+     "em": "kata2_7"
+    }
+   ],
+   "exemploJp": "…その結果として余剰尿は漸次的に背部脊柱の両側に向って移行集溜し、なお上昇して肩の凝りとなり、 頸部の周囲より頭脳は勿論、眼、耳鼻、歯齦、咽喉部等に及ぶのである。 又…"
+  },
+  {
+   "jp": "平均浄化",
+   "romaji": "heikin jōka",
+   "artigos": 27,
+   "ocorrencias": 47,
+   "variantes": [
+    {
+     "nome": "purificação equilibrada",
+     "artigos": 9,
+     "vezes": 10,
+     "exemplo": "…ndo se trata apenas a região dos rins, na maioria das vezes, ocorre a purificação equilibrada, podendo causar dor abdominal e diarreia, por isso, para esses pacien…",
+     "em": "zinzou_3"
+    },
+    {
+     "nome": "purificação de equilíbrio",
+     "artigos": 7,
+     "vezes": 11,
+     "exemplo": "…so se transfere para a garganta, fazendo com que a tosse aumente. é a purificação de equilíbrio. portanto, se você ministrar johrei e a febre não abaixar ou a tosse…",
+     "em": "JK2_21"
+    },
+    {
+     "nome": "purificação de nivelamento",
+     "artigos": 6,
+     "vezes": 14,
+     "exemplo": "…johrei errando o ponto vital, pelo contrário, ocorrerá a purificação de nivelamento e a tosse poderá aumentar ainda mais.\"  ---…",
+     "em": "JK2_23"
+    },
+    {
+     "nome": "purificação média",
+     "artigos": 4,
+     "vezes": 9,
+     "exemplo": "…todas as doenças do corpo curam-se bem devido à ocorrência da ação de purificação média natural. além disso, é surpreendente o quanto a dissolução das toxina…",
+     "em": "heikin_2"
+    },
+    {
+     "nome": "purificação equilibradora",
+     "artigos": 1,
+     "vezes": 5,
+     "exemplo": "…minhem para a cura. aqui, é necessário conhecer a ação de purificação equilibradora. isso significa que, ao dissolver e eliminar um local onde as toxinas…",
+     "em": "heikin_1"
+    }
+   ],
+   "exemploJp": "…肩を浄霊すると肩が浄化してきて、それがまた咽喉に移るためによけい咳が出るんです。平均浄化ですね。 だから、浄霊しても熱が下がらないとか咳がふえるとかいう場合は見当違いじ…"
+  },
+  {
+   "jp": "霊力",
+   "romaji": "reiryoku",
+   "artigos": 25,
+   "ocorrencias": 42,
+   "variantes": [
+    {
+     "nome": "força espiritual",
+     "artigos": 22,
+     "vezes": 38,
+     "exemplo": "…erado de jeito nenhum, a pessoa pensa várias coisas, como achar que a força espiritual do seu johrei deve estar fraca, mas isso é muito raro; na verdade, er…",
+     "em": "JK1_9"
+    },
+    {
+     "nome": "poder espiritual",
+     "artigos": 1,
+     "vezes": 1,
+     "exemplo": "…pido a menos que a pessoa que ministra o johrei tenha um considerável poder espiritual, é bom pedir a um professor que já pratica há muito tempo.\"  ---…",
+     "em": "JK4_50"
+    }
+   ],
+   "exemploJp": "…きことです。 やってみて、どうしても思うようにゆかないということは、自分の浄霊の霊力が弱いのだろうとかいろんなことを思うが、 そういうことはごく少ないので、本当は急…"
+  },
+  {
+   "jp": "曇り",
+   "romaji": "kumori",
+   "artigos": 25,
+   "ocorrencias": 57,
+   "variantes": [
+    {
+     "nome": "máculas",
+     "artigos": 12,
+     "vezes": 39,
+     "exemplo": "…as doenças também — o surgimento do bacilo da tuberculose é devido às máculas espirituais; portanto, se as máculas espirituais forem eliminadas, n…",
+     "em": "critica_farmacologica_004"
+    },
+    {
+     "nome": "nuvens",
+     "artigos": 7,
+     "vezes": 10,
+     "exemplo": "…ito vai para lá, causa a epilepsia. o fato de encostar aí é porque há nuvens na cabeça. então, basta ministrar johrei ao redor do pescoço. em com…",
+     "em": "JK19_8"
+    },
+    {
+     "nome": "impurezas",
+     "artigos": 5,
+     "vezes": 17,
+     "exemplo": "…à medida que o ser humano pensa no mal e acumula más ações, as impurezas espirituais aumentam gradativamente. no entanto, quando a densidade…",
+     "em": "pontosfocaisvol02_138"
+    },
+    {
+     "nome": "nebulosidade",
+     "artigos": 1,
+     "vezes": 1,
+     "exemplo": "…e entregam-se a todo tipo de luxo. como resultado, atraem pensamentos nebulosos de ódio, rancor, inveja e afins de muitas pessoas; consequentemente…",
+     "em": "pontosfocaisvol02_139"
+    }
+   ],
+   "exemploJp": "…病気の原因も──結核菌の発生するという事は、霊の曇りですから、霊の曇りを取れば、結核菌の因がないから、あと発生しない。というのは、あ…"
+  },
+  {
+   "jp": "肩胛骨",
+   "romaji": "kenkōkotsu",
+   "artigos": 21,
+   "ocorrencias": 28,
+   "variantes": [
+    {
+     "nome": "omoplata",
+     "artigos": 19,
+     "vezes": 24,
+     "exemplo": "…te começou a voltar. a partir do décimo quinto dia, desde o ombro e a omoplata até a parte inferior das costelas, inchou cerca de doze a quinze cent…",
+     "em": "critica_farmacologica_025"
+    },
+    {
+     "nome": "escápula",
+     "artigos": 2,
+     "vezes": 4,
+     "exemplo": "…e 110 e mesmo examinando todo o corpo, há apenas um pouco de febre na escápula esquerda e não encontro em nenhum outro lugar. a alimentação é de dua…",
+     "em": "JK12_4"
+    }
+   ],
+   "exemploJp": "…なく、腎臓に少しありましたが、一週間目より食欲も出て参りました。十五日目より肩、肩胛骨より肋骨下部に、高さ四、五寸巾五寸位、右手は上膊部及び手頸より指先迄腫上り、右手…"
+  },
+  {
+   "jp": "善言讃詞",
+   "romaji": "zengen sanji",
+   "artigos": 16,
+   "ocorrencias": 18,
+   "variantes": [
+    {
+     "nome": "Zengensanji",
+     "artigos": 6,
+     "vezes": 6,
+     "exemplo": "…ohrei. depois disso, ao entoarmos a oração amatsu-norigoto e a oração zengensanji três vezes, a dor passou e ele ficou mais aliviado. vomitou sangue mi…",
+     "em": "JK3_90"
+    },
+    {
+     "nome": "Zengon Sanji",
+     "artigos": 3,
+     "vezes": 4,
+     "exemplo": "…assusta muito com qualquer pequeno som e fica feliz em ouvir a oração zengon sanji e a amatsu norito. nós ingressamos na fé em fevereiro de 1945. desde…",
+     "em": "JK5_68"
+    }
+   ],
+   "exemploJp": "…。これは、前頭部の中心・・・そこを浄霊すれば良い。 そうして癲癇の起った時には、善言讃詞を奏げてやって、そうして頭の前頭部の中心をやる。 そうしてふだん頸のまわりが、毒…"
+  },
+  {
+   "jp": "鼻汁",
+   "romaji": "hanajiru",
+   "artigos": 13,
+   "ocorrencias": 17,
+   "variantes": [
+    {
+     "nome": "secreção nasal",
+     "artigos": 8,
+     "vezes": 11,
+     "exemplo": "…cinco anos, mas desde então a passagem nasal ficou ruim, não sai mais secreção nasal e agora não consegue nem sentir cheiro. ela se curará através do *jo…",
+     "em": "JK24_15"
+    },
+    {
+     "nome": "muco nasal",
+     "artigos": 4,
+     "vezes": 5,
+     "exemplo": "…o, ao pressionar a parte superior esquerda da nuca com o dedo, sai um muco nasal semelhante a uma água límpida pela narina esquerda. ele vem recebendo…",
+     "em": "JK4_71"
+    },
+    {
+     "nome": "ranho",
+     "artigos": 1,
+     "vezes": 3,
+     "exemplo": "…asal não se tornam míopes. ou seja, as crianças que chegam a escorrer ranho são saudáveis e têm uma ação de purificação vigorosa. no entanto, ult…",
+     "em": "pontosfocaisvol02_27"
+    }
+   ],
+   "exemploJp": "…問 「三十一歳の女、蓄膿症で四、五年前一度治りましたが、それ以来鼻の通りが悪く、鼻汁も出なくなり、今では臭いもかぐことが出来ません。浄霊により治りましょうか。」 「…"
+  },
+  {
+   "jp": "教導師",
+   "romaji": "kyōdōshi",
+   "artigos": 12,
+   "ocorrencias": 16,
+   "variantes": [
+    {
+     "nome": "ministro",
+     "artigos": 10,
+     "vezes": 15,
+     "exemplo": "…é certa ou errada? gostaria que nos ensinasse sobre a atitude que os ministros devem ter diante dessa situação.\"  resposta de meishu-sama \"1. febre…",
+     "em": "JK2_18"
+    },
+    {
+     "nome": "orientador",
+     "artigos": 1,
+     "vezes": 1,
+     "exemplo": "…isso, uma colaboradora (n.k., mulher, 40 anos) que está ajudando como orientadora, teve um sangramento repentino no outro dia enquanto ajudava. esse e…",
+     "em": "JK4_51"
+    }
+   ],
+   "exemploJp": "…り。 宗教として医療を否定する事能はずといえども、真実、医療は是か非か、当面せる教導師の心得につき御教示下されたし。」 「一、原因不明の熱とは医者のいう事である。必ず…"
+  },
+  {
+   "jp": "龍神",
+   "romaji": "ryūjin",
+   "artigos": 11,
+   "ocorrencias": 26,
+   "variantes": [
+    {
+     "nome": "deus dragão",
+     "artigos": 11,
+     "vezes": 26,
+     "exemplo": "…r, ela vai se curar normalmente.  além disso, se houver relação com o deus dragão (ryujin), ele avisará em sonhos, ou alguém virá dizer, surgirão cir…",
+     "em": "JK2_4"
+    },
+    {
+     "nome": "Ryujin",
+     "artigos": 6,
+     "vezes": 6,
+     "exemplo": "…curar normalmente.  além disso, se houver relação com o deus dragão (ryujin), ele avisará em sonhos, ou alguém virá dizer, surgirão circunstância…",
+     "em": "JK2_4"
+    }
+   ],
+   "exemploJp": "…ずっと出ます。 今言ったようにしてやれば、順調に治っていきます。 それから、もし龍神に関係があるとすれば、夢で知らせるとか、あるいは人が言ってくるとか、助けてやらな…"
+  },
+  {
+   "jp": "御霊紙",
+   "romaji": "goreishi",
+   "artigos": 7,
+   "ocorrencias": 8,
+   "variantes": [
+    {
+     "nome": "Goreishi",
+     "artigos": 7,
+     "vezes": 8,
+     "exemplo": "…as lombrigas ficam muito vigorosas. seria bom cortar o papel sagrado (goreishi) em pedaços pequenos e fazê-la engolir. isso aconteceu depois que ela…",
+     "em": "JK20_9"
+    },
+    {
+     "nome": "papel sagrado",
+     "artigos": 5,
+     "vezes": 5,
+     "exemplo": "…muito açúcar, as lombrigas ficam muito vigorosas. seria bom cortar o papel sagrado (goreishi) em pedaços pequenos e fazê-la engolir. isso aconteceu depo…",
+     "em": "JK20_9"
+    }
+   ],
+   "exemploJp": "…明主様御垂示 「劣ります。 砂糖をあんまりやると、蛔虫が非常に威勢を良くする。 御霊紙を小さく切って飲んだら良いでしょう。 妊娠してからそうなったんですね。」 信者の…"
+  }
+ ]
+}

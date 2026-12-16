@@ -450,7 +450,7 @@ function buildCardHtml(item, i, activeTags, mode) {
         ).join('')}</div>`;
 
     return `
-    <article id="card-${i}" onclick="openModal(${i})" class="card-item cursor-pointer group">
+    <article id="card-${i}" onclick="openModal(${i})" class="card-item cursor-pointer group${STATE.readIds && STATE.readIds.has(item.id) ? ' is-read' : ''}">
         <div class="ci-header">
             <span class="ci-cat" style="color:${catColor}">${catConfig ? catConfig.label : item._cat}</span>
             <div class="ci-actions">
@@ -459,6 +459,7 @@ function buildCardHtml(item, i, activeTags, mode) {
                     title="Adicionar à Apostila" aria-label="Adicionar à Apostila">
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 </button>
+                ${STATE.readIds && STATE.readIds.has(item.id) ? '<span class="ci-read" title="Lido" aria-label="Lido">✓</span>' : ''}
                 <span class="ci-arrow" aria-hidden="true">›</span>
             </div>
         </div>
@@ -487,7 +488,9 @@ function renderList(list, activeTags, mode, activeTab) {
     }
     emptyEl.classList.add('hidden');
     if (resultsBar && resultsCount) {
-        resultsCount.textContent = `${list.length} ensinamento${list.length !== 1 ? 's' : ''}`;
+        const readCount = STATE.readIds ? list.filter(x => STATE.readIds.has(x.id)).length : 0;
+        resultsCount.textContent = `${list.length} ensinamento${list.length !== 1 ? 's' : ''}` +
+            (readCount ? ` · ${readCount} lido${readCount !== 1 ? 's' : ''}` : '');
         resultsBar.style.display = 'flex';
     }
 
@@ -509,7 +512,49 @@ function renderList(list, activeTags, mode, activeTab) {
     const hasSubAbas = tabData?.sub_abas?.some(s => s.titulo);
     let lastSubAba = '__NONE__';
 
+    // Grupos = trechos seguidos com a mesma sub-aba + categoria.
+    const groups = [];
+    list.forEach((item, i) => {
+        const key = (item._subAbaTitulo || '') + '\u0001' + (item._categoriaTitulo || '');
+        const g = groups[groups.length - 1];
+        if (g && g.key === key) g.items.push([item, i]);
+        else groups.push({ key, sub: item._subAbaTitulo || '', cat: item._categoriaTitulo || '', items: [[item, i]] });
+    });
+
     const rows = [];
+    // Lista de aba com várias seções: vira um índice de seções que abrem ao toque,
+    // em vez de uma rolagem única com centenas de títulos. Busca, filtro e listas
+    // de uma seção só continuam como lista corrida.
+    const collapsible = showCategHeaders && !isCrossTabSearch && activeTab !== 'mapa' && groups.length > 1 && list.length > 12;
+    if (collapsible) {
+        if (!STATE.openGroups) STATE.openGroups = new Set();
+        const perSub = {};
+        groups.forEach(g => { perSub[g.sub] = (perSub[g.sub] || 0) + 1; });
+        const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        groups.forEach((g, gi) => {
+            const alone = !g.cat || perSub[g.sub] === 1;   // sub-aba de uma seção só: ela mesma é o grupo
+            if (hasSubAbas && !STATE.activeSubAba && g.sub && !alone && g.sub !== lastSubAba) {
+                rows.push(`<div class="sub-aba-heading"><span>${g.sub}</span></div>`);
+            }
+            lastSubAba = g.sub;
+            const name = alone ? (g.sub || g.cat) : g.cat;
+            const gkey = activeTab + '\u0001' + g.key;
+            const read = STATE.readIds ? g.items.filter(([it]) => STATE.readIds.has(it.id)).length : 0;
+            rows.push(`<details class="list-group" data-gkey="${esc(gkey)}"${STATE.openGroups.has(gkey) ? ' open' : ''}
+                ontoggle="this.open ? STATE.openGroups.add(this.dataset.gkey) : STATE.openGroups.delete(this.dataset.gkey)">
+                <summary class="list-group-sum">
+                    <span class="list-group-name">${name}</span>
+                    <span class="list-group-count">${read ? read + ' / ' : ''}${g.items.length}</span>
+                    <span class="list-group-chev" aria-hidden="true">›</span>
+                </summary>
+                <div class="list-group-body">${g.items.map(([it, i]) => buildCardHtml(it, i, activeTags, mode)).join('')}</div>
+            </details>`);
+        });
+        el.classList.add('is-grouped');
+        el.innerHTML = rows.join('');
+        return;
+    }
+    el.classList.remove('is-grouped');
     list.forEach((item, i) => {
         // Sub-aba separator first (larger grouping) — must precede category headers
         if (hasSubAbas && !STATE.activeSubAba && item._subAbaTitulo && item._subAbaTitulo !== lastSubAba) {
@@ -524,4 +569,4 @@ function renderList(list, activeTags, mode, activeTab) {
         rows.push(buildCardHtml(item, i, activeTags, mode));
     });
     el.innerHTML = rows.join('');
-}
+}

@@ -98,9 +98,20 @@ function addToHistory(item) {
 
     // Save
     localStorage.setItem('johrei_history', JSON.stringify(STATE.readingHistory));
+
+    // Lidos (permanente, sem limite): o histórico só guarda os 10 últimos.
+    STATE.readIds.add(item.id);
+    try { localStorage.setItem('johrei_read', JSON.stringify([...STATE.readIds])); } catch (e) {}
 }
 
 // Helper to remove accents
 function removeAccents(str) {
     return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
+
+// Ensinamentos já abertos neste aparelho (ids). Começa com o que houver no histórico.
+STATE.readIds = new Set();
+try {
+    JSON.parse(localStorage.getItem('johrei_read') || '[]').forEach(id => STATE.readIds.add(id));
+} catch (e) {}
+(STATE.readingHistory || []).forEach(h => { if (h && h.id) STATE.readIds.add(h.id); });

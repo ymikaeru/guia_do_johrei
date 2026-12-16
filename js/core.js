@@ -76,7 +76,7 @@ async function loadData() {
         if (typeof initializeTagBrowser     === 'function') initializeTagBrowser();
         if (STATE.activeTab === 'mapa') setTimeout(renderBodyMaps, 100);
         // Aba de entrada (não passa por setTab) — registra a visualização inicial.
-        trackTabView(STATE.activeTab);
+        trackTabView(STATE.homeOpen ? 'home' : STATE.activeTab);
 
         // ── Completa barra de progresso ──────────────────────────────────────
         const _lb = document.getElementById('loadingBar');
@@ -157,7 +157,8 @@ function _loadBackgroundTabs(cfg, hasDeepLink) {
     .then(rows => {
         if (rows?.length === 1) {
             STATE.essencia = rows[0];
-            if (!hasDeepLink && typeof showEssenciaWelcome === 'function') {
+            // Com a tela inicial aberta o popup não abre sozinho: a home já cumpre esse papel.
+            if (!hasDeepLink && !STATE.homeOpen && typeof showEssenciaWelcome === 'function') {
                 const readModal = document.getElementById('readModal');
                 if (!readModal || readModal.classList.contains('hidden')) {
                     history.replaceState(null, '', window.location.pathname);
@@ -236,7 +237,7 @@ function checkUrlForDeepLink() {
                 });
             }
 
-// 3. Endereço antigo de artigo cujo título mudou (js/slug-aliases.js)
+            // 3. Endereço antigo de artigo cujo título mudou (js/slug-aliases.js)
             if (!foundId && itemSlug && window.SLUG_ALIASES && STATE.globalData[window.SLUG_ALIASES[itemSlug]]) {
                 foundId = window.SLUG_ALIASES[itemSlug];
             }

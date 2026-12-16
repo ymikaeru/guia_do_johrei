@@ -223,8 +223,11 @@ html {
     margin-bottom: 0;
     font-size: inherit;
     color: #374151;
-    line-height: 1.9;
-    font-family: 'Outfit', sans-serif;
+    /* Corpo serifado, igual ao título. A Crimson Pro é opticamente menor
+       que a Outfit no mesmo tamanho, daí o 1.12em. */
+    font-size: 1.12em;
+    line-height: 1.7;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif;
 }
 
 .dark .rich-text p {
@@ -1836,6 +1839,89 @@ html {
     flex-shrink: 0;
 }
 
+/* ── Coluna de leitura ────────────────────────────────
+   Largura proporcional ao tamanho da letra (~75 caracteres por linha),
+   para a linha não ficar longa demais em telas largas. */
+#modalReadColumn {
+    max-width: min(100%, calc(var(--reading-fs, 18px) * 36 + 5rem));
+}
+@media (min-width: 1024px) {
+    #modalReadColumn { max-width: min(100%, calc(var(--reading-fs, 18px) * 36)); }
+}
+
+/* ── Controles de leitura no começo do texto ─────────── */
+.read-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 28px;
+    margin: 0 0 2.25rem;
+    font-family: 'Outfit', sans-serif;
+}
+.read-tools-size { display: flex; align-items: center; gap: 12px; }
+.read-tools-label { font-size: 14px; color: var(--n-muted, #6B6258); }
+.read-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--n-text, #1C1C1A);
+    background: var(--n-surface, #fff);
+    border: 1px solid var(--n-border, #D4D4D0);
+    border-radius: 4px;
+    transition: border-color 0.15s, color 0.15s;
+}
+.read-tools-btn-lg { font-size: 21px; }
+.read-tools-btn:hover { border-color: var(--n-accent, #B8860B); color: var(--n-accent, #B8860B); }
+@media print { .read-tools, .read-next { display: none !important; } }
+
+/* ── Próximo artigo ──────────────────────────────────── */
+.read-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: center;
+    width: 100%;
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    background: var(--n-accent-soft, rgba(155, 114, 9, 0.06));
+    border: 1px solid var(--n-accent-mid, rgba(155, 114, 9, 0.14));
+    border-radius: 4px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.read-next.hidden { display: none; }
+.read-next:hover { border-color: var(--n-accent, #B8860B); }
+.read-next-label {
+    grid-column: 1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--n-accent, #B8860B);
+}
+.read-next-title {
+    grid-column: 1;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--n-text, #1C1C1A);
+}
+.read-next-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--n-accent, #B8860B);
+    transition: transform 0.2s;
+}
+.read-next:hover .read-next-arrow { transform: translateX(3px); }
+
 /* ── Veja Também — estilo nórdico ────────────────────── */
 .related-header {
     display: flex;
@@ -2487,3 +2573,160 @@ html {
     color: rgba(255, 252, 245, 0.62);
     border-color: rgba(255, 252, 245, 0.20);
 }
+
+/* ---------- Citações de Meishu-Sama (js/citacoes.js) ---------- */
+.mq { display: block; text-decoration: none; color: var(--n-text); cursor: pointer; }
+.mq-text { display: block; font-family: 'Crimson Pro', 'Noto Serif JP', serif; font-style: italic; line-height: 1.4; text-wrap: pretty; }
+.mq-src { display: block; margin-top: 0.6rem; font-family: 'Outfit', sans-serif; font-size: 0.8125rem; font-weight: 500; color: var(--n-accent); }
+.mq:hover .mq-src { text-decoration: underline; text-underline-offset: 3px; }
+.mq-list { grid-column: 1 / -1; margin: 1.75rem 0 0.5rem; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--n-accent); }
+.mq-list .mq-text { font-size: 1.3rem; }
+#modalQuote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--n-border); }
+.mq-reader .mq-text { font-size: 1.45rem; }
+.card-item.is-read .ci-title { opacity: 0.62; }
+.ci-read { font-size: 0.8rem; color: var(--n-accent); margin-right: 0.35rem; }
+@media print { #modalQuote { display: none !important; } }
+
+/* ---------- Lista: seções que abrem ao toque + linhas mais compactas ---------- */
+.list-group { grid-column: 1 / -1; border-top: 1px solid var(--n-border); }
+.list-group:last-of-type { border-bottom: 1px solid var(--n-border); }
+.list-group-sum {
+    display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0.25rem; cursor: pointer; list-style: none;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif; font-size: 1.3rem; line-height: 1.25; color: var(--n-text);
+}
+.list-group-sum::-webkit-details-marker { display: none; }
+.list-group-sum:hover .list-group-name { color: var(--n-accent); }
+.list-group-name { flex: 1; min-width: 0; }
+.list-group-count { font-family: 'Outfit', sans-serif; font-size: 0.8125rem; color: var(--n-muted); white-space: nowrap; }
+.list-group-chev { font-size: 1.25rem; color: var(--n-muted); transition: transform 0.2s ease; }
+.list-group[open] > .list-group-sum .list-group-chev { transform: rotate(90deg); }
+.list-group[open] > .list-group-sum { color: var(--n-accent); }
+.list-group-body { padding: 0 0 1rem 1rem; border-left: 2px solid var(--n-accent-soft, var(--n-border)); margin: 0 0 0.75rem 0.25rem; }
+.list-group-body .card-item:first-child { border-top: none !important; }
+.list-group-body .card-item:last-child { border-bottom: none !important; }
+#contentList.is-grouped .sub-aba-heading { margin: 36px 0 10px; }
+#contentList.is-grouped .sub-aba-heading:first-child { margin-top: 8px; }
+/* título e ações na mesma linha (antes as ações ocupavam uma linha própria acima do título) */
+#contentList .card-item { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.25rem !important; align-items: center; padding: 0.7rem 0 !important; }
+#contentList .card-item > .ci-header { grid-column: 2; grid-row: 1; }
+#contentList .card-item > .ci-title { grid-column: 1; grid-row: 1; margin: 0; }
+#contentList .card-item > .ci-tags { grid-column: 1 / -1; grid-row: 2; }
+/* listas com rótulo de seção (Mapa, busca): rótulo em cima, título embaixo, tudo à esquerda */
+#contentList.cross-tab-list .card-item { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+#contentList.cross-tab-list .card-item > .ci-header { grid-column: 1 / -1; grid-row: 1; justify-content: space-between; }
+#contentList.cross-tab-list .card-item > .ci-title { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+#contentList.cross-tab-list .card-item > .ci-tags { grid-row: 3; }
+
+/* ---------- Abas do topo: um nível só, texto legível (sem caixa alta espaçada) ---------- */
+nav#tabsContainer { gap: 4px !important; padding-bottom: 10px !important; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+nav#tabsContainer::-webkit-scrollbar { display: none; }
+nav#tabsContainer .tab-btn {
+    font-size: 15px !important; font-weight: 500; text-transform: none; letter-spacing: 0;
+    padding: 8px 14px !important; border-bottom-width: 0; border-radius: 999px;
+    color: var(--n-text) !important; opacity: 0.72;
+}
+nav#tabsContainer .tab-btn:hover { opacity: 1; background: color-mix(in srgb, var(--n-accent) 8%, transparent); }
+nav#tabsContainer .tab-btn:not(.text-gray-400) {
+    opacity: 1; font-weight: 600; color: var(--n-accent) !important;
+    background: color-mix(in srgb, var(--n-accent) 12%, transparent);
+}
+@media (max-width: 1150px) {
+    nav#tabsContainer { gap: 0 !important; padding-left: 10px !important; padding-right: 10px !important; }
+    nav#tabsContainer .tab-btn { font-size: 14px !important; padding: 8px 9px !important; }
+}
+
+#heroContainer:empty { display: none; }
+
+/* ============================================================
+   Padrão novo aplicado ao que restava do visual antigo:
+   barra de filtro, ícones do topo e Mapa Interativo.
+   Só aparência — nenhuma regra aqui mexe em overflow/posição do mapa.
+   ============================================================ */
+
+/* ---------- Barra "Filtrar Tópicos": botão em pílula, sem faixa ---------- */
+#subAbaChipsContainer > div { border-bottom: none !important; margin-top: 0.75rem !important; margin-bottom: 0 !important; }
+#subAbaChipsContainer > div > div { padding-top: 4px !important; padding-bottom: 4px !important; }
+.sub-aba-trigger {
+    font-family: 'Outfit', sans-serif !important; font-size: 0.9rem !important; font-weight: 500 !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+    padding: 8px 16px !important; border: 1px solid var(--n-border) !important; border-radius: 999px !important;
+    background: var(--n-surface) !important; color: var(--n-text) !important; gap: 8px;
+}
+.sub-aba-trigger:hover { border-color: var(--n-accent) !important; color: var(--n-accent) !important; }
+.sub-aba-dropdown { border-radius: 12px !important; }
+.sub-aba-opt { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.95rem !important; }
+
+/* ---------- Ícones do topo: com nome em telas largas, alvo maior no toque ---------- */
+.hdr-label { display: none; }
+#site-header-actions > button { width: 40px !important; height: 40px !important; }
+@media (min-width: 1024px) {
+    #site-header-actions { gap: 2px; }
+    #site-header-actions > button:not(#btnSiteMore):not(#btnSiteMapa) {
+        width: auto !important; min-width: 0 !important; height: 36px !important; padding: 0 12px !important; gap: 7px; border-radius: 999px;
+        color: var(--n-text); opacity: 0.75;
+    }
+    #site-header-actions > button:hover { opacity: 1; background: color-mix(in srgb, var(--n-accent) 9%, transparent); }
+    .hdr-label { display: inline; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    #btnOrientacoes #orientacoesBadge { position: static; margin-left: 2px; box-shadow: none; }
+}
+
+/* ---------- Mapa Interativo ---------- */
+#bodyMapContainer .w-72 { border-radius: 16px !important; border-color: var(--n-border) !important; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.04) !important; }
+#bodyMapContainer .w-72 > div:first-child { border-radius: 16px 16px 0 0; padding: 16px !important; background: transparent !important; }
+#bodyMapContainer .w-72 > div:first-child > p {
+    text-align: left; text-transform: none; letter-spacing: 0; font-family: 'Crimson Pro', serif;
+    font-size: 1.25rem; font-weight: 500; color: var(--n-text); margin-bottom: 10px;
+}
+#bodyMapContainer #guiaSidebarSearch { padding: 10px 14px; font-size: 0.95rem; border-radius: 12px; border-color: var(--n-border); }
+#bodyMapContainer #guiaSidebarSearch:focus { border-color: var(--n-accent); }
+#bodyMapContainer #bodyPointSidebarList { border-radius: 0 0 16px 16px; }
+#bodyMapContainer #bodyPointSidebarList > div:first-child { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 500; }
+#bodyMapContainer #mobile-map-container > div > p { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 500; }
+/* botão "Filtrar por Purificação" (celular/tablet) */
+#bodyMapContainer button[onclick="openBodyFilterModal()"] { border-radius: 999px !important; padding: 12px 22px !important; }
+#bodyMapContainer button[onclick="openBodyFilterModal()"] span { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; }
+/* Frente / Detalhes / Costas */
+#bodyMapContainer #tab-front, #bodyMapContainer #tab-detail, #bodyMapContainer #tab-back {
+    text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; padding: 10px 20px; border-radius: 999px;
+    border-color: var(--n-border); color: var(--n-text);
+}
+#bodyMapContainer #tab-front.bg-black, #bodyMapContainer #tab-detail.bg-black, #bodyMapContainer #tab-back.bg-black {
+    background: var(--n-accent) !important; border-color: var(--n-accent) !important; color: #fff !important;
+}
+#mapResultsHintLabel { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; }
+#bodyMapContainer #topRegionsPanel > div { border-radius: 16px !important; border-color: var(--n-border) !important; }
+#bodyMapContainer #topRegionsPanel > div > div:first-child { border-radius: 16px 16px 0 0; }
+#bodyMapContainer #topRegionsPanel > div > div:last-child { border-radius: 0 0 16px 16px; }
+#bodyMapContainer #topRegionsPanel button { border-radius: 12px !important; }
+
+/* título longo de ensinamento sob a citação: uma linha só */
+.mq-src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* Mapa em tablet (768–1023px): antes a lista de purificações só existia a partir
+   de 1024px, então clicar num ponto não mostrava nada nessa faixa. Aqui ela
+   aparece abaixo das figuras, em largura total, no lugar do botão de filtro. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    #bodyMapContainer .w-72 { display: block !important; width: 100% !important; order: 3; position: static !important; }
+    #bodyMapContainer div:has(> button[onclick="openBodyFilterModal()"]) { display: none !important; }
+}
+
+/* marca no topo: emblema + nome à esquerda */
+#siteBrand svg { flex: none; transition: transform 0.2s; }
+#siteBrand:hover svg { transform: scale(1.08); }
+#siteBrand:hover > span { color: var(--n-text); }
+
+/* ---------- Retomar leitura: aviso com volta ao início ---------- */
+.resume-pill {
+    position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 30;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: var(--n-text); color: var(--n-bg, #fff); border: 0; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 500;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+@media print { .resume-pill { display: none !important; } }
+
+/* ---------- Títulos longos nas listas: no máximo 2 linhas (3 no celular) ---------- */
+#contentList .ci-title {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+@media (max-width: 767px) { #contentList .ci-title { -webkit-line-clamp: 3; } }
