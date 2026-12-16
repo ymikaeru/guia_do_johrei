@@ -23,27 +23,32 @@ envia estatísticas (regra em `js/supabase-config.js`, pelo caminho
 
 Envia o estado do ramo atual, sem histórico e sem a pasta `revisao/`.
 
-## Pôr o site novo em produção (depois de aprovado)
+## O que já está em produção (16/12/2026)
 
-1. Marcar o site antigo, para poder voltar:
-   `git tag site-antigo origin/main && git push origin site-antigo`
-2. Guardar os textos atuais do bucket (os arquivos `tab_*.json`,
-   `guia_atendimento.json`, `related_v2.json`). Em 16/12/2026 eles eram iguais
-   aos do `main`, com uma exceção: em `pratica_031` o último parágrafo foi
-   retirado pelo painel (erro de cópia, confirmado pelo usuário); o ramo novo
-   já está sem ele.
-3. Juntar `feat/reader-improvements` ao `main` e enviar (`git push origin main`).
-4. Enviar ao bucket os arquivos de `data/` que mudaram: os seis `tab_*.json`,
-   `guia_atendimento.json` e `related_v2.json`.
+- Os **textos novos** (seis `tab_*.json`, `guia_atendimento.json`,
+  `related_v2.json`) foram enviados ao bucket com
+  `node scripts/upload_to_storage.mjs --confirm <arquivos>` (chave em
+  `.env.local`, fora do git).
+- O `main` recebeu só o ajuste que mantém os links antigos dos artigos
+  renomeados (`js/slug-aliases.js`). O visual continua o antigo.
+- Etiquetas: `site-antigo` = código de antes de tudo; `site-antigo-textos-novos`
+  = código atual da produção (visual antigo, pronto para os textos novos).
 
-Os passos 3 e 4 devem ser feitos juntos: o layout novo com textos antigos
-funciona, mas mostra as traduções antigas e as citações em destaque deixam de
-bater com os artigos.
+## Pôr o novo visual em produção (depois de aprovado)
 
-## Voltar ao site antigo
+Aplicar o pedido #98 (`feat/reader-improvements` → `main`). Os textos já estão
+no bucket; se algum arquivo de `data/` mudar depois, reenviar com o roteiro acima.
 
-1. `git push --force origin site-antigo:main` (repõe o código antigo).
-2. Reenviar ao bucket os arquivos guardados no passo 2.
+## Voltar ao visual antigo
+
+`git push --force origin site-antigo-textos-novos:main`. Os textos não precisam
+ser trocados.
+
+## Voltar também aos textos antigos
+
+Os textos antigos são os de `data/` na etiqueta `site-antigo`:
+`git checkout site-antigo -- data`, enviar os oito arquivos com o roteiro e
+desfazer o checkout. Nesse caso usar `site-antigo` também para o código.
 
 ## Apagar o link provisório
 
