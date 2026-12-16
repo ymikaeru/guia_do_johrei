@@ -49,7 +49,7 @@
         { tab: 'pratica', cat: 0, from: 'pratica_003', quote: 'Ao ministrar o mesmo Johrei, se acertarem em cheio o ponto vital, a cura será muito mais rápida.' },
         { tab: 'estudo_aprofundado', subs: ['fundamentos'], from: 'JK1_3', quote: 'Como em tudo, o ponto vital vem em primeiro lugar.' },
         { tab: 'estudo_aprofundado', subs: REGIOES, from: 'JK1_0', quote: 'Se você compreender esses pontos vitais, não haverá dificuldade alguma.' },
-        { tab: 'fundamentos', from: 'fundamentos_001', quote: 'Pois bem, ocorre uma ação fisiológica natural que tenta expelir essas toxinas para o exterior. Nós chamamos isso de ação de purificação.' },
+        { tab: 'fundamentos', from: 'fundamentos_001', quote: 'Pois bem, ocorre uma ação fisiológica natural que tenta expelir essas toxinas para o exterior. Nós chamamos isso de ação purificadora.' },
         { tab: 'estudo_aprofundado', subs: ['por_purificacoes'], from: 'JK2_24', quote: 'Às vezes, ocorre febre em todo o corpo devido a um nódulo de toxina muito pequeno, mas se ministrar nesse nódulo de toxina, a febre cederá imediatamente.' }
     ];
     const QUICK = ['Dor de Cabeça', 'Asma', 'Insônia', 'Dor de Estômago', 'Hipertensão'];

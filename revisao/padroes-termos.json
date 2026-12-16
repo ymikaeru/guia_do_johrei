@@ -1,0 +1,690 @@
+{
+ "salvo": "2026-12-16",
+ "padroes": [
+  {
+   "jp": "急所",
+   "romaji": "kyūsho",
+   "padrao": "ponto vital",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "ponto vital",
+     "artigos": 622
+    },
+    {
+     "nome": "alvo",
+     "artigos": 12
+    },
+    {
+     "nome": "ponto principal",
+     "artigos": 4
+    }
+   ]
+  },
+  {
+   "jp": "薬毒",
+   "romaji": "yakudoku",
+   "padrao": "toxinas medicinais",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "toxinas medicinais",
+     "artigos": 239
+    },
+    {
+     "nome": "toxina (sem complemento)",
+     "artigos": 144
+    },
+    {
+     "nome": "toxina de remédios",
+     "artigos": 59
+    },
+    {
+     "nome": "toxina de medicamentos",
+     "artigos": 31
+    },
+    {
+     "nome": "veneno dos remédios",
+     "artigos": 2
+    }
+   ]
+  },
+  {
+   "jp": "固まり",
+   "romaji": "katamari",
+   "padrao": "nódulo",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "nódulo",
+     "artigos": 115
+    },
+    {
+     "nome": "induração",
+     "artigos": 84
+    },
+    {
+     "nome": "solidificação",
+     "artigos": 30
+    },
+    {
+     "nome": "caroço",
+     "artigos": 13
+    },
+    {
+     "nome": "massa",
+     "artigos": 6
+    },
+    {
+     "nome": "endurecimento",
+     "artigos": 2
+    }
+   ]
+  },
+  {
+   "jp": "延髄",
+   "romaji": "enzui",
+   "padrao": "bulbo raquidiano",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "bulbo raquidiano",
+     "artigos": 155
+    },
+    {
+     "nome": "medula oblonga",
+     "artigos": 9
+    },
+    {
+     "nome": "nuca",
+     "artigos": 9
+    },
+    {
+     "nome": "bulbo (só)",
+     "artigos": 4
+    }
+   ]
+  },
+  {
+   "jp": "後頭部",
+   "romaji": "kōtōbu",
+   "padrao": "região occipital",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "região occipital",
+     "artigos": 79
+    },
+    {
+     "nome": "parte de trás da cabeça",
+     "artigos": 67
+    },
+    {
+     "nome": "nuca",
+     "artigos": 14
+    }
+   ]
+  },
+  {
+   "jp": "前頭部",
+   "romaji": "zentōbu",
+   "padrao": "região frontal",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "região frontal",
+     "artigos": 116
+    },
+    {
+     "nome": "parte frontal",
+     "artigos": 42
+    },
+    {
+     "nome": "testa",
+     "artigos": 13
+    }
+   ]
+  },
+  {
+   "jp": "痰",
+   "romaji": "tan",
+   "padrao": "catarro",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "catarro",
+     "artigos": 102
+    },
+    {
+     "nome": "escarro",
+     "artigos": 22
+    },
+    {
+     "nome": "expectoração",
+     "artigos": 19
+    },
+    {
+     "nome": "muco",
+     "artigos": 9
+    }
+   ]
+  },
+  {
+   "jp": "固結",
+   "romaji": "koketsu",
+   "padrao": "solidificação / solidificado",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "solidificação / solidificado",
+     "artigos": 52
+    },
+    {
+     "nome": "induração",
+     "artigos": 43
+    },
+    {
+     "nome": "nódulo",
+     "artigos": 28
+    },
+    {
+     "nome": "endurecimento / endurecido",
+     "artigos": 7
+    },
+    {
+     "nome": "caroço",
+     "artigos": 3
+    },
+    {
+     "nome": "coágulo / coagulado",
+     "artigos": 2
+    }
+   ]
+  },
+  {
+   "jp": "淋巴腺",
+   "romaji": "rinpasen",
+   "padrao": "glândulas linfáticas",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "glândulas linfáticas",
+     "artigos": 71
+    },
+    {
+     "nome": "gânglios linfáticos",
+     "artigos": 22
+    }
+   ]
+  },
+  {
+   "jp": "毒血",
+   "romaji": "dokketsu (sangue)",
+   "padrao": "sangue intoxicado",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "sangue tóxico",
+     "artigos": 31
+    },
+    {
+     "nome": "sangue intoxicado",
+     "artigos": 17
+    },
+    {
+     "nome": "sangue toxínico",
+     "artigos": 8
+    },
+    {
+     "nome": "sangue com toxinas",
+     "artigos": 4
+    }
+   ]
+  },
+  {
+   "jp": "浄化作用",
+   "romaji": "jōka sayō",
+   "padrao": "ação purificadora",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "ação de purificação",
+     "artigos": 39
+    },
+    {
+     "nome": "ação purificadora",
+     "artigos": 16
+    }
+   ]
+  },
+  {
+   "jp": "御神体",
+   "romaji": "goshintai",
+   "padrao": "Imagem",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "Imagem",
+     "artigos": 58
+    },
+    {
+     "nome": "Goshintai",
+     "artigos": 29
+    },
+    {
+     "nome": "objeto sagrado",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "憑依",
+   "romaji": "hyōi",
+   "padrao": "encosto",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "encosto",
+     "artigos": 56
+    },
+    {
+     "nome": "possessão",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "頭脳",
+   "romaji": "zunō",
+   "padrao": "cabeça",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "cérebro",
+     "artigos": 36
+    },
+    {
+     "nome": "cabeça",
+     "artigos": 34
+    },
+    {
+     "nome": "mente",
+     "artigos": 12
+    }
+   ]
+  },
+  {
+   "jp": "毒結",
+   "romaji": "dokketsu",
+   "padrao": "solidificação de toxinas",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "nódulo de toxinas",
+     "artigos": 16
+    },
+    {
+     "nome": "solidificação de toxinas",
+     "artigos": 13
+    },
+    {
+     "nome": "induração de toxinas",
+     "artigos": 13
+    },
+    {
+     "nome": "toxinas solidificadas",
+     "artigos": 7
+    },
+    {
+     "nome": "acúmulo de toxinas",
+     "artigos": 6
+    }
+   ]
+  },
+  {
+   "jp": "中風",
+   "romaji": "chūfū",
+   "padrao": "paralisia",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "paralisia",
+     "artigos": 34
+    },
+    {
+     "nome": "apoplexia",
+     "artigos": 31
+    },
+    {
+     "nome": "derrame",
+     "artigos": 14
+    }
+   ]
+  },
+  {
+   "jp": "見当違い",
+   "romaji": "kentō-chigai",
+   "padrao": "equívoco / equivocado",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "no lugar errado",
+     "artigos": 14
+    },
+    {
+     "nome": "equívoco / equivocado",
+     "artigos": 12
+    },
+    {
+     "nome": "errando o ponto vital",
+     "artigos": 9
+    },
+    {
+     "nome": "fora do ponto",
+     "artigos": 3
+    },
+    {
+     "nome": "engano / enganado",
+     "artigos": 2
+    }
+   ]
+  },
+  {
+   "jp": "浮腫",
+   "romaji": "fushu / mukumi",
+   "padrao": "inchaço",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "inchaço",
+     "artigos": 31
+    },
+    {
+     "nome": "edema",
+     "artigos": 22
+    }
+   ]
+  },
+  {
+   "jp": "微熱",
+   "romaji": "binetsu",
+   "padrao": "febrícula",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "febre leve",
+     "artigos": 17
+    },
+    {
+     "nome": "febre baixa",
+     "artigos": 13
+    },
+    {
+     "nome": "febrícula",
+     "artigos": 4
+    }
+   ]
+  },
+  {
+   "jp": "鼠蹊部",
+   "romaji": "sokeibu",
+   "padrao": "virilha",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "virilha",
+     "artigos": 29
+    },
+    {
+     "nome": "região inguinal",
+     "artigos": 12
+    }
+   ]
+  },
+  {
+   "jp": "凝り",
+   "romaji": "kori",
+   "padrao": "enrijecimento / enrijecido",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "rigidez / rígido",
+     "artigos": 19
+    },
+    {
+     "nome": "enrijecimento / enrijecido",
+     "artigos": 9
+    },
+    {
+     "nome": "tensão / tenso",
+     "artigos": 7
+    },
+    {
+     "nome": "endurecimento / endurecido",
+     "artigos": 6
+    },
+    {
+     "nome": "ombros duros",
+     "artigos": 6
+    }
+   ]
+  },
+  {
+   "jp": "霊力",
+   "romaji": "reiryoku",
+   "padrao": "força espiritual",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "força espiritual",
+     "artigos": 22
+    },
+    {
+     "nome": "poder espiritual",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "曇り",
+   "romaji": "kumori",
+   "padrao": "máculas",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "máculas",
+     "artigos": 12
+    },
+    {
+     "nome": "nuvens",
+     "artigos": 7
+    },
+    {
+     "nome": "impurezas",
+     "artigos": 5
+    },
+    {
+     "nome": "nebulosidade",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "善言讃詞",
+   "romaji": "zengen sanji",
+   "padrao": "Zengensanji",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "Zengensanji",
+     "artigos": 6
+    },
+    {
+     "nome": "Zengon Sanji",
+     "artigos": 3
+    }
+   ]
+  },
+  {
+   "jp": "鼻汁",
+   "romaji": "hanajiru",
+   "padrao": "secreção nasal",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "secreção nasal",
+     "artigos": 8
+    },
+    {
+     "nome": "muco nasal",
+     "artigos": 4
+    },
+    {
+     "nome": "ranho",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "教導師",
+   "romaji": "kyōdōshi",
+   "padrao": "orientador",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "ministro",
+     "artigos": 10
+    },
+    {
+     "nome": "orientador",
+     "artigos": 1
+    }
+   ]
+  },
+  {
+   "jp": "龍神",
+   "romaji": "ryūjin",
+   "padrao": "Ryujin",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "deus dragão",
+     "artigos": 11
+    },
+    {
+     "nome": "Ryujin",
+     "artigos": 6
+    }
+   ]
+  },
+  {
+   "jp": "御霊紙",
+   "romaji": "goreishi",
+   "padrao": "Goreishi",
+   "nota": "",
+   "variantes_atuais": [
+    {
+     "nome": "Goreishi",
+     "artigos": 7
+    },
+    {
+     "nome": "papel sagrado",
+     "artigos": 5
+    }
+   ]
+  }
+ ],
+ "a_decidir": [
+  "平均浄化",
+  "肩胛骨"
+ ],
+ "_estado": {
+  "escolhas": {
+   "急所": {
+    "padrao": "ponto vital"
+   },
+   "薬毒": {
+    "padrao": "toxinas medicinais"
+   },
+   "固まり": {
+    "padrao": "nódulo"
+   },
+   "延髄": {
+    "padrao": "bulbo raquidiano"
+   },
+   "後頭部": {
+    "padrao": "região occipital"
+   },
+   "前頭部": {
+    "padrao": "região frontal"
+   },
+   "痰": {
+    "padrao": "catarro"
+   },
+   "固結": {
+    "padrao": "solidificação / solidificado"
+   },
+   "淋巴腺": {
+    "padrao": "glândulas linfáticas"
+   },
+   "毒血": {
+    "padrao": "sangue intoxicado"
+   },
+   "浄化作用": {
+    "padrao": "ação purificadora"
+   },
+   "御神体": {
+    "padrao": "Imagem"
+   },
+   "憑依": {
+    "padrao": "encosto"
+   },
+   "頭脳": {
+    "padrao": "cabeça"
+   },
+   "毒結": {
+    "padrao": "solidificação de toxinas"
+   },
+   "中風": {
+    "padrao": "paralisia"
+   },
+   "見当違い": {
+    "padrao": "equívoco / equivocado"
+   },
+   "浮腫": {
+    "padrao": "inchaço"
+   },
+   "微熱": {
+    "padrao": "febrícula"
+   },
+   "鼠蹊部": {
+    "padrao": "virilha"
+   },
+   "凝り": {
+    "padrao": "enrijecimento / enrijecido"
+   },
+   "霊力": {
+    "padrao": "força espiritual"
+   },
+   "曇り": {
+    "padrao": "máculas"
+   },
+   "善言讃詞": {
+    "padrao": "Zengensanji"
+   },
+   "鼻汁": {
+    "padrao": "secreção nasal"
+   },
+   "教導師": {
+    "padrao": "orientador"
+   },
+   "龍神": {
+    "padrao": "Ryujin"
+   },
+   "御霊紙": {
+    "padrao": "Goreishi"
+   }
+  },
+  "extras": []
+ }
+}
