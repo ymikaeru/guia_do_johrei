@@ -30,7 +30,7 @@
         ['fundamentos_011', 'Por isso, para fazer um exame de saúde, não há nada melhor do que observar os ombros.'],
         ['por_regiao_002', 'Por isso, ministrar Johrei nos ombros desperta mais o apetite do que ministrar Johrei no estômago.'],
         ['por_regiao_105', 'Será que não estão errando o ponto vital em algum lugar?'],
-        ['por_regiao_186', 'O ponto vital dos olhos fica um pouco abaixo da região occipital, onde sempre há uma induração.'],
+        ['por_regiao_186', 'O ponto vital dos olhos fica um pouco abaixo da região occipital, onde sempre há um nódulo.'],
         ['por_regiao_239', 'Quanto mais retirar a força, mais forte se torna a força espiritual.']
     ];
 
