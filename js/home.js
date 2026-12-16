@@ -144,6 +144,11 @@
         if (!view) return;
         built = true;
         view.innerHTML =
+            '<div class="hv-size" role="group" aria-label="Tamanho do texto">' +
+                '<button type="button" class="read-tools-btn" aria-label="Diminuir tamanho do texto" onclick="changeTextSize(-2)">A<span aria-hidden="true">−</span></button>' +
+                '<span class="read-tools-label">Tamanho do texto</span>' +
+                '<button type="button" class="read-tools-btn read-tools-btn-lg" aria-label="Aumentar tamanho do texto" onclick="changeTextSize(2)">A<span aria-hidden="true">+</span></button>' +
+            '</div>' +
             '<section class="hv-hero" id="hvHero"></section>' +
             '<section class="hv-oband" id="hvOrient" aria-label="Orientações"></section>' +
             '<div class="hv-duo">' +
