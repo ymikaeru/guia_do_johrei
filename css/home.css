@@ -232,6 +232,17 @@ body.home-open #tabScopeSwitcher { display: none !important; }
     .hv-bar { margin-left: auto; }
     .hv-step-t { grid-column: 1 / -1; grid-row: 2; font-size: 1.375rem; }
     .hv-step-d { grid-column: 1 / -1; grid-row: 3; margin-top: -4px; }
+    /* Etapa aberta: o cabeçalho (número, nome, frase) vira uma faixa com fundo
+       dourado suave, separada por uma linha da lista de textos logo abaixo. */
+    .hv-step-btn { border-radius: 15px; }
+    .hv-step-btn[aria-expanded="true"] {
+        background: color-mix(in srgb, var(--h-accent) 11%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--h-accent) 40%, var(--h-border));
+        border-radius: 15px 15px 0 0;
+    }
+    .hv-step-body { padding: 4px 18px 18px 22px; }
+    .hv-step-body > .hv-art:first-child, .hv-step-body > .hv-from + .hv-art { border-top: 0; }
+    .hv-step-body > .hv-from { margin: 14px 0 2px; }
     /* contorno de foco por dentro: por fora o cartão cortava e sobrava um traço dourado */
     .hv-step-btn:focus-visible { outline-offset: -3px; border-radius: 14px; }
 }
