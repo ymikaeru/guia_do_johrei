@@ -4,19 +4,12 @@ function updateMapLayout(activeTab) {
     // Reverted: User wants specific sidebar scroll, handled in render logic.
 }
 
+// Citação no topo da aba: uma só, no mesmo formato em todas as seções
+// (frase literal + título do ensinamento como link — js/citacoes.js).
+// Antes era um bloco cinza grande com o texto fixo de `hero` dos dados.
 function renderHero(heroText) {
-    if (!heroText) return '';
-    const text = heroText.trim().replace(/\n/g, '<br>');
-    return `<div class="hero-fade-in mt-8 md:mt-10 mb-10 md:mb-14">
-        <span class="hero-deco-quote" aria-hidden="true">"</span>
-        <blockquote class="hero-body">
-            <p style="font-family:'Crimson Pro','Noto Serif JP',serif;font-style:italic;font-size:1.18rem;line-height:1.95;color:var(--n-text)">${text}</p>
-            <footer class="hero-attr">
-                <span class="hero-attr-line" aria-hidden="true"></span>
-                <cite style="font-family:'Outfit',sans-serif;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;color:var(--n-muted);font-style:normal">Meishu-Sama</cite>
-            </footer>
-        </blockquote>
-    </div>`;
+    if (typeof listQuoteHtml !== 'function') return '';
+    return listQuoteHtml(STATE.activeTab);
 }
 
 function renderSubAbaChips(subAbas, activeId) {

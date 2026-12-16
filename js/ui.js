@@ -550,9 +550,6 @@ function renderList(list, activeTags, mode, activeTab) {
                 <div class="list-group-body">${g.items.map(([it, i]) => buildCardHtml(it, i, activeTags, mode)).join('')}</div>
             </details>`);
         });
-        // Uma citação de outro ensinamento, depois da última seção (no meio da
-        // lista ela parecia pertencer ao título de cima).
-        if (typeof listQuoteHtml === 'function') rows.push(listQuoteHtml(activeTab));
         el.classList.add('is-grouped');
         el.innerHTML = rows.join('');
         return;
@@ -571,9 +568,5 @@ function renderList(list, activeTags, mode, activeTab) {
         }
         rows.push(buildCardHtml(item, i, activeTags, mode));
     });
-    // Uma citação de outro ensinamento, depois do último título (só em listas de aba, sem busca).
-    if (list.length > 8 && tabData && !isCrossTabSearch && typeof listQuoteHtml === 'function') {
-        rows.push(listQuoteHtml(activeTab));
-    }
     el.innerHTML = rows.join('');
 }

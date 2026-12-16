@@ -2579,7 +2579,7 @@ html {
 .mq-text { display: block; font-family: 'Crimson Pro', 'Noto Serif JP', serif; font-style: italic; line-height: 1.4; text-wrap: pretty; }
 .mq-src { display: block; margin-top: 0.6rem; font-family: 'Outfit', sans-serif; font-size: 0.8125rem; font-weight: 500; color: var(--n-accent); }
 .mq:hover .mq-src { text-decoration: underline; text-underline-offset: 3px; }
-.mq-list { grid-column: 1 / -1; margin: 2.5rem 0 1.25rem; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--n-accent); }
+.mq-list { grid-column: 1 / -1; margin: 1.75rem 0 0.5rem; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--n-accent); }
 .mq-list .mq-text { font-size: 1.3rem; }
 #modalQuote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--n-border); }
 .mq-reader .mq-text { font-size: 1.45rem; }
@@ -2630,3 +2630,5 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     nav#tabsContainer { gap: 0 !important; padding-left: 10px !important; padding-right: 10px !important; }
     nav#tabsContainer .tab-btn { font-size: 14px !important; padding: 8px 9px !important; }
 }
+
+#heroContainer:empty { display: none; }
