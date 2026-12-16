@@ -309,6 +309,7 @@ function openModal(i, explicitItem = null, highlightQuery = null) {
     if (select) select.value = STATE.modalAlignment;
 
     renderRelatedItems(item);
+    renderNextInSequence();
     initImmersiveMode();
     updateSpeechRateUI();
 
@@ -1715,6 +1716,42 @@ window.playSegment = function (el) {
     };
 
     window.speechSynthesis.speak(utterance);
+}
+
+// Qual artigo readNextInSequence() abriria agora? Mesma regra, sem navegar:
+// na lista filtrada é o seguinte da lista; no modo livro é o seguinte da
+// categoria ou o primeiro da categoria seguinte. Retorna null no fim.
+function peekNextInSequence() {
+    if (STATE.readingMode === 'filtered') {
+        const idx = currentModalIndex;
+        return (idx !== -1 && idx < STATE.list.length - 1) ? STATE.list[idx + 1] : null;
+    }
+    if (!currentModalItem || !currentModalItem._cat) return null;
+    const cat = currentModalItem._cat;
+    let sourceArray = [];
+    if (cat && STATE.data[cat]) {
+        sourceArray = STATE.data[cat];
+    } else {
+        Object.values(STATE.data).forEach(arr => sourceArray.push(...arr));
+    }
+    const idx = sourceArray.findIndex(i => i.id === currentModalItem.id);
+    if (idx === -1) return null;
+    if (idx < sourceArray.length - 1) return sourceArray[idx + 1];
+    const categories = Object.keys(STATE.data);
+    const nextList = STATE.data[categories[categories.indexOf(cat) + 1]];
+    return (nextList && nextList.length > 0) ? nextList[0] : null;
+}
+
+// Cartão "Próximo artigo" no fim do texto.
+function renderNextInSequence() {
+    const btn = document.getElementById('modalNext');
+    const titleEl = document.getElementById('modalNextTitle');
+    if (!btn || !titleEl) return;
+    const next = peekNextInSequence();
+    if (!next) { btn.classList.add('hidden'); return; }
+    const raw = next.title_pt || next.titulo || next.title || '';
+    titleEl.textContent = typeof cleanTitle === 'function' ? cleanTitle(raw) : raw;
+    btn.classList.remove('hidden');
 }
 
 // --- SEQUENTIAL READING (Ignore Filters) ---

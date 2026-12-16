@@ -1836,6 +1836,57 @@ html {
     flex-shrink: 0;
 }
 
+/* ── Coluna de leitura ────────────────────────────────
+   Largura proporcional ao tamanho da letra (~75 caracteres por linha),
+   para a linha não ficar longa demais em telas largas. */
+#modalReadColumn {
+    max-width: min(100%, calc(var(--reading-fs, 18px) * 38 + 5rem));
+}
+@media (min-width: 1024px) {
+    #modalReadColumn { max-width: min(100%, calc(var(--reading-fs, 18px) * 38)); }
+}
+
+/* ── Próximo artigo ──────────────────────────────────── */
+.read-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: center;
+    width: 100%;
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    background: var(--n-accent-soft, rgba(155, 114, 9, 0.06));
+    border: 1px solid var(--n-accent-mid, rgba(155, 114, 9, 0.14));
+    border-radius: 4px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.read-next.hidden { display: none; }
+.read-next:hover { border-color: var(--n-accent, #B8860B); }
+.read-next-label {
+    grid-column: 1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--n-accent, #B8860B);
+}
+.read-next-title {
+    grid-column: 1;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--n-text, #1C1C1A);
+}
+.read-next-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--n-accent, #B8860B);
+    transition: transform 0.2s;
+}
+.read-next:hover .read-next-arrow { transform: translateX(3px); }
+
 /* ── Veja Também — estilo nórdico ────────────────────── */
 .related-header {
     display: flex;
