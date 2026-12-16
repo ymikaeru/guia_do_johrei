@@ -206,6 +206,16 @@ body.home-open #tabScopeSwitcher { display: none !important; }
     .hv-step-body { padding: 0 18px 18px; }
     .hv-sec { margin-top: 3.5rem; }
 }
+/* Celular: cada etapa é um cartão separado, para a lista aberta de uma
+   não emendar no título da seguinte. A etapa aberta ganha contorno dourado. */
+@media (max-width: 767px) {
+    .hv-trail { background: none; border: 0; border-radius: 0; overflow: visible; display: grid; gap: 14px; }
+    .hv-step { background: var(--h-card); border: 1px solid var(--h-border); border-radius: 16px; overflow: hidden; }
+    .hv-step + .hv-step { border-top: 1px solid var(--h-border); }
+    .hv-step:has(> .hv-step-btn[aria-expanded="true"]) { border-color: color-mix(in srgb, var(--h-accent) 55%, var(--h-border)); }
+    .hv-step:has(> .hv-step-btn[aria-expanded="true"]) .hv-step-t { color: var(--h-accent); }
+}
+
 @media print { #homeView { display: none !important; } }
 
 .hv-total { margin: 6px 0 0; font-size: 0.875rem; color: var(--h-muted); }
