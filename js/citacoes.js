@@ -7,6 +7,8 @@
    A frase é conferida contra o texto do artigo antes de aparecer;
    se o texto mudar e ela deixar de existir, não é exibida.
    A escolha dá preferência a ensinamentos que a pessoa ainda não leu.
+   Cada frase foi conferida contra o original japonês (conteudo_jp);
+   ao acrescentar uma nova, conferir antes.
    ============================================================ */
 (function () {
     'use strict';
@@ -16,21 +18,17 @@
         ['pratica_005', 'Se colocar um pouco de força que seja, a saída da luz piora.'],
         ['pratica_005', 'Coisas que se curariam sem dificuldade não estão curando bem e isso é tudo porque entra força.'],
         ['pratica_006', 'Portanto, quanto mais o paciente estiver sofrendo ou quanto mais se quiser curar rápido, menos se deve fazer com "afinco".'],
-        ['pratica_023', 'Por isso, às vezes a pessoa se esforça ao máximo tentando encontrar o ponto vital, mas não consegue.'],
         ['JK1_0', 'O ponto vital do estômago são os rins.'],
         ['JK1_7', 'Portanto, o ser humano deve criar uma mente capaz de descobrir o ponto vital.'],
         ['JK1_8', 'E, além disso, esse ponto vital está em um lugar inimaginável.'],
         ['JK2_0', 'Os pontos vitais do Johrei são apenas os lugares ruins.'],
         ['JK2_3', 'Estão ministrando em vários lugares, mas não estão compreendendo o ponto vital.'],
-        ['JK2_4', 'Se retirar a força, a força espiritual sai continuamente.'],
-        ['JK2_22', 'O aparecimento da febre se deve ao erro do ponto vital no Johrei; se errar o ponto, a febre aumentará ainda mais.'],
-        ['JK2_27', 'Se ficarem ministrando fora do ponto vital, levará muito tempo.'],
+        ['pratica_003', 'Se ficarem ministrando fora do alvo, levará muito tempo.'],
         ['kata2_1', 'Portanto, os ombros são o ponto vital de todas as doenças.'],
         ['kata2_6', 'Claro que, para amolecer os ombros, quanto mais endurecidos estiverem, menos força se deve colocar.'],
         ['fundamentos_011', 'Por isso, para as pessoas que estão com problemas nas pernas, ao ministrar nos ombros, as pernas melhoram.'],
         ['fundamentos_011', 'Por isso, para fazer um exame de saúde, não há nada melhor do que observar os ombros.'],
         ['por_regiao_002', 'Por isso, ministrar Johrei nos ombros desperta mais o apetite do que ministrar Johrei no estômago.'],
-        ['por_regiao_017', 'Como estão errando o ponto vital, está ocorrendo uma purificação generalizada.'],
         ['por_regiao_105', 'Será que não estão errando o ponto vital em algum lugar?'],
         ['por_regiao_186', 'O ponto vital dos olhos fica um pouco abaixo da região occipital, onde sempre há uma induração.'],
         ['por_regiao_239', 'Quanto mais retirar a força, mais forte se torna a força espiritual.']
