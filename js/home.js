@@ -488,7 +488,7 @@
                         '<span class="hv-bar"><i style="width:' + m.pct + '%"></i></span></span>' +
                 '</button>' +
                 '<div class="hv-step-body" id="hvStep' + i + '"' + (i === 0 ? '' : ' hidden') + '>' +
-                    (s.src ? '<a class="hv-link hv-from" href="?id=' + encodeURIComponent(s.src.id) + '" data-hv="item" data-id="' + esc(s.src.id) + '">' + esc(title(s.src)) + ' →</a>' : '') +
+                    (s.src && !shown.some(a => a.id === s.src.id) ? '<a class="hv-link hv-from" href="?id=' + encodeURIComponent(s.src.id) + '" data-hv="item" data-id="' + esc(s.src.id) + '">' + esc(title(s.src)) + ' →</a>' : '') +
                     shown.map(a => '<a class="hv-art' + (read.has(a.id) ? ' is-read' : '') + '" href="?id=' + encodeURIComponent(a.id) + '" data-hv="item" data-id="' + esc(a.id) + '">' +
                         '<span class="hv-art-t">' + esc(title(a)) + '</span>' +
                         '<span class="hv-art-m">' + minutes(a) + ' min</span>' +
