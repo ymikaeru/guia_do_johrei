@@ -237,6 +237,11 @@ function checkUrlForDeepLink() {
                 });
             }
 
+            // 3. Endereço antigo de artigo cujo título mudou (js/slug-aliases.js)
+            if (!foundId && itemSlug && window.SLUG_ALIASES && STATE.globalData[window.SLUG_ALIASES[itemSlug]]) {
+                foundId = window.SLUG_ALIASES[itemSlug];
+            }
+
             if (foundId) {
                 console.log("Deep link found for:", foundId);
 
