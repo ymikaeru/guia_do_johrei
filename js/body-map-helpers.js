@@ -79,6 +79,9 @@ function applyPointState(ellipse) {
         } else {
             ripple.style.display = 'none';
         }
+        // A área de toque acompanha a visibilidade do ponto (no celular, pontos ociosos somem).
+        const hit = ripple.previousElementSibling;
+        if (hit && hit.classList.contains('body-map-hit')) hit.style.display = display;
     }
 }
 
@@ -121,7 +124,28 @@ function renderBodyPoints(points, viewId) {
             ></ellipse>
         `;
 
+        // Área de toque: elipse invisível maior, por baixo do ponto (o ponto visível
+        // tem ~8px; esta dá ~18px). Ordem fixa no DOM: toque, ripple, ponto —
+        // applyPointState() conta com o ripple logo antes do ponto.
+        const hitElement = `
+            <ellipse
+                cx="${point.x}"
+                cy="${point.y}"
+                rx="4.5"
+                ry="3"
+                fill="#000"
+                fill-opacity="0"
+                stroke="none"
+                class="body-map-hit pointer-events-auto cursor-pointer"
+                style="display: ${style.visible ? '' : 'none'};"
+                onclick="selectBodyPoint('${point.id}')"
+                onmouseover="highlightBodyPoint(this.nextElementSibling.nextElementSibling, '${point.name}', event)"
+                onmouseout="unhighlightBodyPoint(this.nextElementSibling.nextElementSibling)"
+            ></ellipse>
+        `;
+
         return `
+            ${hitElement}
             ${rippleElement}
             <ellipse
                 cx="${point.x}"
