@@ -115,10 +115,10 @@ function updateHeroAndChips() {
 const TAB_GROUPS = [
     ['fundamentos', 'Fundamentos'],
     ['pratica', 'Prática'],
-    ['por_regiao', 'Sobre a Purificação'],
-    ['critica_farmacologica', 'Farmacologia'],
-    ['estudo_detalhado', 'Estudo Detalhado'],
-    ['estudo_aprofundado', 'Estudo Aprofundado'],
+    ['por_regiao', 'Perguntas por Doença'],
+    ['critica_farmacologica', 'Medicamentos'],
+    ['estudo_detalhado', 'Pontos Focais'],
+    ['estudo_aprofundado', 'Pontos Vitais na Prática'],
     ['mapa', 'Mapa Interativo'],
 ].map(([id, label]) => ({ id: id + '_group', label, cats: [{ id, label }] }));
 

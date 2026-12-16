@@ -633,8 +633,8 @@ window.openGuiaEnsinamento = function(condKey) {
 // of vital points came verbatim from a Pontos Focais volume. Defensively
 // handles `fonte !== "explicito"` for future entries that may be inferred.
 const FONTE_LABELS = {
-    'pontos_focais_vol01_bilingual.json': 'Estudo Detalhado, Vol. 1',
-    'pontos_focais_vol02_bilingual.json': 'Estudo Detalhado, Vol. 2',
+    'pontos_focais_vol01_bilingual.json': 'Pontos Focais, Vol. 1',
+    'pontos_focais_vol02_bilingual.json': 'Pontos Focais, Vol. 2',
 };
 function fonteLabel(sourceFile) {
     return FONTE_LABELS[sourceFile] ||

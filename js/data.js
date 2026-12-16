@@ -8,10 +8,10 @@ const CONFIG = {
             cats: {
                 fundamentos: { label: 'Fundamentos', color: 'cat-blue' },
                 pratica: { label: 'Prática', color: 'cat-green' },
-                critica_farmacologica: { label: 'Farmacologia', color: 'cat-purple' },
-                por_regiao: { label: 'Purificações', color: 'cat-dark' },
-                estudo_aprofundado: { label: 'Estudo Aprofundado', color: 'cat-blue' },
-                estudo_detalhado:   { label: 'Estudo Detalhado', color: 'cat-purple' },
+                critica_farmacologica: { label: 'Medicamentos', color: 'cat-purple' },
+                por_regiao: { label: 'Perguntas por Doença', color: 'cat-dark' },
+                estudo_aprofundado: { label: 'Pontos Vitais na Prática', color: 'cat-blue' },
+                estudo_detalhado:   { label: 'Pontos Focais', color: 'cat-purple' },
                 pontos_focais:      { label: 'Pontos Focais', color: 'cat-dark' },
                 mapa:               { label: 'Mapa', color: 'cat-dark' }
             }

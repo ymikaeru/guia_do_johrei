@@ -2626,3 +2626,7 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     opacity: 1; font-weight: 600; color: var(--n-accent) !important;
     background: color-mix(in srgb, var(--n-accent) 12%, transparent);
 }
+@media (max-width: 1150px) {
+    nav#tabsContainer { gap: 0 !important; padding-left: 10px !important; padding-right: 10px !important; }
+    nav#tabsContainer .tab-btn { font-size: 14px !important; padding: 8px 9px !important; }
+}
