@@ -108,25 +108,19 @@ function updateHeroAndChips() {
     if (sc) sc.innerHTML = renderSubAbaChips(tabData.sub_abas, STATE.activeSubAba);
 }
 
-// Estrutura única para a barra de abas: 3 super-abas, cada uma com 2 sub-escopos.
-// O underlying _cat dos artigos não mudou — só a apresentação na UI.
+// Barra de abas em um nível só: cada seção é uma aba (antes eram 3 super-abas
+// com 2 sub-escopos cada, em pílulas pequenas logo abaixo). O formato de grupo
+// foi mantido porque o menu mobile e findTabGroup() dependem dele; grupo de
+// uma seção só, com o mesmo nome, aparece uma única vez.
 const TAB_GROUPS = [
-    { id: 'johrei', label: 'O Johrei', cats: [
-        { id: 'fundamentos', label: 'Fundamentos' },
-        { id: 'pratica', label: 'Prática' },
-    ]},
-    { id: 'purificacao', label: 'Sobre a Purificação', cats: [
-        { id: 'critica_farmacologica', label: 'Farmacologia' },
-        { id: 'por_regiao', label: 'Orientações' },
-    ]},
-    { id: 'estudo', label: 'Estudo do Ponto Focal', cats: [
-        { id: 'estudo_detalhado', label: 'Detalhado' },
-        { id: 'estudo_aprofundado', label: 'Aprofundado' },
-    ]},
-    { id: 'mapa_group', label: 'Mapa Interativo', cats: [
-        { id: 'mapa', label: 'Mapa Interativo' },
-    ]},
-];
+    ['fundamentos', 'Fundamentos'],
+    ['pratica', 'Prática'],
+    ['por_regiao', 'Sobre a Purificação'],
+    ['critica_farmacologica', 'Farmacologia'],
+    ['estudo_detalhado', 'Estudo Detalhado'],
+    ['estudo_aprofundado', 'Estudo Aprofundado'],
+    ['mapa', 'Mapa Interativo'],
+].map(([id, label]) => ({ id: id + '_group', label, cats: [{ id, label }] }));
 
 function findTabGroup(tabId) {
     return TAB_GROUPS.find(g => g.cats.some(c => c.id === tabId));

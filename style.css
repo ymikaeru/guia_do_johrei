@@ -2612,3 +2612,17 @@ html {
 #contentList .card-item > .ci-title { grid-column: 1; grid-row: 1; margin: 0; }
 #contentList .card-item > .ci-tags { grid-column: 1 / -1; grid-row: 2; }
 #contentList.cross-tab-list .card-item { display: flex !important; }
+
+/* ---------- Abas do topo: um nível só, texto legível (sem caixa alta espaçada) ---------- */
+nav#tabsContainer { gap: 4px !important; padding-bottom: 10px !important; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+nav#tabsContainer::-webkit-scrollbar { display: none; }
+nav#tabsContainer .tab-btn {
+    font-size: 15px !important; font-weight: 500; text-transform: none; letter-spacing: 0;
+    padding: 8px 14px !important; border-bottom-width: 0; border-radius: 999px;
+    color: var(--n-text) !important; opacity: 0.72;
+}
+nav#tabsContainer .tab-btn:hover { opacity: 1; background: color-mix(in srgb, var(--n-accent) 8%, transparent); }
+nav#tabsContainer .tab-btn:not(.text-gray-400) {
+    opacity: 1; font-weight: 600; color: var(--n-accent) !important;
+    background: color-mix(in srgb, var(--n-accent) 12%, transparent);
+}
