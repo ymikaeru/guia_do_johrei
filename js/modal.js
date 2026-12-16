@@ -824,6 +824,9 @@ function renderRelatedItems(currentItem) {
     }
 
     let topItems = [];
+    // O "Próximo artigo" já tem cartão próprio logo acima: não repetir aqui.
+    const nextItem = typeof peekNextInSequence === 'function' ? peekNextInSequence() : null;
+    const nextId = nextItem ? nextItem.id : null;
 
     // 1. Caminho preferencial: índice pré-computado.
     if (STATE.relatedIndex && STATE.relatedIndex[currentItem.id]) {
@@ -831,6 +834,7 @@ function renderRelatedItems(currentItem) {
         const neighbors = STATE.relatedIndex[currentItem.id];
         for (const n of neighbors) {
             if (typeof n.score === 'number' && n.score < MIN_SCORE) continue;
+            if (n.id === nextId) continue;
             const item = (STATE.globalData && STATE.globalData[n.id]) || null;
             if (item) topItems.push(item);
             if (topItems.length >= 3) break;
@@ -861,7 +865,7 @@ function renderRelatedItems(currentItem) {
 
         const scores = [];
         sourceList.forEach((item) => {
-            if (item.id === currentItem.id) return;
+            if (item.id === currentItem.id || item.id === nextId) return;
             let score = 0;
             if (item.tags) item.tags.forEach(t => { if (currentTags.has(t)) score += 5; });
             if (item.focusPoints) item.focusPoints.forEach(p => { if (currentPoints.has(p)) score += 10; });
