@@ -332,7 +332,9 @@ function trackTabView(id) {
     if (!id || id === _lastTrackedTab) return;
     _lastTrackedTab = id;
     if (typeof window.mioshieTrack === 'function') {
-        try { window.mioshieTrack('section', { tab: id }); } catch (_) { /* DNT/offline — ignora */ }
+        // `cliques`: esta versão da tela inicial registra os blocos usados (js/home.js);
+        // o admin só calcula percentuais sobre as visitas que têm a marca.
+        try { window.mioshieTrack('section', id === 'home' ? { tab: id, cliques: 1 } : { tab: id }); } catch (_) { /* DNT/offline — ignora */ }
     }
 }
 

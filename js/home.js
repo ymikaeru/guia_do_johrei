@@ -178,9 +178,20 @@
         initStudy();
     }
 
+    // Estatística anônima: qual parte da tela inicial foi usada (só o bloco e a
+    // ação, nunca o que a pessoa digitou). Lida no admin, aba "Antes e depois".
+    const BLOCOS = { hvHero: 'frase', hvOrient: 'orientacoes', hvDay: 'pergunta', hvStrip: 'historico', hvTrail: 'estudo' };
+    function trackBlock(el) {
+        if (typeof window.mioshieTrack !== 'function') return;
+        const box = el.closest('#hvHero, #hvOrient, #hvDay, #hvStrip, #hvTrail');
+        const bloco = box ? BLOCOS[box.id] : el.closest('.hv-size') ? 'tamanho_texto' : 'pontos';
+        try { window.mioshieTrack('cta', { label: 'home', bloco, acao: el.dataset.hv || 'tamanho' }); } catch (_) {}
+    }
+
     function onClick(e) {
-        const el = e.target.closest('[data-hv]');
+        const el = e.target.closest('[data-hv], .read-tools-btn');
         if (!el) return;
+        trackBlock(el); // antes da ação: ela pode redesenhar o bloco
         const act = el.dataset.hv;
         if (act === 'item') { e.preventDefault(); openItem(el.dataset.id); }
         else if (act === 'reveal') renderDay(true);
@@ -216,10 +227,10 @@
                 (pi >= 0 ? '<p class="hv-poem"><small>' + esc(paras[pi]) + '</small><q>' + esc(paras[pi + 1]) + '</q></p>' : '') +
             '</div>' +
             '<div class="hv-acts">' +
-                '<button type="button" class="hv-play" data-hv="listen">' +
+                '<button type="button" class="hv-play" data-hv="listen" data-track="culto_mensal_open">' +
                     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ouvir orientação</button>' +
-                '<button type="button" class="hv-row" data-hv="culto">Orientação do Culto Mensal<small>→</small></button>' +
-                (finTitle ? '<button type="button" class="hv-row" data-hv="finados">' + esc(finTitle) + '<small>→</small></button>' : '') +
+                '<button type="button" class="hv-row" data-hv="culto" data-track="culto_mensal_open">Orientação do Culto Mensal<small>→</small></button>' +
+                (finTitle ? '<button type="button" class="hv-row" data-hv="finados" data-track="culto_finados_open">' + esc(finTitle) + '<small>→</small></button>' : '') +
             '</div>';
     }
     function clearNewPill() { const p = $('hvNewPill'); if (p) p.remove(); }
@@ -276,6 +287,10 @@
 
     function showCond(c) {
         if (!c) return;
+        // Mesmo evento do mapa (guide.js): consultar aqui também é consultar os pontos.
+        if (typeof window.mioshieTrack === 'function') {
+            try { window.mioshieTrack('cta', { label: 'focal_point', condicao: c.label, points: (c.focal_points || []).length, origem: 'home' }); } catch (_) {}
+        }
         const quote = plain((c.trecho_meishu || '').replace(/\*\*\[Pontos de Johrei\]\*\*/i, ''));
         $('hvCondResult').innerHTML =
             '<div class="hv-result">' +
