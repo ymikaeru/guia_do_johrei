@@ -46,7 +46,7 @@
     const STEPS = [
         { tab: 'pratica', cat: 1, from: 'pratica_005', quote: 'Por isso, o maior treino do Johrei é o treino de retirar a força.' },
         { tab: 'pratica', cat: 2, from: 'pratica_025', quote: 'Se não bagunçarmos essa ordem, a cura será melhor e o efeito será bom.' },
-        { tab: 'pratica', cat: 0, from: 'pratica_003', quote: 'Mesmo ao ministrar Johrei, se acertarem em cheio o ponto vital, a cura será muito mais rápida.' },
+        { tab: 'pratica', cat: 0, from: 'pratica_003', quote: 'Ao ministrar o mesmo Johrei, se acertarem em cheio o ponto vital, a cura será muito mais rápida.' },
         { tab: 'estudo_aprofundado', subs: ['fundamentos'], from: 'JK1_3', quote: 'Como em tudo, o ponto vital vem em primeiro lugar.' },
         { tab: 'estudo_aprofundado', subs: REGIOES, from: 'JK1_0', quote: 'Se você compreender esses pontos vitais, não haverá dificuldade alguma.' },
         { tab: 'fundamentos', from: 'fundamentos_001', quote: 'Pois bem, ocorre uma ação fisiológica natural que tenta expelir essas toxinas para o exterior. Nós chamamos isso de ação de purificação.' },
