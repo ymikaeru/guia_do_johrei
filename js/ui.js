@@ -541,11 +541,11 @@ function renderList(list, activeTags, mode, activeTab) {
             const gkey = activeTab + '\u0001' + g.key;
             const read = STATE.readIds ? g.items.filter(([it]) => STATE.readIds.has(it.id)).length : 0;
             rows.push(`<details class="list-group" data-gkey="${esc(gkey)}"${STATE.openGroups.has(gkey) ? ' open' : ''}
-                ontoggle="this.open ? STATE.openGroups.add(this.dataset.gkey) : STATE.openGroups.delete(this.dataset.gkey)">
+                ontoggle="onListGroupToggle(this)">
                 <summary class="list-group-sum">
                     <span class="list-group-name">${name}</span>
                     <span class="list-group-count">${read ? read + ' / ' : ''}${g.items.length}</span>
-                    <span class="list-group-chev" aria-hidden="true">›</span>
+                    <span class="list-group-chev" aria-hidden="true"><span class="lg-chev-arrow">›</span></span>
                 </summary>
                 <div class="list-group-body">${g.items.map(([it, i]) => buildCardHtml(it, i, activeTags, mode)).join('')}</div>
             </details>`);
@@ -569,4 +569,35 @@ function renderList(list, activeTags, mode, activeTab) {
         rows.push(buildCardHtml(item, i, activeTags, mode));
     });
     el.innerHTML = rows.join('');
+}
+
+
+// Seção da lista abriu/fechou. Guarda o estado e, no celular, mantém uma só
+// seção aberta por vez e traz o nome dela para o topo da tela — assim fica
+// claro onde se está e o que o toque fez.
+let _listGroupBusy = false;
+function onListGroupToggle(det) {
+    if (!STATE.openGroups) STATE.openGroups = new Set();
+    if (det.open) STATE.openGroups.add(det.dataset.gkey);
+    else STATE.openGroups.delete(det.dataset.gkey);
+
+    if (_listGroupBusy || !window.matchMedia('(max-width: 767px)').matches) return;
+    const sum = det.querySelector('.list-group-sum');
+    if (!sum) return;
+
+    if (det.open) {
+        _listGroupBusy = true;
+        document.querySelectorAll('#contentList details.list-group[open]').forEach(d => {
+            if (d !== det) { d.open = false; STATE.openGroups.delete(d.dataset.gkey); }
+        });
+        requestAnimationFrame(() => {
+            _listGroupBusy = false;
+            const y = det.getBoundingClientRect().top + window.scrollY - 64;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        });
+    } else if (det.getBoundingClientRect().top < 56) {
+        // Fechou pelo cabeçalho preso no topo: volta a lista para a seção.
+        const y = det.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top: Math.max(0, y) });
+    }
 }

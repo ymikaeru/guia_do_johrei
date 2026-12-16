@@ -2730,3 +2730,98 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
 @media (max-width: 767px) { #contentList .ci-title { -webkit-line-clamp: 3; } }
+
+/* ============================================================
+   CELULAR COM CARA DE APP (≤767px). Nada aqui vale no desktop.
+   1. Barra de abas fixa no rodapé
+   2. Leitor: barra inferior fixa e discreta, com "Voltar"
+   3. Lista: seção que abre ≠ texto que se lê
+   ============================================================ */
+#mobileTabBar { display: none; }
+#btnFooterBack { display: none; }
+
+@media (max-width: 767px) {
+    /* ---------- 1. Barra de abas ---------- */
+    #mobileTabBar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 140;
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        padding: 4px 6px env(safe-area-inset-bottom);
+        background: var(--site-sticky-bg, rgba(255, 255, 255, 0.97));
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border-top: 1px solid var(--n-border);
+    }
+    #mobileTabBar button {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        min-height: 52px; padding: 4px 2px; border: 0; background: none; cursor: pointer;
+        color: var(--n-muted); font: 500 11px/1 'Outfit', sans-serif; letter-spacing: 0.01em;
+        -webkit-tap-highlight-color: transparent;
+    }
+    #mobileTabBar button.is-active { color: var(--n-accent); }
+    #mobileTabBar button.is-active svg { stroke-width: 2.1; }
+    #mobileTabBar button:active { opacity: 0.6; }
+    /* espaço para a barra não cobrir o fim da página nem os botões flutuantes */
+    body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+    #scrollToTopBtn { bottom: calc(76px + env(safe-area-inset-bottom)) !important; right: 16px !important; width: 44px !important; height: 44px !important; }
+    #scrollToCardBtn { bottom: calc(74px + env(safe-area-inset-bottom)) !important; }
+
+    /* O botão grande de menu no topo vira só o nome da seção (a barra de baixo
+       já leva à navegação); na tela inicial ele some. */
+    .mobile-nav-trigger {
+        min-height: 0; padding: 2px 4px; gap: 8px; border: 0 !important; background: none !important; border-radius: 0;
+    }
+    .mobile-nav-trigger:active { background: none !important; opacity: 0.6; }
+    .mobile-nav-trigger-icon { display: none; }
+    .mobile-nav-trigger-current { font-size: 20px; font-weight: 500; }
+    .mobile-nav-trigger::after {
+        content: ''; width: 7px; height: 7px; flex: none; margin: -3px 4px 0 0;
+        border-right: 1.5px solid var(--n-muted); border-bottom: 1.5px solid var(--n-muted); transform: rotate(45deg);
+    }
+    #mobileTabsContainer { padding-top: 10px !important; padding-bottom: 10px !important; justify-content: flex-start !important; }
+    body.home-open div:has(> #mobileTabsContainer) { display: none; }
+
+    /* ---------- 2. Leitor ---------- */
+    /* O rodapé nunca some: é a saída. O topo continua recolhendo ao rolar. */
+    #modalFooter,
+    #readModal.controls-hidden #modalFooter {
+        max-height: none; opacity: 1; overflow: visible; pointer-events: auto;
+        padding: 2px 8px env(safe-area-inset-bottom) !important;
+        border-top-width: 1px; justify-content: flex-start; gap: 2px;
+    }
+    #btnFooterClose { display: none !important; }
+    #btnFooterBack {
+        display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
+        min-height: 44px; padding: 0 14px 0 6px; border: 0; background: none; cursor: pointer;
+        color: var(--n-text); font: 500 15px/1 'Outfit', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+    #btnFooterBack:active { opacity: 0.55; }
+    #modalFooter #btnReadPrev, #modalFooter #btnReadNext { color: var(--n-text); opacity: 0.75; }
+    #modalFooter #btnReadPrev svg, #modalFooter #btnReadNext svg { width: 20px; height: 20px; }
+    .resume-pill { bottom: 64px; }
+
+    /* ---------- 3. Lista em seções ---------- */
+    /* Seção = cartão com seta para baixo. Texto = linha simples com ›. */
+    #contentList.is-grouped .list-group {
+        border: 1px solid var(--n-border) !important; border-radius: 14px; margin: 10px 0;
+        background: var(--n-surface);
+    }
+    #contentList.is-grouped .list-group-sum { padding: 0.95rem 0.9rem 0.95rem 1rem; font-size: 1.2rem; border-radius: 14px; }
+    .list-group-chev {
+        display: inline-flex; align-items: center; justify-content: center; flex: none;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: color-mix(in srgb, var(--n-accent) 13%, transparent); color: var(--n-accent);
+        transform: none !important;
+    }
+    .list-group-chev .lg-chev-arrow { display: block; font-size: 1.15rem; line-height: 1; transform: rotate(90deg); transition: transform 0.2s ease; }
+    .list-group[open] > .list-group-sum .list-group-chev { background: var(--n-accent); color: #fff; }
+    .list-group[open] > .list-group-sum .lg-chev-arrow { transform: rotate(-90deg); }
+    /* aberta: o nome da seção fica preso no topo enquanto se rola por ela */
+    #contentList.is-grouped .list-group[open] { border-color: color-mix(in srgb, var(--n-accent) 55%, var(--n-border)) !important; }
+    #contentList.is-grouped .list-group[open] > .list-group-sum {
+        position: sticky; top: 0; z-index: 5; background: var(--n-surface);
+        border-bottom: 1px solid var(--n-border); border-radius: 14px 14px 0 0;
+    }
+    #contentList.is-grouped .list-group-body { border-left: 0; margin: 0; padding: 0.15rem 0.9rem 0.4rem 1rem; }
+    #contentList.is-grouped .list-group-body .card-item { padding: 0.8rem 0 !important; }
+    #contentList.is-grouped .list-group-body .ci-title { font-size: 1.05rem; }
+}

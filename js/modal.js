@@ -454,7 +454,9 @@ function closeModal() {
     newUrl.searchParams.delete('id');
     newUrl.searchParams.delete('item');
     newUrl.searchParams.delete('mode');
-    window.history.pushState({ path: newUrl.href }, '', newUrl.href);
+    // Fechando pelo voltar do aparelho o histórico já andou: só limpa a URL.
+    if (window._readerClosingFromBack) window.history.replaceState({ path: newUrl.href }, '', newUrl.href);
+    else window.history.pushState({ path: newUrl.href }, '', newUrl.href);
 
     card.classList.remove('open');
     backdrop.classList.remove('open');
@@ -2222,3 +2224,13 @@ document.addEventListener('keydown', (e) => {
 
 window.openSearchPreview = openSearchPreview;
 window.closeSearchPreview = closeSearchPreview;
+
+
+// Voltar do aparelho (botão do Android, gesto do iPhone) com o leitor aberto:
+// fecha o leitor, como num app, em vez de trocar a URL por baixo dele.
+window.addEventListener('popstate', function () {
+    const m = document.getElementById('readModal');
+    if (!m || m.classList.contains('hidden')) return;
+    window._readerClosingFromBack = true;
+    try { closeModal(); } finally { window._readerClosingFromBack = false; }
+});

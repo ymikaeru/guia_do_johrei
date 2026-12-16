@@ -210,6 +210,7 @@ function renderTabs() {
 
         renderMobileNavSheet();
     }
+    updateMobileTabBar();
 
     // Populate Category Dropdown whenever tab changes
     if (typeof populateCategoryDropdown === 'function') {
@@ -304,6 +305,18 @@ function closeMobileNavSheet() {
 
 function _mobileNavEscHandler(e) {
     if (e.key === 'Escape') closeMobileNavSheet();
+}
+
+// Barra fixa do celular (#mobileTabBar): marca onde a pessoa está.
+function updateMobileTabBar() {
+    const bar = document.getElementById('mobileTabBar');
+    if (!bar) return;
+    const current = STATE.homeOpen ? 'home' : (STATE.activeTab === 'mapa' ? 'mapa' : 'nav');
+    bar.querySelectorAll('button[data-mtb]').forEach(b => {
+        const on = b.dataset.mtb === current;
+        b.classList.toggle('is-active', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
 }
 
 function selectMobileNavItem(tabId) {
