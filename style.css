@@ -223,8 +223,11 @@ html {
     margin-bottom: 0;
     font-size: inherit;
     color: #374151;
-    line-height: 1.9;
-    font-family: 'Outfit', sans-serif;
+    /* Corpo serifado, igual ao título. A Crimson Pro é opticamente menor
+       que a Outfit no mesmo tamanho, daí o 1.12em. */
+    font-size: 1.12em;
+    line-height: 1.7;
+    font-family: 'Crimson Pro', 'Noto Serif JP', serif;
 }
 
 .dark .rich-text p {
@@ -1840,11 +1843,43 @@ html {
    Largura proporcional ao tamanho da letra (~75 caracteres por linha),
    para a linha não ficar longa demais em telas largas. */
 #modalReadColumn {
-    max-width: min(100%, calc(var(--reading-fs, 18px) * 38 + 5rem));
+    max-width: min(100%, calc(var(--reading-fs, 18px) * 36 + 5rem));
 }
 @media (min-width: 1024px) {
-    #modalReadColumn { max-width: min(100%, calc(var(--reading-fs, 18px) * 38)); }
+    #modalReadColumn { max-width: min(100%, calc(var(--reading-fs, 18px) * 36)); }
 }
+
+/* ── Controles de leitura no começo do texto ─────────── */
+.read-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 28px;
+    margin: 0 0 2.25rem;
+    font-family: 'Outfit', sans-serif;
+}
+.read-tools-size { display: flex; align-items: center; gap: 12px; }
+.read-tools-label { font-size: 14px; color: var(--n-muted, #6B6258); }
+.read-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--n-text, #1C1C1A);
+    background: var(--n-surface, #fff);
+    border: 1px solid var(--n-border, #D4D4D0);
+    border-radius: 4px;
+    transition: border-color 0.15s, color 0.15s;
+}
+.read-tools-btn-lg { font-size: 21px; }
+.read-tools-btn:hover { border-color: var(--n-accent, #B8860B); color: var(--n-accent, #B8860B); }
+@media print { .read-tools, .read-next { display: none !important; } }
 
 /* ── Próximo artigo ──────────────────────────────────── */
 .read-next {
