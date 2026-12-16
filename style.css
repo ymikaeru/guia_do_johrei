@@ -2659,7 +2659,7 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 /* ---------- Ícones do topo: com nome em telas largas, alvo maior no toque ---------- */
 .hdr-label { display: none; }
 #site-header-actions > button { width: 40px !important; height: 40px !important; }
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
     #site-header-actions { gap: 2px; }
     #site-header-actions > button:not(#btnSiteMore):not(#btnSiteMapa) {
         width: auto !important; min-width: 0 !important; height: 36px !important; padding: 0 12px !important; gap: 7px; border-radius: 999px;
@@ -2709,3 +2709,8 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     #bodyMapContainer .w-72 { display: block !important; width: 100% !important; order: 3; position: static !important; }
     #bodyMapContainer div:has(> button[onclick="openBodyFilterModal()"]) { display: none !important; }
 }
+
+/* marca no topo: emblema + nome à esquerda */
+#siteBrand svg { flex: none; transition: transform 0.2s; }
+#siteBrand:hover svg { transform: scale(1.08); }
+#siteBrand:hover > span { color: var(--n-text); }

@@ -78,7 +78,7 @@
         }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=146">
+    <link rel="stylesheet" href="style.css?v=147">
     <link rel="stylesheet" href="css/tag-browser.css">
     <link rel="stylesheet" href="css/theme.css?v=18">
     <link rel="stylesheet" href="css/culto-mensal.css?v=28">
@@ -93,12 +93,9 @@
     <!-- Top Header Bar — centralizado com mesma largura do #appContent (max-w-[1600px]) -->
     <div id="site-header"
         class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[1600px] h-[52px] z-[500] bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md border-x border-gray-100 dark:border-gray-900 flex items-center justify-between px-4">
-        <span
-            class="text-[13px] font-sans font-medium text-gray-500 dark:text-gray-400 tracking-wide whitespace-nowrap"><span
-                class="md:hidden">Guia do Johrei</span><span class="hidden md:inline">Johrei : Guia para
-                Ministrantes</span></span>
-        <a href="index.html" aria-label="Início" onclick="if (typeof openHome === 'function') { event.preventDefault(); openHome(); }"
-            class="absolute left-1/2 -translate-x-1/2 transition-transform duration-200 hover:scale-110">
+        <!-- Emblema + nome: juntos à esquerda, um único link para a tela inicial -->
+        <a href="index.html" id="siteBrand" aria-label="Início" onclick="if (typeof openHome === 'function') { event.preventDefault(); openHome(); }"
+            class="flex items-center gap-2.5 min-w-0">
             <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <circle cx="100" cy="100" r="98" fill="#b8860b" />
                 <circle cx="100" cy="100" r="92" fill="#fff" />
@@ -107,6 +104,8 @@
                 <circle cx="100" cy="100" r="42" fill="#cc0000" />
                 <circle cx="100" cy="100" r="28" fill="#b8860b" />
             </svg>
+            <span class="text-[13px] font-sans font-medium text-gray-500 dark:text-gray-400 tracking-wide whitespace-nowrap"><span
+                    class="md:hidden">Guia do Johrei</span><span class="hidden md:inline">Johrei : Guia para Ministrantes</span></span>
         </a>
         <div id="site-header-actions" class="flex items-center gap-1">
             <!-- Busca: ação primária, abre o #searchModal fullscreen -->
