@@ -1266,9 +1266,16 @@ html {
     margin-bottom: 8px;
     font-style: normal;
 }
-.dark .estudo-pergunta { background: #1a1a1a; }
-.dark .estudo-resposta { background: #161616; border-color: #2a2520; color: #ccc; }
-.dark .estudo-section-label { color: #888; }
+/* Caixas de pergunta e resposta seguem o tema escolhido: um tom levemente
+   deslocado do fundo da página (mais escuro nos temas claros, mais claro nos
+   escuros), em vez de preto fixo, que pesava no tema cinza. */
+.estudo-pergunta { background: color-mix(in srgb, var(--n-text) 7%, transparent); }
+.estudo-resposta {
+    background: color-mix(in srgb, var(--n-text) 3%, transparent);
+    border-color: var(--n-border2);
+    color: color-mix(in srgb, var(--n-text) 88%, transparent);
+}
+.estudo-section-label { color: var(--n-muted); }
 .dark .estudo-header { border-bottom-color: #2a2520; }
 .estudo-secao-heading {
     margin-top: 28px;
