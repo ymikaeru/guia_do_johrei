@@ -12,6 +12,26 @@ let _searchDisplayedCount = 0;
 let _searchCurrentQuery = '';
 let _searchFocusedIndex = -1;
 
+// Estatística anônima da busca: abriu → digitou → abriu um resultado, ou não
+// achou nada. Cada fase conta uma vez por abertura; o texto digitado não é enviado.
+let _searchPhases = new Set();
+let _searchSettle = null;
+function _trackSearch(fase) {
+    if (_searchPhases.has(fase)) return;
+    _searchPhases.add(fase);
+    if (typeof window.mioshieTrack !== 'function') return;
+    try { window.mioshieTrack('search', { fase }); } catch (_) { /* DNT/offline — ignora */ }
+}
+// Só quando a pessoa para de digitar: "dor" a caminho de "dor de cabeça" não é busca.
+function _trackSettledSearch(query, total) {
+    clearTimeout(_searchSettle);
+    if (query.length < 3) return;
+    _searchSettle = setTimeout(() => {
+        _trackSearch('digitar');
+        if (!total) _trackSearch('vazia');
+    }, 1500);
+}
+
 function _buildSearchModalDom() {
     if (document.getElementById('searchModal')) return;
     const modal = document.createElement('div');
@@ -67,6 +87,8 @@ function _buildSearchModalDom() {
         const itemId = el.dataset.itemId;
         const item = STATE.globalData && STATE.globalData[itemId];
         if (item && typeof openSearchPreview === 'function') {
+            _trackSearch('digitar');
+            _trackSearch('resultado');
             openSearchPreview(item, _searchCurrentQuery);
         }
     });
@@ -108,6 +130,10 @@ function openSearch() {
     const modal = document.getElementById('searchModal');
     const input = document.getElementById('searchModalInput');
     if (!modal || !input) return;
+    if (!modal.classList.contains('active')) {
+        _searchPhases = new Set();
+        _trackSearch('abrir');
+    }
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
     setTimeout(() => input.focus(), 50);
@@ -195,6 +221,7 @@ function performSearch(query) {
 
     _searchCurrentQuery = trimmed;
     _searchFocusedIndex = -1;
+    clearTimeout(_searchSettle);
 
     if (trimmed.length < 2) {
         if (resultsEl) {
@@ -219,6 +246,7 @@ function performSearch(query) {
 
     const tokens = tokenizeSearchQuery(trimmed).map(t => removeAccents(t));
     if (tokens.length === 0) {
+        _trackSettledSearch(trimmed, 0);
         _renderResults([], trimmed);
         return;
     }
@@ -247,6 +275,7 @@ function performSearch(query) {
     const hitLimit = deduped.length > MAX_RESULTS;
     const limited = deduped.slice(0, MAX_RESULTS);
 
+    _trackSettledSearch(trimmed, limited.length);
     _searchAllResults = limited;
     _searchDisplayedCount = Math.min(RESULTS_PER_PAGE, limited.length);
 

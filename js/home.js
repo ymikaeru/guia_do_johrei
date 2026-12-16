@@ -178,9 +178,20 @@
         initStudy();
     }
 
+    // Estatística anônima: qual parte da tela inicial foi usada (só o bloco e a
+    // ação, nunca o que a pessoa digitou). Lida no admin, aba "Antes e depois".
+    const BLOCOS = { hvHero: 'frase', hvOrient: 'orientacoes', hvDay: 'pergunta', hvStrip: 'historico', hvTrail: 'estudo' };
+    function trackBlock(el) {
+        if (typeof window.mioshieTrack !== 'function') return;
+        const box = el.closest('#hvHero, #hvOrient, #hvDay, #hvStrip, #hvTrail');
+        const bloco = box ? BLOCOS[box.id] : el.closest('.hv-size') ? 'tamanho_texto' : 'pontos';
+        try { window.mioshieTrack('cta', { label: 'home', bloco, acao: el.dataset.hv || 'tamanho' }); } catch (_) {}
+    }
+
     function onClick(e) {
-        const el = e.target.closest('[data-hv]');
+        const el = e.target.closest('[data-hv], .read-tools-btn');
         if (!el) return;
+        trackBlock(el); // antes da ação: ela pode redesenhar o bloco
         const act = el.dataset.hv;
         if (act === 'item') { e.preventDefault(); openItem(el.dataset.id); }
         else if (act === 'reveal') renderDay(true);
