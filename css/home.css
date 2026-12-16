@@ -214,15 +214,24 @@ body.home-open #tabScopeSwitcher { display: none !important; }
     .hv-step + .hv-step { border-top: 1px solid var(--h-border); }
     .hv-step:has(> .hv-step-btn[aria-expanded="true"]) { border-color: color-mix(in srgb, var(--h-accent) 55%, var(--h-border)); }
     .hv-step:has(> .hv-step-btn[aria-expanded="true"]) .hv-step-t { color: var(--h-accent); }
-    /* O número fica pequeno, só ao lado do título; frase e progresso usam a
-       largura toda do cartão em vez de ficarem empurrados para a direita. */
-    .hv-step-btn { grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding: 16px 18px; align-items: start; }
+    /* Passo a passo: o número abre o cartão numa linha própria (com o
+       progresso à direita) e um traço liga uma etapa à seguinte. Título e
+       frase vêm embaixo, na largura toda, sem serem espremidos pelo número. */
+    .hv-step { position: relative; overflow: visible; }
+    .hv-step + .hv-step::before {
+        content: ''; position: absolute; left: 37px; top: -15px; width: 2px; height: 14px;
+        background: color-mix(in srgb, var(--h-accent) 45%, transparent);
+    }
+    .hv-step-btn { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 16px 18px 18px; align-items: center; }
     .hv-step-btn > span:not(.hv-num):not(.hv-step-m) { display: contents; }
-    .hv-num { grid-column: 1; grid-row: 1; width: 26px; height: 26px; font-size: 0.875rem; margin-top: 1px; }
-    .hv-step-t { grid-column: 2; grid-row: 1; align-self: center; }
-    .hv-step-d { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
-    .hv-step-m { grid-column: 1 / -1; grid-row: 3; text-align: left; }
-    .hv-bar { margin-left: 0; }
+    .hv-num {
+        grid-column: 1; grid-row: 1; width: 40px; height: 40px; font-size: 1.3125rem; font-weight: 500;
+        border: 1.5px solid var(--h-accent); background: color-mix(in srgb, var(--h-accent) 12%, transparent);
+    }
+    .hv-step-m { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 0.8125rem; }
+    .hv-bar { margin-left: auto; }
+    .hv-step-t { grid-column: 1 / -1; grid-row: 2; font-size: 1.375rem; }
+    .hv-step-d { grid-column: 1 / -1; grid-row: 3; margin-top: -4px; }
     /* contorno de foco por dentro: por fora o cartão cortava e sobrava um traço dourado */
     .hv-step-btn:focus-visible { outline-offset: -3px; border-radius: 14px; }
 }
