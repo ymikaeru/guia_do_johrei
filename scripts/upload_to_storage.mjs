@@ -22,6 +22,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const BUCKET = 'guia-data';
 const DATA_DIR = 'data';
@@ -74,6 +75,34 @@ async function loadEnv() {
 // ---------------- args ----------------
 const argv = process.argv.slice(2);
 const CONFIRM = argv.includes('--confirm');
+// --force: envia mesmo que o bucket tenha mudado por fora (apaga o que está lá).
+const FORCE = argv.includes('--force');
+// --registrar: não envia nada; anota o estado atual do bucket como conhecido.
+const REGISTER = argv.includes('--registrar');
+
+// ---------------- trava contra desfazer correções ----------------
+// O painel do CdF (e qualquer outra sessão) grava direto no bucket. Se um
+// arquivo do bucket não é mais o que este roteiro enviou por último, ele tem
+// uma correção que o repositório não tem: enviar por cima a apagaria.
+// scripts/bucket_enviado.json guarda o sha256 do último estado conhecido de
+// cada arquivo; fica no git, junto com os dados.
+const MANIFEST = path.join('scripts', 'bucket_enviado.json');
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+async function loadManifest() {
+  try { return JSON.parse(await fs.readFile(MANIFEST, 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') return {}; throw e; }
+}
+async function saveManifest(m) {
+  const sorted = Object.fromEntries(Object.keys(m).sort().map((k) => [k, m[k]]));
+  await fs.writeFile(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
+}
+async function bucketHash(supabaseUrl, filename) {
+  const url = `${supabaseUrl}/storage/v1/object/public/${BUCKET}/${filename}?t=${Date.now()}`;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (res.status === 400 || res.status === 404) return null;   // ainda não existe
+  if (!res.ok) throw new Error(`não consegui ler ${filename} do bucket: HTTP ${res.status}`);
+  return sha(Buffer.from(await res.arrayBuffer()));
+}
 // Argumentos posicionais (sem "--") restringem o upload a um subconjunto
 // da whitelist. Sem nenhum, sobe a whitelist inteira.
 //   node scripts/upload_to_storage.mjs --confirm tab_pratica.json
@@ -176,6 +205,45 @@ for (const p of plan) {
 }
 console.log('');
 
+const manifest = await loadManifest();
+
+if (REGISTER) {
+  for (const p of plan) {
+    const h = await bucketHash(SUPABASE_URL, p.filename);
+    if (h) manifest[p.filename] = h; else delete manifest[p.filename];
+    console.log(`   ${h ? '✓' : '–'} ${p.filename}`);
+  }
+  await saveManifest(manifest);
+  console.log(`\nEstado do bucket anotado em ${MANIFEST}. Nada foi enviado.`);
+  process.exit(0);
+}
+
+console.log('🔒 Conferindo se o bucket mudou por fora…');
+const blocked = [];
+for (const p of plan) {
+  const remote = await bucketHash(SUPABASE_URL, p.filename);
+  const local = sha(await fs.readFile(p.full));
+  p.localHash = local;
+  if (remote === null || remote === local) continue;          // novo, ou já igual
+  if (manifest[p.filename] === remote) continue;              // bucket = último envio
+  blocked.push(p.filename);
+}
+if (blocked.length) {
+  console.error('\n⛔ Estes arquivos foram alterados no bucket depois do último envio');
+  console.error('   (correção feita pelo painel ou por outra sessão):');
+  for (const f of blocked) console.error(`   ${f}`);
+  if (!FORCE) {
+    console.error('\n   Nada foi enviado. Traga a correção para data/ (compare o arquivo');
+    console.error(`   com ${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/<arquivo>),`);
+    console.error('   registre com --registrar e envie de novo. Para enviar por cima e');
+    console.error('   APAGAR o que está no bucket, repita com --force.');
+    process.exit(2);
+  }
+  console.error('\n   --force: enviando por cima mesmo assim.');
+} else {
+  console.log('   ✓ nenhum arquivo do plano foi alterado por fora.\n');
+}
+
 if (!CONFIRM) {
   console.log('━━━ DRY-RUN — nada foi enviado ━━━');
   console.log('Adicione --confirm pra subir de verdade.');
@@ -191,6 +259,7 @@ for (const p of plan) {
   try {
     await uploadOne(SUPABASE_URL, SERVICE_KEY, p.filename, buffer);
     ok++;
+    manifest[p.filename] = p.localHash;
     process.stdout.write(`   ✓ ${p.filename}\n`);
   } catch (e) {
     errors.push({ filename: p.filename, error: e.message });
@@ -198,7 +267,8 @@ for (const p of plan) {
   }
 }
 
-console.log(`\n✅ ${ok}/${plan.length} arquivos enviados.`);
+await saveManifest(manifest);
+console.log(`\n✅ ${ok}/${plan.length} arquivos enviados. (${MANIFEST} atualizado: registre no git.)`);
 
 if (errors.length) {
   console.error(`\n⚠ ${errors.length} falha(s):`);

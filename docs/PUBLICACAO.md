@@ -34,6 +34,17 @@ Envia o estado do ramo atual, sem histórico e sem a pasta `revisao/`.
 - Etiquetas: `site-antigo` = código de antes de tudo; `site-antigo-textos-novos`
   = código atual da produção (visual antigo, pronto para os textos novos).
 
+## Corrigir um texto sem desfazer outra correção
+
+1. Corrigir em `data/` (e em `data/_source/` quando houver) e registrar no git.
+2. `node scripts/upload_to_storage.mjs --confirm <arquivo>`.
+
+Antes de enviar, o roteiro compara cada arquivo do bucket com o último estado
+que ele conhece (`scripts/bucket_enviado.json`, no git). Se o bucket mudou por
+fora (painel do CdF, outra sessão), ele **não envia** e diz qual arquivo: trazer
+a correção para `data/`, rodar `--registrar` e enviar de novo. Só `--force`
+envia por cima. Registrar `scripts/bucket_enviado.json` junto com os dados.
+
 ## Pôr o novo visual em produção (depois de aprovado)
 
 Aplicar o pedido #98 (`feat/reader-improvements` → `main`). Os textos já estão
