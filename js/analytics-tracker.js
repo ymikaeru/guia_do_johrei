@@ -32,7 +32,8 @@
     const _host = location.hostname;
     if (_host === 'localhost' || _host === '127.0.0.1' || _host === '0.0.0.0' || _host === '' ||
         _host.endsWith('.local') ||
-        /^10\./.test(_host) || /^192\.168\./.test(_host) || /^172\.(1[6-9]|2\d|3[01])\./.test(_host)) {
+        /^10\./.test(_host) || /^192\.168\./.test(_host) || /^172\.(1[6-9]|2\d|3[01])\./.test(_host) ||
+        window.GUIA_PREVIEW) {  // link provisório de aprovação: fora das estatísticas
         console.debug('[tracker] ambiente local/preview (' + _host + ') — sem eventos');
         return;
     }

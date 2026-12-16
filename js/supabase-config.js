@@ -40,8 +40,21 @@
   //
   // DEV: mantém o buster — o servidor de arquivos local não manda ETag, então
   // sem ele o navegador serviria conteúdo velho ao testar (ex.: culto do mês).
+  // Link provisório de aprovação (repositório guia_do_johrei_novo): o site lê os
+  // textos que foram publicados junto com ele (data/), não o bucket de produção,
+  // e pede aos buscadores que não o indexem. Em produção nada disso se aplica.
+  function isPreviewSite() {
+    return /\/guia_do_johrei_novo(\/|$)/.test(location.pathname);
+  }
+  if (isPreviewSite()) {
+    const m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex, nofollow';
+    document.head.appendChild(m);
+  }
+
   function guiaDataUrl(filename) {
     if (isDevHost()) return `data/${filename}?t=${Date.now()}`;
+    if (isPreviewSite()) return `data/${filename}`;
     return `${STORAGE_BASE}/${filename}`;
   }
 
@@ -49,4 +62,5 @@
   window.SUPABASE_URL = SUPABASE_URL;
   window.GUIA_DATA_BASE = STORAGE_BASE;
   window.guiaDataUrl = guiaDataUrl;
+  window.GUIA_PREVIEW = isPreviewSite();
 })();
