@@ -25,6 +25,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'data')
 APPLY = '--apply' in sys.argv
 MANUAL_FILE = os.path.join(ROOT, 'revisao', 'trocas-genero-manuais.json')
+OUT_FILE = os.path.join(ROOT, 'revisao', 'trocas-de-genero.md')
+OUT_TITLE = '# Trocas de termos que mudam o gênero\n'
 
 F2M = {'a': 'o', 'as': 'os', 'uma': 'um', 'umas': 'uns', 'da': 'do', 'das': 'dos', 'na': 'no', 'nas': 'nos',
        'pela': 'pelo', 'pelas': 'pelos', 'à': 'ao', 'às': 'aos', 'essa': 'esse', 'essas': 'esses', 'esta': 'este',
@@ -127,6 +129,8 @@ def swap_unit(pu, ju, rule):
     if any(b in ju for b in rule['block']):
         return None, 'termo concorrente na mesma frase'
     n_pt = sum(len(re.findall(r'\b(' + rx + r')\b', pu, re.I)) for rx, _, _ in rule['nouns'])
+    if rule.get('std'):  # forma padrão já presente também conta
+        n_pt += len(re.findall(r'\b(' + rule['std'] + r')\b', pu, re.I))
     if n_pt > n_jp:
         return None, 'mais ocorrências em português (%d) que em japonês (%d)' % (n_pt, n_jp)
     cur, suspect = pu, False
@@ -267,15 +271,15 @@ def main():
             if src[p] != orig[p]:
                 open(p, 'wb').write(src[p])
 
-    out = ['# Trocas de termos que mudam o gênero\n',
-           'Geradas por `scripts/migration/apply_term_standards_gender.py`. Cada troca foi feita só na frase cujo japonês contém o termo.\n',
+    out = [OUT_TITLE,
+           'Geradas por `scripts/migration/' + os.path.basename(sys.argv[0]) + '`. Cada troca foi feita só na frase cujo japonês contém o termo.\n',
            '%d trocas · %d trechos deixados como estavam\n' % (len(changes), len(skipped)), '## Trocas\n']
     for aid, title, old, new, ju, flag in changes:
         out.append('**%s** — %s%s\n- Antes: %s\n- Depois: %s\n- Japonês: %s\n' % (aid, title, ' · A LER' if flag else '', old, new, ju))
     out.append('## Deixados como estavam\n')
     for aid, why, pu in skipped:
         out.append('- **%s** · %s\n  %s' % (aid, why, pu))
-    open(os.path.join(ROOT, 'revisao', 'trocas-de-genero.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    open(OUT_FILE, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 
 if __name__ == '__main__':

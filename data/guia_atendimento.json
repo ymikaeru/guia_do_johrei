@@ -1152,9 +1152,9 @@
   },
   "guia:paralisia_inversa__gyakuchūfū_": {
     "key": "guia:paralisia_inversa__gyakuchūfū_",
-    "label": "Paralisia Inversa (Gyakuchūfū)",
+    "label": "Derrame Inverso (Gyakuchūfū)",
     "fonte": "explicito",
-    "trecho_meishu": "**Pontos Vitais do Johrei**\nÉ paralisia inversa, isto. É quase tudo aqui (músculo do pescoço atrás e abaixo da orelha, gânglios linfáticos cervicais). Basta fazer bem aqui. Como o sangue tóxico daqui dissolveu e solidificou na mão ou no pé, além disso, deve-se tratar bem os locais com febre ou dor n",
+    "trecho_meishu": "**Pontos Vitais do Johrei**\nÉ derrame inverso, isto. É quase tudo aqui (músculo do pescoço atrás e abaixo da orelha, gânglios linfáticos cervicais). Basta fazer bem aqui. Como o sangue tóxico daqui dissolveu e solidificou na mão ou no pé, além disso, deve-se tratar bem os locais com febre ou dor n",
     "focal_points": [
       {
         "part": "parte:pescoço",
