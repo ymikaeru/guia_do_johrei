@@ -2820,13 +2820,22 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 @media (max-width: 767px) {
     #modalHeader { padding-left: 20px !important; padding-right: 10px !important; }
     #modalHeader > div.flex.items-center { gap: 6px; }
-    #modalHeader #btnHeaderAppearance, #modalHeader #btnHeaderSpeech, #modalHeader #btnHeaderClose {
+    #modalHeader #btnHeaderSpeech, #modalHeader #btnHeaderClose {
         width: 44px; height: 44px; flex: none;
     }
+    #modalHeader #btnHeaderAppearance { margin-right: 2px; }
     #modalHeader #btnHeaderSpeechRate.w-0 { margin-left: -6px; }
     #modalHeader #btnHeaderSpeechRate.w-10 { margin-left: 0; width: 44px; height: 44px; }
     #modalHeader #appearanceMenu { right: 10px; }
 }
+/* Botão de tema do leitor: ícone + a palavra "Tema", em pílula com contorno
+   (o JS reescreve as classes dele a cada troca de tema, daí os seletores com id). */
+#modalHeader #btnHeaderAppearance {
+    position: relative; flex: none; width: auto; height: 36px; padding: 0 13px 0 10px; gap: 7px;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 999px;
+}
+#modalHeader #btnHeaderAppearance::after { content: ''; position: absolute; inset: -4px; }
+.reader-theme-label { font: 500 13.5px/1 'Outfit', sans-serif; white-space: nowrap; }
 #btnFooterClose { display: none !important; }
 #btnFooterBack {
     display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
