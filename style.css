@@ -2824,6 +2824,10 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
         width: 44px; height: 44px; flex: none;
     }
     #modalHeader #btnHeaderAppearance { margin-right: 2px; }
+    /* O alto-falante do topo some no celular (o "Ouvir" fica logo abaixo do
+       título). Só volta, já como botão de parar, enquanto a leitura em voz
+       alta está tocando — o JS põe .animate-pulse nele nesse estado. */
+    #modalHeader #btnHeaderSpeech:not(.animate-pulse) { display: none; }
     #modalHeader #btnHeaderSpeechRate.w-0 { margin-left: -6px; }
     #modalHeader #btnHeaderSpeechRate.w-10 { margin-left: 0; width: 44px; height: 44px; }
     #modalHeader #appearanceMenu { right: 10px; }
