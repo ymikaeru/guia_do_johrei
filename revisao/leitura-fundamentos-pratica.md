@@ -43,11 +43,14 @@ Aplicadas por `scripts/migration/apply_reading_fixes.py` a partir de `revisao/le
 
 Em pratica_001, pratica_005 e pratica_012 o campo japonês trazia dentro dele uma cópia antiga do português de cada subseção (blocos `#### PT` / `#### JP`). Quem abria o japonês via português no meio. Ficou só o japonês, com a linha de fonte japonesa (`**出典**`). Com isso os 43 artigos passam a ter os parágrafos casados um a um.
 
-## Para decidir (nada alterado)
+## Decisões do usuário (17/12/2026)
 
-1. **天底** — fundamentos_011 traz "zênite (centro da testa)" e pratica_015 traz "base do crânio" para a mesma palavra. O próprio texto a explica como 額の中央 (centro da testa), e JK4_9 tem 天庭 traduzido como "região frontal (Tentei)". 天庭 é o nome tradicional do centro da testa; 天底 parece ser grafia variante dele. Sugestão: "centro da testa (Tentei)" nos dois artigos. "Base do crânio" contradiz a explicação do próprio texto.
-2. **pratica_002** — そうすれば信者に一ぺんに束になって来ます。 Está "virão aos fiéis todos de uma vez". A frase seguinte (今信者になっている人) favorece "virão em massa para se tornar fiéis".
-3. **fundamentos_011** — 後の所は人にやってもらう. Está "pedir para alguém ministrar nas partes de trás". Se a leitura for あとの所, é "nos demais locais". O japonês escrito admite as duas.
-4. **pratica_021** — o título ("Em Casos Graves, ao Examinar o Corpo, Deve-se Captar a Vontade da Pessoa...") não corresponde ao texto, que trata dos rins, das costas e da pelve renal. O texto e o japonês batem entre si; o título parece ser de outro trecho.
-5. **pratica_023** — o japonês diz 続けてやらないで一旦気を入れる ("focar a atenção por um momento"), mas o título e a frase final falam em soltar a concentração (気を抜く). A tradução segue o japonês como está; pode ser erro da transcrição japonesa.
-6. **Medidas antigas** — pratica_009, 010 e 014 convertem shaku/ken/sun em metros entre colchetes; fundamentos_005 traduz 数尺 por "alguns palmos" e 二寸 por "duas polegadas". Vale escolher um só critério.
+1. **天底** — "centro da testa (Tentei)" em fundamentos_011 e pratica_015. Aplicado.
+2. **pratica_002** — "virão em massa para se tornar fiéis". Aplicado.
+3. **fundamentos_011**, 後の所 — fica "partes de trás".
+4. **pratica_023**, 気を入れる — fica como está.
+
+## Ainda em aberto
+
+- **pratica_021** — o título ("Em Casos Graves, ao Examinar o Corpo, Deve-se Captar a Vontade da Pessoa...") não corresponde ao texto, que trata dos rins, das costas e da pelve renal.
+- **Medidas antigas** — shaku/ken/sun ora convertidos em metros, ora como "palmos" e "polegadas".
