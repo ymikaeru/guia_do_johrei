@@ -1018,10 +1018,11 @@ window.setModalTheme = function (theme) {
 
     switch (theme) {
         case 'quiet':
-            // user: bg #4A494E text #ABAAAE
+            // Texto clareado para contraste AA sobre o fundo #4A494E (6,4:1) e
+            // sobre os blocos #56555A (5,3:1). Antes era #ABAAAE: 3,8:1 e 3,2:1.
             bgClass = 'bg-[#4A494E]';
-            textClass = 'text-[#ABAAAE]';
-            titleClass = 'text-[#d4d4d4]'; // lighter for title
+            textClass = 'text-[#DCDBDF]';
+            titleClass = 'text-[#F0EFF2]'; // lighter for title
             interfaceBg = 'bg-[#4A494E]/95';
             interfaceBorder = 'border-[#5A595E]';
             cardBg = '#4A494E';
@@ -1032,7 +1033,7 @@ window.setModalTheme = function (theme) {
             focusPointBg = '#5c5c61';
             focusPointText = '#ffffff';
             backdropBg = 'bg-black/80';
-            metaTextClass = 'text-[#7a7a80]';
+            metaTextClass = 'text-[#BBBAC0]';
             break;
         case 'paper':
             // user: bg #EDEDED text #1D1D1D
@@ -1163,7 +1164,7 @@ window.setModalTheme = function (theme) {
     metaElements.forEach(el => {
         if (el) {
             // Remove previous hardcoded gray classes to avoid conflict
-            el.classList.remove('text-gray-300', 'text-gray-400', 'text-[#7a7a80]', 'text-[#757575]', 'text-[#8c7b68]', 'text-[#8f8b80]', 'text-gray-500');
+            el.classList.remove('text-gray-300', 'text-gray-400', 'text-[#7a7a80]', 'text-[#BBBAC0]', 'text-[#757575]', 'text-[#8c7b68]', 'text-[#8f8b80]', 'text-gray-500');
             el.classList.add(metaTextClass.replace('text-', '')); // Logic check: metaTextClass is full class like 'text-[#...]'
             // Simpler: just add the class string.
             // But if it's 'text-[#...]', classList.add fails if not standard? No, Tailwind arbitrary values work as class names.
@@ -1201,7 +1202,7 @@ window.setModalTheme = function (theme) {
     if (catEl) {
         let catColor = '';
         switch (theme) {
-            case 'quiet': catColor = 'text-[#ABAAAE]'; break;
+            case 'quiet': catColor = 'text-[#D0CFD4]'; break;
             case 'paper': catColor = 'text-[#555]'; break; // Dark gray
             case 'calm': catColor = 'text-[#8c7b6c]'; break; // Muted brown
             case 'focus': catColor = 'text-[#666]'; break;
@@ -1214,7 +1215,7 @@ window.setModalTheme = function (theme) {
 
     if (source) {
         source.className = `text-xs font-sans font-bold uppercase tracking-widest text-center transition-colors duration-300 ${titleClass}`;
-        source.style.opacity = theme === 'quiet' ? '0.6' : '1';
+        source.style.opacity = theme === 'quiet' ? '0.75' : '1';
     }
 
     // Apply to Header & Footer
@@ -1245,8 +1246,8 @@ window.setModalTheme = function (theme) {
     switch (theme) {
         case 'quiet':
             arrowBg = 'hover:bg-white/10';
-            arrowText = 'text-[#ABAAAE] hover:text-[#E0E0E0]';
-            iconColor = 'text-[#ABAAAE] hover:text-[#E0E0E0]';
+            arrowText = 'text-[#D0CFD4] hover:text-[#F0EFF2]';
+            iconColor = 'text-[#D0CFD4] hover:text-[#F0EFF2]';
             break;
         case 'paper':
         case 'calm':
