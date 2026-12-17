@@ -53,4 +53,4 @@ Em pratica_001, pratica_005 e pratica_012 o campo japonês trazia dentro dele um
 ## Ainda em aberto
 
 - **pratica_021** — o título ("Em Casos Graves, ao Examinar o Corpo, Deve-se Captar a Vontade da Pessoa...") não corresponde ao texto, que trata dos rins, das costas e da pelve renal.
-- **Medidas antigas** — shaku/ken/sun ora convertidos em metros, ora como "palmos" e "polegadas".
+- **Medidas antigas** — decidido em 17/12/2026: converter para metros. Aplicado em pratica_009, pratica_010 e fundamentos_005 (pratica_014 já estava em centímetros).
