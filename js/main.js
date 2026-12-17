@@ -125,7 +125,7 @@ window.addEventListener('scroll', () => {
 })();
 
 // --- PWA LOGIC ---
-let deferredPrompt;
+let deferredPrompt = null;
 
 // SW removed — unregister any existing registrations
 if ('serviceWorker' in navigator) {
@@ -134,31 +134,55 @@ if ('serviceWorker' in navigator) {
     });
 }
 
-window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent standard mini-infobar
-    e.preventDefault();
-    // Stash the event so it can be triggered later.
-    deferredPrompt = e;
-    // Show the install button
-    const installBtn = document.getElementById('installAppBtn');
-    if (installBtn) {
-        installBtn.classList.remove('hidden');
-        installBtn.classList.add('flex'); // Ensure it displays as flex
-
-        installBtn.addEventListener('click', () => {
-            // Hide the app provided install promotion
-            installBtn.classList.add('hidden');
-            // Show the install prompt
-            deferredPrompt.prompt();
-            // Wait for the user to respond to the prompt
-            deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    console.log('User accepted the install prompt');
-                } else {
-                    console.log('User dismissed the install prompt');
-                }
-                deferredPrompt = null;
-            });
+// Instalar na tela inicial. A linha fica no menu "Navegação" do celular
+// (js/ui-renderer.js#renderMobileNavSheet) e só aparece quando dá para instalar:
+//  - Android/Chrome: o navegador entrega o `beforeinstallprompt` e o toque instala.
+//  - iPhone/iPad: não existe instalação por código; o toque mostra o caminho
+//    pelo menu do próprio Safari.
+// Já instalado (aberto pelo ícone), a linha não aparece.
+function isStandaloneApp() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOSDevice() {
+    const ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+// Navegadores embutidos em outros apps não têm "Adicionar à Tela de Início".
+function isInAppBrowser() {
+    return /FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
+}
+// '' = não oferecer; 'prompt' = o toque instala; 'ios' = o toque mostra o caminho.
+window.installMode = function () {
+    if (isStandaloneApp()) return '';
+    if (deferredPrompt) return 'prompt';
+    if (isIOSDevice() && !isInAppBrowser()) return 'ios';
+    return '';
+};
+window.installApp = function (btn) {
+    if (deferredPrompt) {
+        const ev = deferredPrompt;
+        deferredPrompt = null;
+        ev.prompt();
+        ev.userChoice.finally(() => {
+            if (typeof renderMobileNavSheet === 'function') renderMobileNavSheet();
         });
+        return;
     }
+    const hint = document.getElementById('installHint');
+    if (!hint) return;
+    const open = hint.hasAttribute('hidden');
+    hint.toggleAttribute('hidden', !open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) hint.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+};
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    // Guarda o evento: a instalação acontece pelo toque na linha do menu.
+    e.preventDefault();
+    deferredPrompt = e;
+    if (typeof renderMobileNavSheet === 'function') renderMobileNavSheet();
+});
+window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (typeof renderMobileNavSheet === 'function') renderMobileNavSheet();
 });

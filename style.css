@@ -2859,3 +2859,14 @@ body {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
 }
+
+/* Linha "Adicionar à tela inicial" no fim do menu Navegação (js/main.js) */
+.mobile-nav-install { margin-top: 22px; }
+.mobile-nav-install-hint {
+    margin: 0; padding: 0 16px 14px;
+    font: 400 14px/1.5 'Outfit', sans-serif;
+    color: rgba(28, 26, 23, 0.62);
+}
+.mobile-nav-install-hint[hidden] { display: none; }
+.dark .mobile-nav-install-hint { color: rgba(255, 252, 245, 0.62); }
+.mobile-nav-install-ico { display: inline-block; vertical-align: -3px; margin: 0 1px; }

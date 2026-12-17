@@ -280,6 +280,19 @@ function renderMobileNavSheet() {
         html += `</div>`;
     }
 
+    // Instalar na tela inicial (lógica em js/main.js). No iPhone o toque só
+    // mostra o caminho pelo menu do Safari: lá não há instalação por código.
+    const installMode = typeof window.installMode === 'function' ? window.installMode() : '';
+    if (installMode) {
+        const shareSvg = '<svg class="mobile-nav-install-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+        html += `<div class="mobile-nav-group-items is-standalone mobile-nav-install">
+            <button onclick="installApp(this)" class="mobile-nav-item is-standalone" role="menuitem"${installMode === 'ios' ? ' aria-expanded="false" aria-controls="installHint"' : ''}>
+                <span class="mobile-nav-item-label">Adicionar à tela inicial</span>
+            </button>
+            ${installMode === 'ios' ? `<p id="installHint" class="mobile-nav-install-hint" hidden>No Safari: ${shareSvg} Compartilhar, depois “Adicionar à Tela de Início”.</p>` : ''}
+        </div>`;
+    }
+
     listEl.innerHTML = html;
 }
 
