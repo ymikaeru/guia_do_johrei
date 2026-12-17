@@ -2804,6 +2804,19 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     -webkit-backdrop-filter: none; backdrop-filter: none;
     box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, 0.18);
 }
+/* Topo do leitor no celular: os três botões com o mesmo tamanho e o mesmo
+   intervalo (antes 45/41/45px, com vão dobrado onde fica o botão de velocidade
+   recolhido), e o X alinhado à margem direita como o rótulo à esquerda. */
+@media (max-width: 767px) {
+    #modalHeader { padding-left: 20px !important; padding-right: 10px !important; }
+    #modalHeader > div.flex.items-center { gap: 6px; }
+    #modalHeader #btnHeaderAppearance, #modalHeader #btnHeaderSpeech, #modalHeader #btnHeaderClose {
+        width: 44px; height: 44px; flex: none;
+    }
+    #modalHeader #btnHeaderSpeechRate.w-0 { margin-left: -6px; }
+    #modalHeader #btnHeaderSpeechRate.w-10 { margin-left: 0; width: 44px; height: 44px; }
+    #modalHeader #appearanceMenu { right: 10px; }
+}
 #btnFooterClose { display: none !important; }
 #btnFooterBack {
     display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
