@@ -1887,6 +1887,16 @@ html {
 .read-tools-btn-lg { font-size: 21px; }
 .read-tools-btn:hover { border-color: var(--n-accent, #B8860B); color: var(--n-accent, #B8860B); }
 @media print { .read-tools, .read-next { display: none !important; } }
+/* Celular: A−, A+ e Ouvir numa linha só, sem o rótulo escrito (os botões
+   seguem com aria-label e o grupo com "Tamanho do texto"), e menos vão acima
+   do título e abaixo da faixa. */
+@media (max-width: 767px) {
+    #modalReadColumn { padding-top: 26px; }
+    .read-tools { flex-wrap: nowrap; gap: 20px; margin-bottom: 1.6rem; }
+    .read-tools-size { gap: 8px; }
+    .read-tools-label { display: none; }
+    .read-tools-btn { min-width: 52px; height: 44px; }
+}
 
 /* ── Próximo artigo ──────────────────────────────────── */
 .read-next {
