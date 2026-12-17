@@ -2663,6 +2663,8 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 /* ---------- Ícones do topo: com nome em telas largas, alvo maior no toque ---------- */
 .hdr-label { display: none; }
 #site-header-actions > button { width: 40px !important; height: 40px !important; }
+/* No celular a busca já está na barra de baixo ("Buscar"): some do topo. */
+@media (max-width: 767px) { #site-header-actions > #btnSiteSearch { display: none !important; } }
 @media (min-width: 1024px) {
     #site-header-actions { gap: 2px; }
     #site-header-actions > button:not(#btnSiteMore):not(#btnSiteMapa) {
