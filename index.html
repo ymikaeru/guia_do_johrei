@@ -217,29 +217,9 @@
     <div id="siteMorePopover"
         class="hidden fixed top-[56px] right-2 w-56 bg-white dark:bg-[#1a1a1a] rounded-xl border border-gray-200 dark:border-gray-800 shadow-2xl z-[550] overflow-hidden"
         role="menu" aria-label="Mais opções">
-        <button type="button" role="menuitem" id="siteMoreFilterItem"
-            onclick="_siteMoreSelect('filter', event)"
-            class="w-full flex items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#222] transition-colors">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0" aria-hidden="true">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-            </svg>
-            <span>Filtrar tópicos</span>
-        </button>
-        <button type="button" role="menuitem"
-            onclick="_siteMoreSelect('mapa', event)"
-            class="w-full flex items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#222] transition-colors border-t border-gray-100 dark:border-gray-800">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="6" />
-                <circle cx="12" cy="12" r="2" fill="currentColor" />
-            </svg>
-            <span>Mapa do corpo</span>
-        </button>
         <button type="button" role="menuitem"
             onclick="_siteMoreSelect('appearance', event)"
-            class="w-full flex items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#222] transition-colors border-t border-gray-100 dark:border-gray-800">
+            class="w-full flex items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#222] transition-colors">
             <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" class="flex-shrink-0" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" fill="none" />
                 <path d="M12 3 A9 9 0 0 0 12 21 Z" fill="currentColor" stroke="none" />
@@ -1269,10 +1249,6 @@
             } else {
                 _hideHeaderPopover('siteAppearancePopover', 'btnSiteAppearance', _siteAppearanceOutside);
                 _hideHeaderPopover('siteHistoryPopover', 'btnSiteHistory', _siteHistoryOutside);
-                // "Filtrar tópicos" só faz sentido em abas que têm filtro
-                // (#subAbaDropdown existe). Esconde nas demais (home, etc.).
-                const _fi = document.getElementById('siteMoreFilterItem');
-                if (_fi) _fi.style.display = document.getElementById('subAbaDropdown') ? '' : 'none';
                 pop.classList.remove('hidden');
                 btn && btn.setAttribute('aria-expanded', 'true');
                 setTimeout(() => document.addEventListener('click', _siteMoreOutside), 0);
