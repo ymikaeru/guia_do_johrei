@@ -2749,9 +2749,10 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 140;
         display: grid; grid-template-columns: repeat(4, 1fr);
         /* --mtb-safe: folga de baixo. Em aparelho com a barrinha de gestos vale a
-           área segura inteira; nos outros, um mínimo para não colar na borda.
+           área segura menos 14px (a barrinha ocupa só o fundo dela, ~13px; a área
+           inteira deixava espaço demais); nos outros, um mínimo para não colar na borda.
            (env() só devolve valor por causa do viewport-fit=cover no index.html) */
-        --mtb-safe: max(10px, env(safe-area-inset-bottom));
+        --mtb-safe: max(10px, calc(env(safe-area-inset-bottom) - 14px));
         padding: 4px calc(6px + env(safe-area-inset-right)) var(--mtb-safe) calc(6px + env(safe-area-inset-left));
         background: var(--site-sticky-bg, rgba(255, 255, 255, 0.97));
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -2767,9 +2768,9 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
     #mobileTabBar button.is-active svg { stroke-width: 2.1; }
     #mobileTabBar button:active { opacity: 0.6; }
     /* espaço para a barra não cobrir o fim da página nem os botões flutuantes */
-    body { padding-bottom: calc(62px + max(10px, env(safe-area-inset-bottom))); }
-    #scrollToTopBtn { bottom: calc(76px + max(10px, env(safe-area-inset-bottom))) !important; right: 16px !important; width: 44px !important; height: 44px !important; }
-    #scrollToCardBtn { bottom: calc(74px + max(10px, env(safe-area-inset-bottom))) !important; }
+    body { padding-bottom: calc(62px + max(10px, calc(env(safe-area-inset-bottom) - 14px))); }
+    #scrollToTopBtn { bottom: calc(76px + max(10px, calc(env(safe-area-inset-bottom) - 14px))) !important; right: 16px !important; width: 44px !important; height: 44px !important; }
+    #scrollToCardBtn { bottom: calc(74px + max(10px, calc(env(safe-area-inset-bottom) - 14px))) !important; }
 
     /* O botão grande de menu no topo vira só o nome da seção (a barra de baixo
        já leva à navegação); na tela inicial ele some. */
@@ -2810,8 +2811,8 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 .resume-pill { bottom: 64px; }
 @media (max-width: 767px) {
     #modalFooter,
-    #readModal.controls-hidden #modalFooter { padding: 4px 8px max(12px, env(safe-area-inset-bottom)) !important; gap: 2px; }
-    .resume-pill { bottom: calc(60px + max(12px, env(safe-area-inset-bottom))); }
+    #readModal.controls-hidden #modalFooter { padding: 4px 8px max(12px, calc(env(safe-area-inset-bottom) - 14px)) !important; gap: 2px; }
+    .resume-pill { bottom: calc(60px + max(12px, calc(env(safe-area-inset-bottom) - 14px))); }
 }
 
 /* ---------- 3. Lista em seções ---------- */
