@@ -2793,26 +2793,39 @@ nav#tabsContainer .tab-btn:not(.text-gray-400) {
 #modalFooter,
 #readModal.controls-hidden #modalFooter {
     max-height: none; opacity: 1; overflow: visible; pointer-events: auto;
-    padding: 4px 16px !important;
-    border-top-width: 1px; justify-content: flex-start; gap: 4px;
+    padding: 8px 20px !important;
+    border-top-width: 1px; justify-content: flex-start; gap: 8px;
+    /* Fundo opaco, na cor do cartão (o JS põe a cor do tema de leitura no
+       #modalCard): com os 95% da classe do Tailwind o texto aparecia por trás
+       e se misturava com o Voltar. A sombra separa a barra do texto. */
+    background-color: inherit;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 -6px 16px -8px rgba(0, 0, 0, 0.18);
 }
 #btnFooterClose { display: none !important; }
 #btnFooterBack {
     display: inline-flex; align-items: center; gap: 4px; margin-right: auto;
-    min-height: 44px; padding: 0 14px 0 6px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+    min-height: 44px; padding: 0 20px 0 12px; border-radius: 999px; cursor: pointer;
+    /* contorno e fundo a partir da cor do texto: valem em todo tema de leitura */
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
     color: var(--n-text); font: 500 15px/1 'Outfit', sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
-#btnFooterBack:hover { color: var(--n-accent); }
+#btnFooterBack:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
 #btnFooterBack:active { opacity: 0.55; }
-#modalFooter #btnReadPrev, #modalFooter #btnReadNext { color: var(--n-text); opacity: 0.75; }
-#modalFooter #btnReadPrev:hover, #modalFooter #btnReadNext:hover { opacity: 1; }
+#modalFooter #btnReadPrev, #modalFooter #btnReadNext {
+    color: var(--n-text); width: 44px; height: 44px;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    background: none;
+}
+#modalFooter #btnReadPrev:hover, #modalFooter #btnReadNext:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 #modalFooter #btnReadPrev svg, #modalFooter #btnReadNext svg { width: 20px; height: 20px; }
-.resume-pill { bottom: 64px; }
+.resume-pill { bottom: 72px; }
 @media (max-width: 767px) {
     #modalFooter,
-    #readModal.controls-hidden #modalFooter { padding: 4px 8px max(12px, calc(env(safe-area-inset-bottom) - 14px)) !important; gap: 2px; }
-    .resume-pill { bottom: calc(60px + max(12px, calc(env(safe-area-inset-bottom) - 14px))); }
+    #readModal.controls-hidden #modalFooter { padding: 8px 16px max(12px, calc(env(safe-area-inset-bottom) - 14px)) !important; gap: 8px; }
+    .resume-pill { bottom: calc(68px + max(12px, calc(env(safe-area-inset-bottom) - 14px))); }
 }
 
 /* ---------- 3. Lista em seções ---------- */
