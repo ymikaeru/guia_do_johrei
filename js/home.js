@@ -253,7 +253,7 @@
     function parseQA(a) {
         const b = body(a).replace(/　/g, ' ');
         const m = b.match(/\*\*\(Pergunta\)\*\*\s*([\s\S]+?)\n+\s*\*\*\(Meishu-sama\)\*\*\s*([\s\S]+)/) ||
-            b.match(/Pergunta do fiel\s*\n?([\s\S]+?)\n+\s*(?:Resposta|Ensinamento|Orientação) de Meishu-Sama\s*\n?([\s\S]+)/);
+            b.match(/Pergunta do fiel\s*\n?([\s\S]+?)\n+\s*(?:Resposta|Ensinamento|Orientação) de Meishu-[Ss]ama\s*\n?([\s\S]+)/);
         if (!m) return null;
         const q = m[1].trim().replace(/^["“]|["”]$/g, '');
         const ans = m[2].replace(/\s*-{3,}\s*$/, '').trim();
