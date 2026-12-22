@@ -15,11 +15,18 @@
 //        - Type: Supabase Edge Functions
 //        - Function: send-report-email
 //        - Method: POST
+//        - HTTP Headers: x-webhook-secret = <mesmo valor do secret abaixo>
+//   4. Secret: Dashboard → Edge Functions → Secrets → adicionar
+//      REPORT_WEBHOOK_SECRET = <texto longo e aleatório>
+//      Sem esse secret (ou sem o header no webhook) a função responde 401
+//      e nenhum e-mail sai: é o que impede terceiros de usá-la para
+//      mandar e-mails com conteúdo próprio.
 // ============================================================
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const WEBHOOK_SECRET = Deno.env.get("REPORT_WEBHOOK_SECRET");
 const TO_EMAIL = "mioshie567@gmail.com";
 
 // Resend permite enviar a partir de "onboarding@resend.dev" sem
@@ -46,12 +53,40 @@ function escapeHtml(s: string): string {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
     .replace(/\n/g, "<br>");
+}
+
+// Só vira link o que for endereço web; "javascript:" e afins são descartados.
+function safeUrl(u: unknown): string | null {
+  try {
+    const url = new URL(String(u || ""));
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+// Comparação em tempo constante, para o segredo não vazar pelo tempo de resposta.
+function sameSecret(a: string, b: string): boolean {
+  const ea = new TextEncoder().encode(a);
+  const eb = new TextEncoder().encode(b);
+  if (ea.length !== eb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < ea.length; i++) diff |= ea[i] ^ eb[i];
+  return diff === 0;
 }
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
+  }
+
+  // Só o Database Webhook (que manda o header combinado) pode disparar e-mail.
+  const given = req.headers.get("x-webhook-secret") || "";
+  if (!WEBHOOK_SECRET || !sameSecret(given, WEBHOOK_SECRET)) {
+    return new Response("Unauthorized", { status: 401 });
   }
 
   if (!RESEND_API_KEY) {
@@ -61,7 +96,11 @@ Deno.serve(async (req: Request) => {
   try {
     const payload = await req.json();
     // Database Webhook envia: { type, table, record, schema, old_record }
-    const r = payload.record || payload;
+    if (payload?.type !== "INSERT" || payload?.table !== "translation_reports_guia" || !payload?.record) {
+      return new Response("Ignored", { status: 400 });
+    }
+    const r = payload.record;
+    const link = safeUrl(r.page_url);
 
     const title = r.article_title || r.article_id || "(sem título)";
     const subject = `[Guia Johrei] Reporte em "${title}"`;
@@ -78,7 +117,7 @@ Deno.serve(async (req: Request) => {
       r.description ? `"${r.description}"` : "(sem comentário)",
       ``,
       `🔗 Abrir artigo:`,
-      r.page_url || "(URL não capturada)",
+      link || "(URL não capturada)",
       ``,
       `🕐 Recebido em: ${fmtDateBR(r.created_at)}`,
       ``,
@@ -109,8 +148,8 @@ Deno.serve(async (req: Request) => {
     <div style="font-size:14px">"${escapeHtml(r.description)}"</div>
   </div>` : ""}
 
-  ${r.page_url ? `
-  <p style="margin:0 0 20px"><a href="${escapeHtml(r.page_url)}" style="display:inline-block;background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">🔗 Abrir artigo</a></p>` : ""}
+  ${link ? `
+  <p style="margin:0 0 20px"><a href="${escapeHtml(link)}" style="display:inline-block;background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">🔗 Abrir artigo</a></p>` : ""}
 
   <hr style="border:none;border-top:1px solid #eee;margin:24px 0">
   <p style="color:#aaa;font-size:11px;margin:0;font-family:monospace">
@@ -137,7 +176,7 @@ Deno.serve(async (req: Request) => {
     if (!res.ok) {
       const errText = await res.text();
       console.error("Resend error:", res.status, errText);
-      return new Response(`Resend error ${res.status}: ${errText}`, { status: 500 });
+      return new Response("Email provider error", { status: 502 });
     }
 
     const result = await res.json();
@@ -147,6 +186,6 @@ Deno.serve(async (req: Request) => {
     });
   } catch (e) {
     console.error("Function error:", e);
-    return new Response(`Error: ${e instanceof Error ? e.message : String(e)}`, { status: 500 });
+    return new Response("Internal error", { status: 500 });
   }
 });
