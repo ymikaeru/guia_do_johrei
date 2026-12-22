@@ -174,7 +174,7 @@ function renderApostilaView() {
                 <div class="w-full relative pr-10 md:pr-16 mb-3 md:mb-16">
                     <label class="block text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1 md:mb-2">Título da Coleção</label>
                     <input type="text" id="apostilaTitleInput"
-                        value="${currentApostila.title}"
+                        value="${escHtmlSafe(currentApostila.title)}"
                         oninput="updateApostilaTitle(this.value)"
                         class="w-full text-lg md:text-4xl font-serif font-medium bg-transparent border-b border-transparent hover:border-gray-200 focus:border-black dark:focus:border-white outline-none placeholder-gray-300 dark:placeholder-gray-700 text-gray-900 dark:text-white tracking-tight transition-colors py-1 md:py-2"
                         placeholder="Sem Título"
@@ -239,7 +239,7 @@ function renderApostilaView() {
                 <div class="mb-3 mt-2">
                     <div class="flex flex-wrap gap-2">
                         ${item.focusPoints.map(fp => {
-                return `<span class="text-[9px] font-bold uppercase tracking-widest border border-gray-100 dark:border-gray-800 text-gray-400 px-2 py-1 rounded-md">${fp}</span>`;
+                return `<span class="text-[9px] font-bold uppercase tracking-widest border border-gray-100 dark:border-gray-800 text-gray-400 px-2 py-1 rounded-md">${escHtmlText(fp)}</span>`;
             }).join('')}
                     </div>
                 </div>
@@ -260,28 +260,28 @@ function renderApostilaView() {
                 footerHtml = `
                 <div class="mt-[0.3rem] border-t border-gray-50 dark:border-gray-900 flex flex-wrap gap-2 pt-3">
                     ${itemsToShow.map(i => {
-                    return `<span class="tag-btn text-[9px] px-2 py-1 rounded-md uppercase tracking-wider font-bold bg-gray-100 text-gray-500 dark:bg-[#1a1a1a] dark:text-gray-400">${i.text}</span>`;
+                    return `<span class="tag-btn text-[9px] px-2 py-1 rounded-md uppercase tracking-wider font-bold bg-gray-100 text-gray-500 dark:bg-[#1a1a1a] dark:text-gray-400">${escHtmlText(i.text)}</span>`;
                 }).join('')}
                 </div>`;
             }
 
             html += `
-                <div onclick="openApostilaModal('${item.id}')" class="group p-3 md:p-4 border border-gray-100 dark:border-gray-800 bg-white dark:bg-[#111] hover:border-black dark:hover:border-white transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between h-full shadow-sm hover:shadow-md rounded-lg">
+                <div onclick="openApostilaModal(${jsArg(item.id)})" class="group p-3 md:p-4 border border-gray-100 dark:border-gray-800 bg-white dark:bg-[#111] hover:border-black dark:hover:border-white transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between h-full shadow-sm hover:shadow-md rounded-lg">
 
                     <div class="absolute top-2 right-2 md:top-3 md:right-3 z-20">
-                        <button onclick="toggleApostilaItem('${item.id}', this); event.stopPropagation();" class="w-7 h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/40 transition-colors" title="Remover da Apostila">
+                        <button onclick="toggleApostilaItem(${jsArg(item.id)}, this); event.stopPropagation();" class="w-7 h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-red-500 hover:bg-red-50 dark:hover:bg-red-900/40 transition-colors" title="Remover da Apostila">
                             <svg class="w-3.5 h-3.5 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                         </button>
                     </div>
 
                     <div>
                         <div class="mb-1 md:mb-2 mr-8">
-                            <span class="${categoryBadgeClasses} font-bold uppercase tracking-widest">${catLabel}</span>
+                            <span class="${categoryBadgeClasses} font-bold uppercase tracking-widest">${escHtmlText(catLabel)}</span>
                         </div>
-                        <h3 class="font-serif font-bold text-base md:text-[1.525rem] leading-snug md:leading-tight mb-1 md:mb-2 group-hover:text-black dark:group-hover:text-white transition-colors pr-6">${item.title_pt || item.title}</h3>
+                        <h3 class="font-serif font-bold text-base md:text-[1.525rem] leading-snug md:leading-tight mb-1 md:mb-2 group-hover:text-black dark:group-hover:text-white transition-colors pr-6">${escHtmlText(item.title_pt || item.title)}</h3>
 
                         <div class="text-xs md:text-sm text-gray-600 dark:text-gray-400 line-clamp-2 md:line-clamp-3 leading-relaxed mb-2 md:mb-4">
-                            ${(item.content_pt || item.content || '').substring(0, 150)}...
+                            ${escHtmlText((item.content_pt || item.content || '').substring(0, 150))}...
                         </div>
 
                         <div class="hidden md:block">${focusPointsHtml}</div>
@@ -302,64 +302,11 @@ function renderApostilaView() {
  * Duplicates relevant logic from main.js openModal but adapted for direct ID access.
  */
 function openApostilaModal(id) {
-    const item = STATE.globalData[id];
+    const item = STATE.globalData && STATE.globalData[id];
     if (!item) return;
-
-    const catConfig = CONFIG.modes[STATE.mode].cats[item._cat];
-
-    document.getElementById('modalTitle').textContent = item.title_pt || item.title;
-    const catEl = document.getElementById('modalCategory');
-    catEl.textContent = catConfig ? catConfig.label : (item._cat || 'Geral');
-
-    // Reset classes
-    catEl.className = 'text-[10px] font-sans font-bold uppercase tracking-widest block mb-2';
-    if (catConfig) {
-        catEl.classList.add(`text-${catConfig.color}`);
-    } else {
-        catEl.classList.add('text-gray-500');
-    }
-
-    document.getElementById('modalSource').textContent = item.source || "Fonte Original";
-    // In Apostila, we don't have a rigid list index, so we hide or simplify the ref number
-    document.getElementById('modalRef').textContent = '';
-
-    // Body Text
-    // formatBodyText is global in main.js
-    if (typeof formatBodyText === 'function') {
-        document.getElementById('modalContent').innerHTML = formatBodyText(item.content_pt || item.content, '');
-    } else {
-        document.getElementById('modalContent').innerHTML = (item.content_pt || item.content || '').replace(/\n/g, '<br>');
-    }
-
-    // Focus Points
-    const fpContainer = document.getElementById('modalFocusContainer');
-    // Always show if available in Apostila view
-    if (item.focusPoints && item.focusPoints.length > 0) {
-        fpContainer.classList.remove('hidden');
-        const html = item.focusPoints.map(p => {
-            const baseClass = "text-[10px] font-bold uppercase tracking-widest border px-2 py-1 transition-colors border-black dark:border-white bg-white dark:bg-black text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black";
-            // Note: filterByFocusPoint is global, will switch tab to map. Acceptable behavior.
-            return `<button onclick="filterByFocusPoint('${p}')" class="${baseClass}">${p}</button>`;
-        }).join('');
-        document.getElementById('modalFocusPoints').innerHTML = html;
-    } else {
-        fpContainer.classList.add('hidden');
-    }
-
-    // Disable Navigation for now (Simplify)
-    document.getElementById('prevBtn').disabled = true;
-    document.getElementById('nextBtn').disabled = true;
-
-    // Show Modal
-    const modal = document.getElementById('readModal');
-    const card = document.getElementById('modalCard');
-    const backdrop = document.getElementById('modalBackdrop');
-
-    modal.classList.remove('hidden');
-    void modal.offsetWidth; // Force Reflow
-    card.classList.add('open');
-    backdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    // Reusa o leitor principal (item avulso): ele já trata título, texto
+    // (#contentPT), pontos focais, histórico e navegação.
+    if (typeof openModal === 'function') openModal(-1, item);
 }
 
 let titleDebounceTimer;
@@ -461,7 +408,7 @@ async function downloadApostilaPdf() {
         <!DOCTYPE html>
             <html lang="pt-BR">
                 <head>
-                    <title>${currentApostila.title}</title>
+                    <title>${escHtmlText(currentApostila.title)}</title>
                     <style>
                         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@300;400;700&display=swap');
 
@@ -509,7 +456,7 @@ async function downloadApostilaPdf() {
                 </head>
                 <body>
                     <div class="cover">
-                        <h1>${currentApostila.title}</h1>
+                        <h1>${escHtmlText(currentApostila.title)}</h1>
                         <p>Guia de Estudos Johrei</p>
                         <p style="margin-top: 40px; font-size: 10px;">Gerado em ${new Date().toLocaleDateString('pt-BR')}</p>
                     </div>
@@ -520,7 +467,7 @@ async function downloadApostilaPdf() {
                             ${items.map((item, idx) => `
                                 <li class="index-item">
                                     <span class="index-num">${String(idx + 1).padStart(2, '0')}</span>
-                                    <span class="index-title">${item.title_pt || item.title}</span>
+                                    <span class="index-title">${escHtmlText(item.title_pt || item.title)}</span>
                                 </li>
                             `).join('')}
                         </ul>
@@ -528,18 +475,18 @@ async function downloadApostilaPdf() {
 
                     ${items.map(item => `
                 <div class="item">
-                    <h2>${item.title_pt || item.title}</h2>
+                    <h2>${escHtmlText(item.title_pt || item.title)}</h2>
                     ${(() => {
                 const meta = [item.curso || item.course, item.fonte || item.source, item._categoriaTitulo || item._subAbaTitulo]
                     .filter(Boolean).join(' • ');
-                return meta ? `<div class="meta">${meta}</div>` : '';
+                return meta ? `<div class="meta">${escHtmlText(meta)}</div>` : '';
             })()}
                     <div class="item-content">
-                        ${(item.content_pt || item.content || '').replace(/\n/g, '<br>')}
+                        ${escHtmlText(item.content_pt || item.content || '').replace(/\n/g, '<br>')}
                     </div>
                     ${item.tags && item.tags.length > 0 ? `
                         <div style="margin-top: 20px; font-size: 10px; color: #666; font-style: italic;">
-                            <strong>Tags:</strong> ${item.tags.join(', ')}
+                            <strong>Tags:</strong> ${escHtmlText(item.tags.join(', '))}
                         </div>
                     ` : ''}
                 </div>
@@ -591,6 +538,9 @@ function ensureJsZip() {
     return new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+        // Versão fixa + hash: o navegador recusa o arquivo se a CDN entregar outro.
+        s.integrity = 'sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==';
+        s.crossOrigin = 'anonymous';
         s.async = true;
         s.onload = () => window.JSZip ? resolve(window.JSZip) : reject(new Error('JSZip ausente'));
         s.onerror = () => reject(new Error('Falha ao carregar JSZip'));
@@ -627,18 +577,22 @@ async function deliverPdf(pdf, filename) {
 function ensurePdfLibs() {
     const haveJsPdf = () => window.jspdf && window.jspdf.jsPDF;
     if (haveJsPdf() && window.html2canvas) return Promise.resolve();
-    const load = (src) => new Promise((res, rej) => {
+    const load = (src, integrity) => new Promise((res, rej) => {
         const s = document.createElement('script');
         s.src = src;
+        s.integrity = integrity;
+        s.crossOrigin = 'anonymous';
         s.onload = res;
         s.onerror = () => rej(new Error('Falha ao carregar ' + src));
         document.head.appendChild(s);
     });
     return Promise.all([
         window.html2canvas ? Promise.resolve()
-            : load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+            : load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+                'sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=='),
         haveJsPdf() ? Promise.resolve()
-            : load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+            : load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js',
+                'sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg=='),
     ]);
 }
 
@@ -839,7 +793,7 @@ function generateMapsHtml(pointIds) {
             <div class="glossary-list">
                 ${allPointsIndexed.map(p => `
                     <div class="glossary-item">
-                        <strong><span style="display:inline-block; width: 20px; height: 20px; background:black; color:white; text-align:center; border-radius:50%; font-size:10px; line-height:20px; margin-right: 8px;">${p._printIndex}</span> ${p.name}</strong>
+                        <strong><span style="display:inline-block; width: 20px; height: 20px; background:black; color:white; text-align:center; border-radius:50%; font-size:10px; line-height:20px; margin-right: 8px;">${p._printIndex}</span> ${escHtmlText(p.name)}</strong>
                         Indicado para tratamento localizado.
                     </div>
                 `).join('')}

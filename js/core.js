@@ -11,13 +11,30 @@ async function loadTabData(tabId) {
     return await res.json();
 }
 
+// Os JSON vêm do Storage remoto. Identificadores e etiquetas entram em muitos
+// atributos e handlers, então só passam os que têm o formato esperado; o resto
+// é descartado aqui, na entrada, antes de chegar a qualquer template.
+const SAFE_ID_RE = /^[A-Za-z0-9_.:\-]+$/;
+const UNSAFE_LABEL_RE = /[<>"&\\`]/;
+function safeLabels(list) {
+    return Array.isArray(list)
+        ? list.filter(t => typeof t === 'string' && !UNSAFE_LABEL_RE.test(t))
+        : list;
+}
+
 function flattenTabData(tabData) {
     const items = [];
     tabData.sub_abas.forEach(subAba => {
         subAba.categorias.forEach(cat => {
             cat.artigos.forEach(artigo => {
+                if (!SAFE_ID_RE.test(String(artigo.id ?? ''))) {
+                    console.warn('Artigo ignorado: id fora do formato esperado', artigo.id);
+                    return;
+                }
                 items.push({
                     ...artigo,
+                    tags:             safeLabels(artigo.tags),
+                    focusPoints:      safeLabels(artigo.focusPoints),
                     title_pt:         artigo.titulo || artigo.title_pt || artigo.title || '',
                     content_pt:       artigo.conteudo || artigo.content_pt || artigo.content || '',
                     _cat:             tabData.id,
@@ -193,7 +210,7 @@ function checkUrlForDeepLink() {
         // Detect Mode Switch
         const urlMode = urlParams.get('mode');
 
-        if (urlMode && CONFIG.modes[urlMode]) {
+        if (urlMode && Object.prototype.hasOwnProperty.call(CONFIG.modes, urlMode)) {
             if (STATE.mode !== urlMode) {
                 console.log(`Deep Link: Switching mode to ${urlMode}`);
                 if (typeof setMode === 'function') {
@@ -273,6 +290,7 @@ function checkUrlForDeepLink() {
 
 // --- CONTROLE DE MODO ---
 function setMode(newMode) {
+    if (!Object.prototype.hasOwnProperty.call(CONFIG.modes, newMode)) return;
     if (STATE.mode === newMode) return;
     STATE.mode = newMode;
 

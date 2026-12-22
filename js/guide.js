@@ -1145,7 +1145,14 @@ function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-function escapeAttr(s) { return String(s || '').replace(/'/g, "\\'"); }
+// Valor para dentro de uma string JS com aspas simples que está num atributo
+// on...="": escapa para o JS (\\ e ') e depois para o atributo HTML.
+function escapeAttr(s) {
+    return String(s || '')
+        .replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' ')
+        .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 // ── Expose to global scope ─────────────────────────────────────────────────
 window.showConditionSelector = showConditionSelector;

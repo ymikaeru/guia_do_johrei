@@ -92,7 +92,7 @@ function populateCategoryDropdown() {
     let html = '<option value="">TODAS AS CATEGORIAS</option>';
     sortedCats.forEach(cat => {
         const selected = cat === currentVal ? 'selected' : '';
-        html += `<option value="${cat}" ${selected}>${cat}</option>`;
+        html += `<option value="${escHtmlSafe(cat)}" ${selected}>${escHtmlText(cat)}</option>`;
     });
 
     selects.forEach(select => {
@@ -167,7 +167,7 @@ function populateSourceDropdown() {
     let html = '<option value="">FONTES</option>';
     sortedSources.forEach(src => {
         const selected = src === currentVal ? 'selected' : '';
-        html += `<option value="${src}" ${selected}>${src}</option>`;
+        html += `<option value="${escHtmlSafe(src)}" ${selected}>${escHtmlText(src)}</option>`;
     });
 
     selects.forEach(select => {
@@ -318,9 +318,9 @@ function renderSubjectList(list) {
         const countClass = isActive ? 'text-white/60 dark:text-black/60' : 'text-gray-300 group-hover:text-gray-400';
 
         html += `
-            <button onclick="setSubjectFilter('${subjName.replace(/'/g, "\\'")}'); toggleSubjectBrowser()" 
+            <button onclick="setSubjectFilter(${jsArg(subjName)}); toggleSubjectBrowser()" 
                 class="group w-full text-left px-4 py-3 rounded-md transition-colors text-[10px] font-bold uppercase tracking-widest border-b border-gray-50 dark:border-gray-800 last:border-0 ${activeClass} flex justify-between items-center">
-                <span>${subjName}</span>
+                <span>${escHtmlText(subjName)}</span>
                 <span class="${countClass} text-[9px] font-mono">${count}</span>
             </button>
         `;

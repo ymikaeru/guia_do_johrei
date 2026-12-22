@@ -3,6 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- Política de conteúdo: só carrega scripts, estilos, fontes, mídia e dados
+         das origens listadas. Ao usar uma origem nova, acrescentar aqui. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://succhmnbajvbpmoqrktq.supabase.co; media-src 'self' blob: https://succhmnbajvbpmoqrktq.supabase.co; connect-src 'self' https://succhmnbajvbpmoqrktq.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Johrei : Guia para Ministrantes</title>
     <script>
@@ -41,7 +45,7 @@
             } catch (e) { /* localStorage indisponível, usa defaults */ }
         })();
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Guia Johrei">
@@ -1079,32 +1083,32 @@
     <script src="js/supabase-config.js?v=4"></script>
     <script src="js/data.js?v=123"></script>
     <script src="js/search-engine.js?v=101"></script>
-    <script src="js/tag-browser.js?v=100"></script>
-    <script src="js/ui.js?v=146"></script>
+    <script src="js/tag-browser.js?v=101"></script>
+    <script src="js/ui.js?v=147"></script>
     <script src="js/body-map-helpers.js?v=114"></script>
     <script src="js/keyboard-shortcuts.js?v=103"></script>
 
     <!-- Modular Architecture (Partial) -->
     <script src="js/state.js?v=107"></script>
     <script src="js/essencia.js?v=9"></script>
-    <script src="js/apostila.js?v=129"></script>
-    <script src="js/modal.js?v=165"></script>
+    <script src="js/apostila.js?v=130"></script>
+    <script src="js/modal.js?v=166"></script>
     <script src="js/search-modal.js?v=105"></script>
 
     <!-- Refactored Modules — ui-renderer must load before core (defines renderTabs, renderAlphabet) -->
-    <script src="js/ui-renderer.js?v=188"></script>
+    <script src="js/ui-renderer.js?v=189"></script>
     <script src="js/slug-aliases.js?v=3"></script>
-    <script src="js/core.js?v=136"></script>
-    <script src="js/filters.js?v=118"></script>
+    <script src="js/core.js?v=137"></script>
+    <script src="js/filters.js?v=119"></script>
     <script src="js/mobile.js?v=106"></script>
 
-    <script src="js/guide.js?v=58"></script>
+    <script src="js/guide.js?v=59"></script>
     <script src="js/main.js?v=111"></script>
     <script src="js/leitura.js?v=1"></script>
-    <script src="js/citacoes.js?v=4"></script>
+    <script src="js/citacoes.js?v=5"></script>
     <script src="js/home.js?v=11"></script>
     <script src="js/analytics-tracker.js?v=105"></script>
-    <script src="js/culto-mensal.js?v=32"></script>
+    <script src="js/culto-mensal.js?v=33"></script>
     <script src="js/orientacao-dirigente.js?v=8"></script>
     <script src="js/translation-report.js?v=5"></script>
     <script src="js/selection-tooltip.js?v=5"></script>

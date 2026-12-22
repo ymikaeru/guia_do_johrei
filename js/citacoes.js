@@ -60,7 +60,7 @@
     }
 
     function html(q, cls) {
-        return '<a class="mq ' + cls + '" href="?id=' + encodeURIComponent(q.id) + '" onclick="event.preventDefault(); openQuoteSource(\'' + esc(q.id) + '\')">' +
+        return '<a class="mq ' + cls + '" href="?id=' + encodeURIComponent(q.id) + '" onclick="event.preventDefault(); openQuoteSource(' + jsArg(q.id) + ')">' +
             '<span class="mq-text">“' + esc(q.text) + '”</span>' +
             '<span class="mq-src">' + esc(titleOf(q.item)) + ' →</span></a>';
     }

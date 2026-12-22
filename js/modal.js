@@ -170,7 +170,7 @@ function openModal(i, explicitItem = null, highlightQuery = null) {
 
     // Prepare info_pt html if it exists (parent's own source — only when no children
     // since children render their own sources inline)
-    const infoHtml = (item.info_pt && children.length === 0) ? `<br><br><p class="text-sm text-gray-500 italic border-t pt-2 mt-4">${item.info_pt}</p>` : '';
+    const infoHtml = (item.info_pt && children.length === 0) ? `<br><br><p class="text-sm text-gray-500 italic border-t pt-2 mt-4">${escHtmlText(item.info_pt)}</p>` : '';
 
     // searchQuery pode vir em 2 formatos:
     //  1) "texto..."         — frase reportada (busca por substring)
@@ -242,7 +242,7 @@ function openModal(i, explicitItem = null, highlightQuery = null) {
             const colorClass = isMatch
                 ? "bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300"
                 : "bg-white dark:bg-[#1a1a1a] text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#222]";
-            return '<div onclick="filterByFocusPoint(\'' + p + '\')" class="' + baseClass + ' ' + colorClass + '">' + p + '</div>';
+            return '<div onclick="filterByFocusPoint(' + jsArg(p) + ')" class="' + baseClass + ' ' + colorClass + '">' + escHtmlText(p) + '</div>';
         }).join('');
 
         const fpTitle = fpContainer.querySelector('h3');
@@ -793,12 +793,12 @@ function renderHistoryList(container) {
 
         const catLabel = resolveCatLabel(h.cat);
         return `
-            <button type="button" onclick="openRelatedItem('${h.id}')" class="w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-[#222] cursor-pointer border-b border-gray-50 dark:border-gray-800 last:border-0 transition-colors group focus:outline-none focus-visible:bg-gray-50 dark:focus-visible:bg-[#222] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/30">
+            <button type="button" onclick="openRelatedItem(${jsArg(h.id)})" class="w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-[#222] cursor-pointer border-b border-gray-50 dark:border-gray-800 last:border-0 transition-colors group focus:outline-none focus-visible:bg-gray-50 dark:focus-visible:bg-[#222] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/30">
                 <div class="flex justify-between items-baseline mb-1">
-                    <span class="text-[9px] font-bold uppercase tracking-widest text-gray-400 group-hover:text-black dark:group-hover:text-gray-300 transition-colors">${catLabel}</span>
+                    <span class="text-[9px] font-bold uppercase tracking-widest text-gray-400 group-hover:text-black dark:group-hover:text-gray-300 transition-colors">${escHtmlText(catLabel)}</span>
                     <span class="text-[9px] text-gray-300">${timeStr}</span>
                 </div>
-                <h4 class="font-serif font-medium text-sm text-gray-700 dark:text-gray-200 group-hover:text-black dark:group-hover:text-white line-clamp-1">${title}</h4>
+                <h4 class="font-serif font-medium text-sm text-gray-700 dark:text-gray-200 group-hover:text-black dark:group-hover:text-white line-clamp-1">${escHtmlText(title)}</h4>
             </button>
         `;
     }).join('');
@@ -887,12 +887,12 @@ function renderRelatedItems(currentItem) {
         const title = typeof cleanTitle === 'function'
             ? cleanTitle(item.title_pt || item.titulo || item.title || '')
             : (item.title_pt || item.titulo || item.title || '');
-        return `<div onclick="openRelatedItem('${item.id}')" class="related-item group cursor-pointer">
+        return `<div onclick="openRelatedItem(${jsArg(item.id)})" class="related-item group cursor-pointer">
             <div class="flex items-start justify-between gap-4">
-                <h4 class="related-title">${title}</h4>
+                <h4 class="related-title">${escHtmlText(title)}</h4>
                 <span class="related-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
             </div>
-            ${showCat ? `<span class="related-cat">${catLabel}</span>` : ''}
+            ${showCat ? `<span class="related-cat">${escHtmlText(catLabel)}</span>` : ''}
         </div>`;
     }).join('');
 
@@ -1402,12 +1402,15 @@ window.copyCardContent = function () {
 
     // Create plain text representation
     // Strip HTML tags for content
-    const tmp = document.createElement("DIV");
-    tmp.innerHTML = currentModalItem.content;
-    const cleanContent = tmp.textContent || tmp.innerText || "";
-
-    const ref = currentModalItem.ref ? ` - ${currentModalItem.ref}` : '';
-    const text = `${currentModalItem.title}\n\n${cleanContent}\n\n> Fonte: ${currentModalItem.source || 'Johrei: Guia Prático'}${ref}`;
+    // O conteúdo é texto (markdown leve), não HTML: copia direto, sem passar
+    // por innerHTML. Campos reais do modelo: title_pt / content_pt (core.js).
+    const it = currentModalItem;
+    const cleanContent = String(it.content_pt || it.conteudo || it.content || '');
+    const rawTitle = it.title_pt || it.titulo || it.title || '';
+    const title = typeof cleanTitle === 'function' ? cleanTitle(rawTitle) : rawTitle;
+    const ref = it.ref ? ` - ${it.ref}` : '';
+    const fonte = it.fonte || it.info_pt || it.source || 'Johrei: Guia Prático';
+    const text = `${title}\n\n${cleanContent}\n\n> Fonte: ${fonte}${ref}`;
 
     navigator.clipboard.writeText(text).then(() => {
         showToast("Texto Copiado!");
@@ -1683,9 +1686,9 @@ function prepareContentForKaraoke(container) {
         for (const segment of segments) {
             const trimmed = segment.segment.trim();
             if (trimmed.length > 0) {
-                newHTML += `<span class="reading-segment hover:bg-black/5 dark:hover:bg-white/10 rounded cursor-pointer transition-colors" onclick="playSegment(this)">${segment.segment}</span>`;
+                newHTML += `<span class="reading-segment hover:bg-black/5 dark:hover:bg-white/10 rounded cursor-pointer transition-colors" onclick="playSegment(this)">${escHtmlText(segment.segment)}</span>`;
             } else {
-                newHTML += segment.segment; // Preserve whitespace
+                newHTML += escHtmlText(segment.segment); // Preserve whitespace
             }
         }
 
@@ -1997,8 +2000,8 @@ function renderGlossaryList(title, items, pointId) {
             <button onclick="toggleGlossaryItem(${index})" 
                  class="w-full text-left py-5 px-4 md:px-6 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors flex items-start justify-between gap-4 group-focus:outline-none">
                 <div>
-                    <h3 class="font-serif text-lg text-gray-900 dark:text-gray-100 mb-1 leading-tight group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors">${item.title_pt || item.title}</h3>
-                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">${item.category_pt || item._cat || ''}</p>
+                    <h3 class="font-serif text-lg text-gray-900 dark:text-gray-100 mb-1 leading-tight group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors">${escHtmlText(item.title_pt || item.title)}</h3>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">${escHtmlText(item.category_pt || item._cat || '')}</p>
                 </div>
                 <!-- Icon -->
                 <div class="mt-1 text-gray-400 transition-transform duration-300" id="accordion-icon-${index}">
@@ -2030,7 +2033,7 @@ function renderGlossaryList(title, items, pointId) {
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                </div>
                <div>
-                   <h2 class="font-serif text-2xl text-black dark:text-white">${title}</h2>
+                   <h2 class="font-serif text-2xl text-black dark:text-white">${escHtmlText(title)}</h2>
                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">${items.length} ITENS RELACIONADOS</p>
                </div>
             </div>
@@ -2170,8 +2173,8 @@ function openSearchPreview(item, query) {
     const rawTitle = item.title_pt || item.title || '';
     const displayTitle = typeof cleanTitle === 'function' ? cleanTitle(rawTitle) : rawTitle;
     const titleHtml = query
-        ? (typeof highlightSnippet === 'function' ? highlightSnippet(displayTitle, query) : displayTitle)
-        : displayTitle;
+        ? (typeof highlightSnippet === 'function' ? highlightSnippet(displayTitle, query) : escHtmlSafe(displayTitle))
+        : escHtmlSafe(displayTitle);
 
     const content = item.content_pt || item.content || '';
 

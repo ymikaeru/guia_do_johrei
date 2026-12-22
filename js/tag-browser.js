@@ -163,9 +163,9 @@ function initializeTagBrowser() {
                 : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-gray-800 dark:bg-[#1a1a1a] dark:text-gray-300 dark:hover:border-gray-600';
 
             return `
-                            <button onclick="toggleFilter('source', '${src.replace(/'/g, "\\'")}'); toggleTagBrowser()" 
+                            <button onclick="toggleFilter('source', ${jsArg(src)}); toggleTagBrowser()" 
                                 class="w-full text-left px-4 py-3 border rounded-lg transition-all flex items-center justify-between group ${activeClass}">
-                                <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${label}</span>
+                                <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${escHtmlText(label)}</span>
                                 <span class="text-xs font-bold text-gray-400 flex-shrink-0 ${isActive ? 'text-black dark:text-white' : ''}">${count}</span>
                             </button>
                         `;
@@ -214,9 +214,9 @@ function initializeTagBrowser() {
                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-gray-800 dark:bg-[#1a1a1a] dark:text-gray-300 dark:hover:border-gray-600';
 
                 return `
-                                <button onclick="toggleFilter('category', '${cat.replace(/'/g, "\\'")}'); toggleTagBrowser()" 
+                                <button onclick="toggleFilter('category', ${jsArg(cat)}); toggleTagBrowser()" 
                                     class="w-full text-left px-4 py-3 border rounded-lg transition-all flex items-center justify-between group ${activeClass}">
-                                    <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${cleanCat}</span>
+                                    <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${escHtmlText(cleanCat)}</span>
                                     <span class="text-xs font-bold text-gray-400 flex-shrink-0 ${isActive ? 'text-black dark:text-white' : ''}">${count}</span>
                                 </button>
                             `;
@@ -254,9 +254,9 @@ function initializeTagBrowser() {
                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-gray-800 dark:bg-[#1a1a1a] dark:text-gray-300 dark:hover:border-gray-600';
 
                 return `
-                                <button onclick="setSubjectFilter('${subj.replace(/'/g, "\\'")}'); toggleTagBrowser()" 
+                                <button onclick="setSubjectFilter(${jsArg(subj)}); toggleTagBrowser()" 
                                     class="w-full text-left px-4 py-3 border rounded-lg transition-all flex items-center justify-between group ${activeClass}">
-                                    <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${subj}</span>
+                                    <span class="text-sm font-medium flex-1 pr-4 ${isActive ? 'font-bold' : ''}">${escHtmlText(subj)}</span>
                                     <span class="text-xs font-bold text-gray-400 flex-shrink-0 ${isActive ? 'text-black dark:text-white' : ''}">${count}</span>
                                 </button>
                             `;

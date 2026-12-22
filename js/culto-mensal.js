@@ -767,10 +767,13 @@
     let _jsPdfPromise = null;
     let _jsZipPromise = null;
 
-    function cmLoadScript(src, check, errMsg) {
+    // Versão fixa + hash (SRI): o navegador recusa o arquivo se a CDN entregar outro.
+    function cmLoadScript(src, integrity, check, errMsg) {
         return new Promise((resolve, reject) => {
             const s = document.createElement('script');
             s.src = src;
+            s.integrity = integrity;
+            s.crossOrigin = 'anonymous';
             s.async = true;
             s.onload = () => {
                 const val = check();
@@ -786,7 +789,8 @@
         if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
         if (_jsPdfPromise) return _jsPdfPromise;
         _jsPdfPromise = cmLoadScript(
-            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js',
+            'sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==',
             () => window.jspdf && window.jspdf.jsPDF,
             'Falha ao carregar o gerador de PDF'
         ).catch(err => { _jsPdfPromise = null; throw err; });
@@ -798,6 +802,7 @@
         if (_jsZipPromise) return _jsZipPromise;
         _jsZipPromise = cmLoadScript(
             'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+            'sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==',
             () => window.JSZip,
             'Falha ao carregar empacotador ZIP'
         ).catch(err => { _jsZipPromise = null; throw err; });

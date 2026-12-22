@@ -11,6 +11,22 @@ function escHtmlSafe(str) {
         .replace(/'/g, '&#39;');
 }
 
+// Escape para texto que vai DENTRO de um elemento (não em atributo): só os
+// sinais que abrem marcação. Aspas ficam como estão.
+function escHtmlText(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+// Valor de dado como argumento de função dentro de um atributo on...="":
+// devolve a string JS já entre aspas e escapada para o atributo.
+// Uso: onclick="abrir(${jsArg(item.id)})"  (sem aspas em volta)
+function jsArg(value) {
+    return escHtmlSafe(JSON.stringify(String(value ?? '')));
+}
+
 function tokenizeSearchQuery(query) {
     if (!query) return [];
     return query
@@ -320,7 +336,16 @@ function formatBodyText(text, searchQuery, focusPoints) {
     // Escapes de markdown que vieram no texto ("1\." em títulos numerados,
     // "\[" e "\]"): mostra só o sinal, sem a barra invertida.
     text = text.replace(/\\([.\[\]])/g, '$1');
+    // O texto vem do Storage remoto: neutraliza HTML antes de montar marcação.
+    // Daqui em diante todo "<" do resultado é marcação nossa.
+    text = escHtmlText(text);
     const lines = text.split('\n');
+    // Ao destacar, pula as tags que já colocamos e as entidades do escape,
+    // para nunca abrir um <mark> dentro de "<span class=...>" ou de "&amp;".
+    const SKIP = '<[^>]*>|&(?:amp|lt|gt);';
+    const markOutside = (str, pattern, wrap) =>
+        str.replace(new RegExp(`(${SKIP})|${pattern}`, 'gi'),
+            (m, skip, hit) => skip ? skip : wrap(hit));
     const highlight = (str) => {
         let result = str;
 
@@ -330,13 +355,13 @@ function formatBodyText(text, searchQuery, focusPoints) {
             // We use simple regex for points.
             const fpTerms = focusPoints
                 .filter(fp => fp && fp.length > 0)
-                .map(fp => fp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+                .map(fp => escHtmlText(fp).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
                 .join('|');
 
             if (fpTerms) {
                 // Whole words for focus points to avoid matching parts of other words
-                const fpRegex = new RegExp(`\\b(${fpTerms})\\b`, 'gi');
-                result = result.replace(fpRegex, '<span class="focus-point-span">$1</span>');
+                result = markOutside(result, `\\b(${fpTerms})\\b`,
+                    hit => `<span class="focus-point-span">${hit}</span>`);
             }
         }
 
@@ -355,7 +380,7 @@ function formatBodyText(text, searchQuery, focusPoints) {
 
         const terms = tokens
             .map(t => {
-                const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const escaped = escHtmlText(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 // Refined Logic (User Feedback):
                 // - Short words (< 3 chars) match strictly whole words (e.g. "o" won't match "cabelo")
                 // - Longer words allow partial match (e.g. "toxina" matches "toxinas")
@@ -385,8 +410,8 @@ function formatBodyText(text, searchQuery, focusPoints) {
         // OR we use a smarter replace needed?
         // Given complexity, let's keep it simple for now and assume search query is usually medical terms, not "class" or "gray".
 
-        const regex = new RegExp(pattern, 'gi');
-        return result.replace(regex, '<mark class="search-highlight">$1</mark>');
+        return markOutside(result, pattern,
+            hit => `<mark class="search-highlight">${hit}</mark>`);
     };
 
     return lines.map(line => {
@@ -437,7 +462,7 @@ function formatBodyText(text, searchQuery, focusPoints) {
 function renderCategoriaHeader(titulo) {
     return `<div class="col-span-full categoria-header">
         <span class="categoria-header-bar" aria-hidden="true"></span>
-        <span class="categoria-header-text">${titulo}</span>
+        <span class="categoria-header-text">${escHtmlText(titulo)}</span>
     </div>`;
 }
 
@@ -451,15 +476,15 @@ function buildCardHtml(item, i, activeTags, mode) {
     const tagsHtml = allTags.length === 0 ? '' :
         `<div class="ci-tags">${allTags.map((t, idx) =>
             (idx > 0 ? '<span class="ci-dot" aria-hidden="true">·</span>' : '') +
-            `<button onclick="filterByTag('${t.replace(/'/g, "\\'")}', event)" class="ci-tag${activeTags && activeTags.includes(t) ? ' is-active' : ''}">${t}</button>`
+            `<button onclick="filterByTag(${jsArg(t)}, event)" class="ci-tag${activeTags && activeTags.includes(t) ? ' is-active' : ''}">${escHtmlText(t)}</button>`
         ).join('')}</div>`;
 
     return `
     <article id="card-${i}" onclick="openModal(${i})" class="card-item cursor-pointer group${STATE.readIds && STATE.readIds.has(item.id) ? ' is-read' : ''}">
         <div class="ci-header">
-            <span class="ci-cat" style="color:${catColor}">${catConfig ? catConfig.label : item._cat}</span>
+            <span class="ci-cat" style="color:${catColor}">${escHtmlText(catConfig ? catConfig.label : item._cat)}</span>
             <div class="ci-actions">
-                <button onclick="event.stopPropagation(); toggleApostilaItem('${item.id}', this)"
+                <button onclick="event.stopPropagation(); toggleApostilaItem(${jsArg(item.id)}, this)"
                     class="ci-save${isInApostila ? ' text-yellow-600' : ''}"
                     title="Adicionar à Apostila" aria-label="Adicionar à Apostila">
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -468,9 +493,9 @@ function buildCardHtml(item, i, activeTags, mode) {
                 <span class="ci-arrow" aria-hidden="true">›</span>
             </div>
         </div>
-        <h3 class="ci-title font-serif">${typeof cleanTitle === 'function'
+        <h3 class="ci-title font-serif">${escHtmlText(typeof cleanTitle === 'function'
             ? cleanTitle(item.title_pt || item.titulo || item.title || '')
-            : (item.title_pt || item.titulo || item.title || '')}</h3>
+            : (item.title_pt || item.titulo || item.title || ''))}</h3>
         ${tagsHtml}
     </article>`;
 }
@@ -539,7 +564,7 @@ function renderList(list, activeTags, mode, activeTab) {
         groups.forEach((g, gi) => {
             const alone = !g.cat || perSub[g.sub] === 1;   // sub-aba de uma seção só: ela mesma é o grupo
             if (hasSubAbas && !STATE.activeSubAba && g.sub && !alone && g.sub !== lastSubAba) {
-                rows.push(`<div class="sub-aba-heading"><span>${g.sub}</span></div>`);
+                rows.push(`<div class="sub-aba-heading"><span>${escHtmlText(g.sub)}</span></div>`);
             }
             lastSubAba = g.sub;
             const name = alone ? (g.sub || g.cat) : g.cat;
@@ -548,7 +573,7 @@ function renderList(list, activeTags, mode, activeTab) {
             rows.push(`<details class="list-group" data-gkey="${esc(gkey)}"${STATE.openGroups.has(gkey) ? ' open' : ''}
                 ontoggle="onListGroupToggle(this)">
                 <summary class="list-group-sum">
-                    <span class="list-group-name">${name}</span>
+                    <span class="list-group-name">${escHtmlText(name)}</span>
                     <span class="list-group-count">${read ? read + ' / ' : ''}${g.items.length}</span>
                     <span class="list-group-chev" aria-hidden="true"><span class="lg-chev-arrow">›</span></span>
                 </summary>
@@ -565,7 +590,7 @@ function renderList(list, activeTags, mode, activeTab) {
         if (hasSubAbas && !STATE.activeSubAba && item._subAbaTitulo && item._subAbaTitulo !== lastSubAba) {
             lastSubAba = item._subAbaTitulo;
             lastCategoria = '__NONE__'; // reset so categoria header re-renders inside new sub-aba
-            rows.push(`<div class="sub-aba-heading"><span>${item._subAbaTitulo}</span></div>`);
+            rows.push(`<div class="sub-aba-heading"><span>${escHtmlText(item._subAbaTitulo)}</span></div>`);
         }
         if (showCategHeaders && item._categoriaTitulo && item._categoriaTitulo !== lastCategoria) {
             lastCategoria = item._categoriaTitulo;

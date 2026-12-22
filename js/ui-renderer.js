@@ -29,14 +29,14 @@ function renderSubAbaChips(subAbas, activeId) {
 
     const opts = [
         `<button onclick="setSubAbaFilter(null)" class="sub-aba-opt${!activeId ? ' is-active' : ''}">Todos</button>`,
-        ...real.map(s => `<button onclick="setSubAbaFilter('${s.id}')" class="sub-aba-opt${s.id === activeId ? ' is-active' : ''}">${s.titulo}</button>`)
+        ...real.map(s => `<button onclick="setSubAbaFilter(${jsArg(s.id)})" class="sub-aba-opt${s.id === activeId ? ' is-active' : ''}">${escHtmlText(s.titulo)}</button>`)
     ].join('');
 
     return `<div class="-mx-4 sm:-mx-8 md:-mx-12 mb-6 md:mb-8 mt-6 md:mt-4" style="border-bottom:1px solid var(--n-border)">
         <div class="px-4 sm:px-8 md:px-12 w-full py-3">
             <div style="position:relative;display:inline-block">
                 <button onclick="toggleSubAbaDropdown(event)" class="sub-aba-trigger">
-                    <span>${activeLabel}</span>
+                    <span>${escHtmlText(activeLabel)}</span>
                     <svg class="sub-aba-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="sub-aba-dropdown hidden" id="subAbaDropdown">
@@ -62,8 +62,7 @@ function renderCategoriaChips(subAbas, activeCategoriaTitulo) {
     const opts = [
         `<button onclick="setCategoriaFilter(null)" class="sub-aba-opt${!activeCategoriaTitulo ? ' is-active' : ''}">Todos</button>`,
         ...unique.map(t => {
-            const safe = t.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-            return `<button onclick="setCategoriaFilter('${safe}')" class="sub-aba-opt${t === activeCategoriaTitulo ? ' is-active' : ''}">${t}</button>`;
+            return `<button onclick="setCategoriaFilter(${jsArg(t)})" class="sub-aba-opt${t === activeCategoriaTitulo ? ' is-active' : ''}">${escHtmlText(t)}</button>`;
         })
     ].join('');
 
@@ -71,7 +70,7 @@ function renderCategoriaChips(subAbas, activeCategoriaTitulo) {
         <div class="px-4 sm:px-8 md:px-12 w-full py-3">
             <div style="position:relative;display:inline-block">
                 <button onclick="toggleSubAbaDropdown(event)" class="sub-aba-trigger">
-                    <span>${activeLabel}</span>
+                    <span>${escHtmlText(activeLabel)}</span>
                     <svg class="sub-aba-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="sub-aba-dropdown hidden" id="subAbaDropdown">
@@ -161,6 +160,7 @@ function renderTabs() {
 
         let label = currentApostila.title || 'Apostila';
         if (label.length > 15) label = label.substring(0, 12) + '...';
+        label = escHtmlText(label);   // título digitado pelo usuário
 
         html += `<button onclick="setTab('apostila')" class="tab-btn ${activeClass} flex items-center gap-2 ml-auto">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -200,7 +200,7 @@ function renderTabs() {
                 <span class="mobile-nav-trigger-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
                 </span>
-                <span class="mobile-nav-trigger-current">${triggerLabel}</span>
+                <span class="mobile-nav-trigger-current">${escHtmlText(triggerLabel)}</span>
             </button>
             <button onclick="setTab('apostila')" id="apostilaMobileIndicator" class="apostila-mobile-indicator ${apHidden}" aria-label="Bandeja de impressão (${apCount} artigos)" title="Apostila">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -274,7 +274,7 @@ function renderMobileNavSheet() {
         html += `<div class="mobile-nav-group-items">`;
         html += `<button onclick="selectMobileNavItem('apostila')" class="mobile-nav-item${active ? ' is-active' : ''}" role="menuitem" aria-current="${active ? 'page' : 'false'}">
             <span class="mobile-nav-item-check-slot" aria-hidden="true">${active ? checkSvg : ''}</span>
-            <span class="mobile-nav-item-label">${label}<span class="mobile-nav-item-badge">${currentApostila.items.length}</span></span>
+            <span class="mobile-nav-item-label">${escHtmlText(label)}<span class="mobile-nav-item-badge">${currentApostila.items.length}</span></span>
             ${active ? '<span class="mobile-nav-item-current-dot" aria-label="Página atual"></span>' : ''}
         </button>`;
         html += `</div>`;
@@ -855,7 +855,7 @@ function renderActiveFilters() {
     if (STATE.activeCategories) {
         STATE.activeCategories.forEach(catId => {
             const label = CONFIG.modes[STATE.mode].cats[catId]?.label || catId;
-            items.push({ text: label, onclick: `toggleFilter('category', '${catId}')` });
+            items.push({ text: label, onclick: `toggleFilter('category', ${jsArg(catId)})` });
         });
     }
 
@@ -864,7 +864,7 @@ function renderActiveFilters() {
         STATE.activeSources.forEach(src => {
             items.push({
                 text: src,
-                onclick: `toggleFilter('source', '${src.replace(/'/g, "\\'")}')`
+                onclick: `toggleFilter('source', ${jsArg(src)})`
             });
         });
     }
@@ -872,14 +872,14 @@ function renderActiveFilters() {
     // Tags
     if (STATE.activeTags) {
         STATE.activeTags.forEach(tag => {
-            items.push({ text: '#' + tag, onclick: `filterByTag('${tag.replace(/'/g, "\\'")}')` });
+            items.push({ text: '#' + tag, onclick: `filterByTag(${jsArg(tag)})` });
         });
     }
 
     // Focus Points (New)
     if (STATE.activeFocusPoints) {
         STATE.activeFocusPoints.forEach(fp => {
-            items.push({ text: 'Ponto: ' + fp, onclick: `filterByFocusPoint('${fp.replace(/'/g, "\\'")}')` });
+            items.push({ text: 'Ponto: ' + fp, onclick: `filterByFocusPoint(${jsArg(fp)})` });
         });
     }
 
@@ -901,7 +901,7 @@ function renderActiveFilters() {
             : null;
 
         const label = point ? point.name : STATE.bodyFilter;
-        items.push({ text: 'Região: ' + label, onclick: `toggleBodyPoint('${STATE.bodyFilter}')` });
+        items.push({ text: 'Região: ' + label, onclick: `toggleBodyPoint(${jsArg(STATE.bodyFilter)})` });
     }
 
     if (items.length === 0) {
@@ -914,7 +914,7 @@ function renderActiveFilters() {
     // Generate Chips HTML
     const chipsHtml = items.map(item => `
         <button onclick="${item.onclick}" class="group flex items-center gap-2 px-5 py-2 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 hover:border-red-400 hover:text-red-500 transition-colors shadow-sm active:scale-95">
-            <span>${item.text}</span>
+            <span>${escHtmlText(item.text)}</span>
             <svg class="w-3 h-3 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
     `).join('');
@@ -952,7 +952,7 @@ function renderAlphabet() {
         bodyParts.forEach(cat => {
             const cleanCat = typeof cleanTitle === 'function' ? cleanTitle(cat) : cat;
             const active = STATE.activeCategory === cat ? 'btn-swiss-active' : 'bg-white dark:bg-black hover:border-black dark:hover:border-white';
-            const html = `<button onclick="filterByCategory('${cat.replace(/'/g, "\\'")}')" class="flex-none px-4 h-10 flex items-center justify-center text-xs font-bold border border-gray-200 dark:border-gray-800 rounded-full transition-all whitespace-nowrap ${active}">${cleanCat}</button>`;
+            const html = `<button onclick="filterByCategory(${jsArg(cat)})" class="flex-none px-4 h-10 flex items-center justify-center text-xs font-bold border border-gray-200 dark:border-gray-800 rounded-full transition-all whitespace-nowrap ${active}">${escHtmlText(cleanCat)}</button>`;
             container.insertAdjacentHTML('beforeend', html);
         });
     } else {
@@ -983,7 +983,7 @@ function renderAlphabet() {
         abc.forEach(l => {
             if (availableLetters.has(l)) {
                 const active = STATE.activeLetter === l ? 'btn-swiss-active' : 'bg-white dark:bg-black hover:border-black dark:hover:border-white';
-                const html = `<button onclick="filterByLetter('${l}')" class="flex-none w-10 h-10 flex items-center justify-center text-xs font-bold border border-gray-200 dark:border-gray-800 rounded-full transition-all ${active}">${l}</button>`;
+                const html = `<button onclick="filterByLetter(${jsArg(l)})" class="flex-none w-10 h-10 flex items-center justify-center text-xs font-bold border border-gray-200 dark:border-gray-800 rounded-full transition-all ${active}">${escHtmlText(l)}</button>`;
                 container.insertAdjacentHTML('beforeend', html);
             }
         });
