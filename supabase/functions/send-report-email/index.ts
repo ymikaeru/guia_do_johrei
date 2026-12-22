@@ -15,18 +15,42 @@
 //        - Type: Supabase Edge Functions
 //        - Function: send-report-email
 //        - Method: POST
-//        - HTTP Headers: x-webhook-secret = <mesmo valor do secret abaixo>
-//   4. Secret: Dashboard → Edge Functions → Secrets → adicionar
-//      REPORT_WEBHOOK_SECRET = <texto longo e aleatório>
-//      Sem esse secret (ou sem o header no webhook) a função responde 401
-//      e nenhum e-mail sai: é o que impede terceiros de usá-la para
-//      mandar e-mails com conteúdo próprio.
+//
+// Proteção contra uso por terceiros: a função NÃO confia no corpo do
+// pedido. Do webhook ela aproveita só o id; o reporte é lido de novo
+// na tabela (com a chave de serviço, que toda Edge Function já recebe)
+// e só vira e-mail se existir e tiver sido criado há poucos minutos.
+// Quem chamar a função direto, com conteúdo inventado, não consegue
+// mandar nada: não há linha na tabela com aquele id.
+//
+// Opcional, trava a mais: criar o secret REPORT_WEBHOOK_SECRET e pôr o
+// mesmo valor no header x-webhook-secret do webhook. Se o secret
+// existir, pedidos sem o header certo recebem 401.
 // ============================================================
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const WEBHOOK_SECRET = Deno.env.get("REPORT_WEBHOOK_SECRET");
+// Fornecidas pelo Supabase a toda Edge Function.
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// O webhook dispara logo após o INSERT; reporte mais antigo que isto não é aviso novo.
+const MAX_AGE_MS = 10 * 60 * 1000;
+
+// Lê o reporte na tabela. Devolve null se não existir.
+// deno-lint-ignore no-explicit-any
+async function loadReport(id: string): Promise<any | null> {
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/translation_reports_guia?id=eq.${id}&select=*&limit=1`,
+    { headers: { apikey: SERVICE_KEY!, Authorization: `Bearer ${SERVICE_KEY}` } },
+  );
+  if (!res.ok) throw new Error(`leitura do reporte falhou: ${res.status}`);
+  const rows = await res.json();
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
 const TO_EMAIL = "mioshie567@gmail.com";
 
 // Resend permite enviar a partir de "onboarding@resend.dev" sem
@@ -83,23 +107,36 @@ Deno.serve(async (req: Request) => {
     return new Response("Method not allowed", { status: 405 });
   }
 
-  // Só o Database Webhook (que manda o header combinado) pode disparar e-mail.
-  const given = req.headers.get("x-webhook-secret") || "";
-  if (!WEBHOOK_SECRET || !sameSecret(given, WEBHOOK_SECRET)) {
+  // Trava opcional: se o secret estiver configurado, exige o header do webhook.
+  if (WEBHOOK_SECRET && !sameSecret(req.headers.get("x-webhook-secret") || "", WEBHOOK_SECRET)) {
     return new Response("Unauthorized", { status: 401 });
   }
 
-  if (!RESEND_API_KEY) {
-    return new Response("RESEND_API_KEY not configured", { status: 500 });
+  if (!RESEND_API_KEY || !SUPABASE_URL || !SERVICE_KEY) {
+    return new Response("Function not configured", { status: 500 });
   }
 
   try {
     const payload = await req.json();
     // Database Webhook envia: { type, table, record, schema, old_record }
-    if (payload?.type !== "INSERT" || payload?.table !== "translation_reports_guia" || !payload?.record) {
+    if (payload?.type !== "INSERT" || payload?.table !== "translation_reports_guia") {
       return new Response("Ignored", { status: 400 });
     }
-    const r = payload.record;
+    const id = String(payload?.record?.id || "");
+    if (!UUID_RE.test(id)) {
+      return new Response("Ignored", { status: 400 });
+    }
+
+    // O conteúdo do e-mail vem da tabela, nunca do corpo do pedido.
+    const r = await loadReport(id);
+    if (!r) {
+      return new Response("Not found", { status: 404 });
+    }
+    const age = Date.now() - new Date(r.created_at).getTime();
+    // -60 s: folga para diferença de relógio entre o banco e a função.
+    if (!(age >= -60_000 && age <= MAX_AGE_MS)) {
+      return new Response("Ignored", { status: 409 });
+    }
     const link = safeUrl(r.page_url);
 
     const title = r.article_title || r.article_id || "(sem título)";
