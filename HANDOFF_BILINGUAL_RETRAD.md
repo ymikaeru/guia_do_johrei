@@ -135,7 +135,7 @@ A próxima ação a executar é o **teste com 3 artigos**:
 
 ```powershell
 cd C:\Mioshie_Sites\guia_johrei
-$env:GEMINI_API_KEY = "AIzaSyBjCfPqcYMpI6i5LAprBF6uOGx2xPP6ojw"
+$env:GEMINI_API_KEY = "<SUA_CHAVE_GEMINI>"   # nunca registrar a chave real no git
 
 # 1. Teste rápido (custa centavos)
 python scripts/gemini_retraduzir_guia.py translate --limit 3

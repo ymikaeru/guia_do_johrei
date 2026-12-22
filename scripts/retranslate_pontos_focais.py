@@ -22,7 +22,9 @@ import shutil
 from datetime import datetime
 import google.generativeai as genai
 
-API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyAEHze_13AHkj0d4_C07TFudUuajiTrgeg")
+API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+if not API_KEY:
+    sys.exit("GEMINI_API_KEY não definida. Defina a variável de ambiente (ou use .env.local, que está no .gitignore).")
 MODEL   = "gemini-3.1-pro-preview"
 
 # ── Load base prompt from Prompt_Traduca_v2.md (sections §1, §2, §3 only) ──
