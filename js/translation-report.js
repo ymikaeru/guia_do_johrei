@@ -25,16 +25,27 @@
 
   // ── Submissão ────────────────────────────────────────────────
   async function _insertReport(payload) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/translation_reports_guia`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify(payload)
-    });
+    // A tabela só aceita trecho com 2 caracteres ou mais; nem tenta enviar menos.
+    if (!payload.selected_text || payload.selected_text.trim().length < 2) {
+      return { error: 'trecho selecionado muito curto' };
+    }
+    // Sem rede (ou pedido bloqueado) o fetch rejeita: devolve como erro para
+    // o botão ser reabilitado e o aviso aparecer, em vez de ficar em "Enviando...".
+    let res;
+    try {
+      res = await fetch(`${SUPABASE_URL}/rest/v1/translation_reports_guia`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      return { error: (e && e.message) || 'network error' };
+    }
 
     if (!res.ok) {
       const err = await res.text();

@@ -187,7 +187,7 @@ function renderApostilaView() {
                      <!-- Alignment Selector -->
                      <div class="flex items-center gap-1.5 sm:gap-2 bg-gray-50 dark:bg-gray-800 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-gray-100 dark:border-gray-700 text-[10px]">
                         <span class="font-bold uppercase text-gray-400 tracking-wider">Texto</span>
-                        <select onchange="setPrintAlignment(this.value)" class="bg-transparent text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black dark:text-white outline-none cursor-pointer border-none p-0 focus:ring-0">
+                        <select id="apostilaAlignSelect" onchange="setPrintAlignment(this.value)" class="bg-transparent text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black dark:text-white outline-none cursor-pointer border-none p-0 focus:ring-0">
                             <option value="justify" ${currentAlign === 'justify' ? 'selected' : ''}>Normal</option>
                             <option value="left" ${currentAlign === 'left' ? 'selected' : ''}>Corrido</option>
                             <option value="hyphen" ${currentAlign === 'hyphen' ? 'selected' : ''}>Hifenizado</option>
@@ -765,7 +765,7 @@ function generateMapsHtml(pointIds) {
                 <div class="map-container">
                     <p style="text-align: center; text-transform: uppercase; font-size: 10px; font-weight: bold; margin-bottom: 10px;">Frente</p>
                     <div style="position: relative;">
-                        <img src="assets/images/mapa_corporal_1.jpg" style="width: 100%; opacity: 0.3;" />
+                        <img src="assets/images/mapa_corporal_1.jpg" alt="Frente" style="width: 100%; opacity: 0.3;" />
                         <svg viewBox="0 0 100 100" style="position: absolute; top:0; left:0; width: 100%; height: 100%;">
                             ${frontPointsIndexed.map(p => `
                                 <circle cx="${p.x}" cy="${p.y}" r="2.5" fill="black" />
@@ -779,7 +779,7 @@ function generateMapsHtml(pointIds) {
                 <div class="map-container">
                     <p style="text-align: center; text-transform: uppercase; font-size: 10px; font-weight: bold; margin-bottom: 10px;">Costas</p>
                     <div style="position: relative;">
-                         <img src="assets/images/mapa_corporal_2.jpg" style="width: 100%; opacity: 0.3;" />
+                         <img src="assets/images/mapa_corporal_2.jpg" alt="Costas" style="width: 100%; opacity: 0.3;" />
                          <svg viewBox="0 0 100 100" style="position: absolute; top:0; left:0; width: 100%; height: 100%;">
                             ${backPointsIndexed.map(p => `
                                 <circle cx="${p.x}" cy="${p.y}" r="2.5" fill="black" />

@@ -7,15 +7,36 @@
          das origens listadas. Ao usar uma origem nova, acrescentar aqui. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://succhmnbajvbpmoqrktq.supabase.co; media-src 'self' blob: https://succhmnbajvbpmoqrktq.supabase.co; connect-src 'self' https://succhmnbajvbpmoqrktq.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- Sem maximum-scale/user-scalable=no: quem precisa pode ampliar com os dedos. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Johrei : Guia para Ministrantes</title>
+    <!-- Descrição e pré-visualização de link: só o título e os nomes das abas. -->
+    <meta name="description" content="Johrei : Guia para Ministrantes. Fundamentos · Prática · Perguntas por Doença · Medicamentos · Pontos Focais · Pontos Vitais na Prática · Mapa Interativo.">
+    <link rel="canonical" href="https://www.cmu.org.br/guia_do_johrei/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Johrei : Guia para Ministrantes">
+    <meta property="og:title" content="Johrei : Guia para Ministrantes">
+    <meta property="og:description" content="Fundamentos · Prática · Perguntas por Doença · Medicamentos · Pontos Focais · Pontos Vitais na Prática · Mapa Interativo">
+    <meta property="og:url" content="https://www.cmu.org.br/guia_do_johrei/">
+    <meta property="og:image" content="https://www.cmu.org.br/guia_do_johrei/assets/images/icon-512.png">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary">
     <script>
         // Unregister any cached service workers immediately
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(regs => {
-                regs.forEach(r => r.unregister());
-                if (regs.length) window.location.reload();
-            });
+            // Espera o desregistro terminar antes de recarregar, e recarrega no
+            // máximo uma vez por sessão (evita laço de recarga).
+            navigator.serviceWorker.getRegistrations()
+                .then(regs => Promise.all(regs.map(r => r.unregister())).then(() => regs.length))
+                .then(n => {
+                    if (!n) return;
+                    try {
+                        if (sessionStorage.getItem('swCleaned')) return;
+                        sessionStorage.setItem('swCleaned', '1');
+                    } catch (e) { return; }
+                    window.location.reload();
+                })
+                .catch(() => {});
         }
 
         // Aplica tema e tamanhos ANTES do primeiro paint (evita FOUC).
@@ -84,7 +105,7 @@
         }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=164">
+    <link rel="stylesheet" href="style.css?v=165">
     <link rel="stylesheet" href="css/tag-browser.css">
     <link rel="stylesheet" href="css/theme.css?v=18">
     <link rel="stylesheet" href="css/culto-mensal.css?v=28">
@@ -1091,26 +1112,26 @@
     <!-- Modular Architecture (Partial) -->
     <script src="js/state.js?v=107"></script>
     <script src="js/essencia.js?v=9"></script>
-    <script src="js/apostila.js?v=130"></script>
+    <script src="js/apostila.js?v=131"></script>
     <script src="js/modal.js?v=166"></script>
     <script src="js/search-modal.js?v=105"></script>
 
     <!-- Refactored Modules — ui-renderer must load before core (defines renderTabs, renderAlphabet) -->
     <script src="js/ui-renderer.js?v=189"></script>
     <script src="js/slug-aliases.js?v=3"></script>
-    <script src="js/core.js?v=137"></script>
+    <script src="js/core.js?v=138"></script>
     <script src="js/filters.js?v=119"></script>
     <script src="js/mobile.js?v=106"></script>
 
     <script src="js/guide.js?v=59"></script>
-    <script src="js/main.js?v=111"></script>
+    <script src="js/main.js?v=112"></script>
     <script src="js/leitura.js?v=1"></script>
     <script src="js/citacoes.js?v=5"></script>
     <script src="js/home.js?v=11"></script>
     <script src="js/analytics-tracker.js?v=105"></script>
     <script src="js/culto-mensal.js?v=33"></script>
     <script src="js/orientacao-dirigente.js?v=8"></script>
-    <script src="js/translation-report.js?v=5"></script>
+    <script src="js/translation-report.js?v=6"></script>
     <script src="js/selection-tooltip.js?v=5"></script>
     <script>
         window.toggleAlphabetPanel = function () {

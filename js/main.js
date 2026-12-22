@@ -127,12 +127,8 @@ window.addEventListener('scroll', () => {
 // --- PWA LOGIC ---
 let deferredPrompt = null;
 
-// SW removed — unregister any existing registrations
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => {
-        regs.forEach(r => r.unregister());
-    });
-}
+// Service worker desativado. O desregistro de instalações antigas é feito uma
+// vez só, no <head> do index.html.
 
 // Instalar na tela inicial. A linha fica no menu "Navegação" do celular
 // (js/ui-renderer.js#renderMobileNavSheet) e só aparece quando dá para instalar:

@@ -55,8 +55,9 @@ async function loadData() {
     try {
         // ── Fase 1: só o necessário para o primeiro render ───────────────────
         // URLs sem cache-buster → navegador cacheia + revalida (304). Ver guiaDataUrl.
-        const [, fundData, synData] = await Promise.all([
-            fetch(window.guiaDataUrl(cfg.file)).then(r => r.json()),
+        // (index.json não é mais lido: o resultado era descartado e uma falha
+        // nele derrubava o carregamento inteiro.)
+        const [fundData, synData] = await Promise.all([
             loadTabData('fundamentos'),
             fetch(window.guiaDataUrl('synonyms_pt.json'))
                 .then(r => r.ok ? r.json() : null).catch(() => null),
@@ -124,7 +125,48 @@ async function loadData() {
 
         checkUrlForDeepLink();
 
-    } catch (e) { console.error('Erro loadData:', e); }
+    } catch (e) {
+        console.error('Erro loadData:', e);
+        showLoadError();
+    }
+}
+
+// Falha ao carregar os textos (sem rede, Storage fora do ar): em vez de página
+// em branco, mostra um aviso com botão para recarregar. As frases são as que o
+// site já usa em outros avisos.
+function showLoadError() {
+    // Se algo já foi carregado e está na tela, não cobre com o aviso.
+    if (STATE.data && Object.keys(STATE.data).length > 0) return;
+
+    const lb = document.getElementById('loadingBar');
+    if (lb) { lb.classList.add('loading-done'); setTimeout(() => lb.classList.add('loading-out'), 300); }
+
+    // Com a página inicial aberta a lista fica escondida: o aviso vai para o
+    // topo da inicial (onde entraria a frase do dia); senão, para a lista.
+    const hero = document.getElementById('hvHero');
+    const list = (STATE.homeOpen && hero) ? hero : document.getElementById('contentList');
+    if (list && !document.getElementById('loadErrorBox')) {
+        const box = document.createElement('div');
+        box.id = 'loadErrorBox';
+        box.className = 'col-span-full flex flex-col items-center justify-center text-center py-16 gap-5';
+        box.setAttribute('role', 'alert');
+
+        const msg = document.createElement('p');
+        msg.className = 'text-xs font-bold uppercase tracking-widest text-gray-400';
+        msg.textContent = 'Conteúdo indisponível. Verifique sua conexão e tente novamente.';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-5 py-2 border border-gray-200 dark:border-gray-800 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 hover:text-black dark:hover:text-white transition-colors';
+        btn.textContent = 'Tentar novamente';
+        btn.addEventListener('click', () => location.reload());
+
+        box.appendChild(msg);
+        box.appendChild(btn);
+        list.textContent = '';
+        list.appendChild(box);
+    }
+    document.body.classList.add('content-ready');
 }
 
 // ── Fase 2: carregamento em background ──────────────────────────────────────

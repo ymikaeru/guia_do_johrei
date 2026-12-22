@@ -2928,3 +2928,17 @@ body {
 .mobile-nav-install-hint[hidden] { display: none; }
 .dark .mobile-nav-install-hint { color: rgba(255, 252, 245, 0.62); }
 .mobile-nav-install-ico { display: inline-block; vertical-align: -3px; margin: 0 1px; }
+
+/* ── Zoom liberado no celular (viewport sem maximum-scale) ──────────────────
+   O iPhone amplia a página sozinho ao focar um campo com letra menor que 16px.
+   Antes isso era contido pelo maximum-scale=1, que também impedia ampliar com
+   os dedos. Agora os campos pequenos ficam com 16px só no iOS. */
+@supports (-webkit-touch-callout: none) {
+    #trDescription,
+    #subjectSearchInput,
+    #groupFilter,
+    #sourceFilterSelect,
+    #apostilaAlignSelect {
+        font-size: 16px !important;
+    }
+}

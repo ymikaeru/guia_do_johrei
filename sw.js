@@ -53,6 +53,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
+    // Só trata leitura (GET) da própria origem; o resto segue direto pela rede.
+    if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+
     // 0. SUPABASE STORAGE: Network-Only (bypass cache completely)
     // Conteúdo editável via admin — usuário precisa ver mudanças na hora.
     // Sem cache, sem fallback offline pra esses arquivos.
@@ -89,13 +92,16 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.match(event.request).then((cachedResponse) => {
             const networkFetch = fetch(event.request).then((response) => {
-                // Update cache
-                const responseClone = response.clone();
-                caches.open(CACHE_NAME).then((cache) => {
-                    cache.put(event.request, responseClone);
-                });
+                // Só guarda resposta boa e da própria origem: nunca 404/500
+                // nem resposta opaca de outro domínio.
+                if (response && response.ok && response.type === 'basic') {
+                    const responseClone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseClone);
+                    });
+                }
                 return response;
-            });
+            }).catch(() => cachedResponse);   // sem rede: fica com o que há no cache
 
             // Return cached response if available, else wait for network
             return cachedResponse || networkFetch;
