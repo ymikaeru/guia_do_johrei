@@ -11,6 +11,7 @@
     const SUPABASE_URL = 'https://succhmnbajvbpmoqrktq.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1Y2NobW5iYWp2YnBtb3Fya3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NjY3MDgsImV4cCI6MjA5MjA0MjcwOH0.humCcLYpnnnapkLtLOeb9ZVo5EZWoWw6ItNo0WVY3DY';
     const ENDPOINT = `${SUPABASE_URL}/rest/v1/site_events`;
+    const COUNT_ENDPOINT = `${SUPABASE_URL}/rest/v1/rpc/guia_contar_condicao`;
 
     const ANON_KEY = `mioshie_${SITE}_anon_id`;
     const SESSION_KEY = `mioshie_${SITE}_session_id`;
@@ -238,6 +239,30 @@
     // Flush imediato para módulos que precisam garantia (ex.: print, que pode
     // perder o evento se o usuário fechar a aba antes do timer de 10s).
     window.mioshieFlush = flushNow;
+
+    // ---------- Condições consultadas: só a soma, sem identificador ----------
+    // O nome da condição NUNCA vai em site_events (que leva anon_id e
+    // session_id): isso formaria, por aparelho, um histórico de condições de
+    // saúde. Aqui o pedido é separado, sem anon_id, session_id nem path, e o
+    // banco só soma +1 por (dia, condição). Dá para saber o que se consulta,
+    // não quem. Ver supabase/migrations/guia_condicao_contagem.sql.
+    window.mioshieCountCondition = function (label, origem) {
+        const nome = String(label == null ? '' : label).trim().slice(0, 120);
+        if (!nome) return;
+        try {
+            fetch(COUNT_ENDPOINT, {
+                method: 'POST',
+                mode: 'cors',
+                keepalive: true,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                },
+                body: JSON.stringify({ p_condicao: nome, p_origem: origem === 'home' ? 'home' : 'mapa' })
+            }).catch(() => { /* offline — ignora */ });
+        } catch (_) { /* ignora */ }
+    };
 
     // ---------- Encerramento ----------
     window.addEventListener('pagehide', () => {

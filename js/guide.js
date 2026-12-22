@@ -387,17 +387,21 @@ window.selectConditionGuide = function(key) {
     // Analytics: registra que o usuário consultou os pontos focais de uma
     // condição no mapa interativo. Reusa o event_type `cta` (já permitido em
     // site_events) com label distinto; o admin filtra por
-    // props.label === 'focal_point' e agrupa por props.condicao. Fica só aqui
-    // pois esta é a única porta de entrada (sidebar, busca de purificação e
-    // cross-links da aba estudo passam todos por selectConditionGuide).
+    // props.label === 'focal_point'. Fica só aqui pois esta é a única porta de
+    // entrada (sidebar, busca de purificação e cross-links da aba estudo
+    // passam todos por selectConditionGuide).
+    // O NOME da condição não vai neste evento (ele leva o identificador do
+    // aparelho): é somado à parte, sem identificador, por mioshieCountCondition.
     if (typeof window.mioshieTrack === 'function') {
         try {
             window.mioshieTrack('cta', {
                 label: 'focal_point',
-                condicao: cond.label,
                 points: (cond.focal_points || []).length
             });
         } catch (_) { /* DNT/offline — ignora */ }
+    }
+    if (typeof window.mioshieCountCondition === 'function') {
+        try { window.mioshieCountCondition(cond.label, 'mapa'); } catch (_) { /* ignora */ }
     }
 
     // 1. Refresh sidebar — show conditions list normally; the active item

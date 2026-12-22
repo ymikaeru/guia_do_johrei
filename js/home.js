@@ -288,8 +288,13 @@
     function showCond(c) {
         if (!c) return;
         // Mesmo evento do mapa (guide.js): consultar aqui também é consultar os pontos.
+        // O nome da condição não vai no evento (que leva o identificador do
+        // aparelho); é somado à parte, sem identificador.
         if (typeof window.mioshieTrack === 'function') {
-            try { window.mioshieTrack('cta', { label: 'focal_point', condicao: c.label, points: (c.focal_points || []).length, origem: 'home' }); } catch (_) {}
+            try { window.mioshieTrack('cta', { label: 'focal_point', points: (c.focal_points || []).length, origem: 'home' }); } catch (_) {}
+        }
+        if (typeof window.mioshieCountCondition === 'function') {
+            try { window.mioshieCountCondition(c.label, 'home'); } catch (_) {}
         }
         const quote = plain((c.trecho_meishu || '').replace(/\*\*\[Pontos de Johrei\]\*\*/i, ''));
         $('hvCondResult').innerHTML =
